@@ -14,7 +14,7 @@ The helper resolves the repository root from its own location and invokes
 `skills/skill-manager/scripts/validate.sh` for every catalogue entry.
 
 Source: [validate-all](../scripts/validate-all), lines 3-29, and
-[the catalogue](../../../../README.md), lines 91-101.
+[the catalogue](../../../../README.md), lines 92-103.
 
 ## Live recipe
 
