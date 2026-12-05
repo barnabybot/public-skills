@@ -71,6 +71,22 @@ class PublicHygieneTests(unittest.TestCase):
             self.assertIn("leak:pii-uk-postcode", rules)
             self.assertIn("leak:private-store", rules)
 
+    def test_tracked_files_ignores_inherited_git_dir(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _make_minimal_repo(root)
+            (root / "skills" / "demo" / "leak.md").write_text("vault.kdbx\n", encoding="utf-8")
+            old = os.environ.get("GIT_DIR")
+            os.environ["GIT_DIR"] = str(Path(__file__).resolve().parents[1] / ".git")
+            try:
+                rules = {f.rule for f in hygiene.check_public_leaks(root)}
+            finally:
+                if old is None:
+                    os.environ.pop("GIT_DIR", None)
+                else:
+                    os.environ["GIT_DIR"] = old
+            self.assertIn("leak:private-store", rules)
+
     def test_detects_broken_symlinks_and_banned_local_skill(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

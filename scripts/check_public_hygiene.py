@@ -362,20 +362,23 @@ def _is_timezone_year(text: str) -> bool:
 
 
 def _tracked_files(repo: Path) -> list[Path]:
-    res = subprocess.run(
-        ["git", "-C", str(repo), "ls-files", "-z"],
-        capture_output=True,
-        check=False,
-    )
-    if res.returncode == 0 and res.stdout:
-        out: list[Path] = []
-        for raw in res.stdout.decode("utf-8", errors="replace").split("\0"):
-            if not raw:
-                continue
-            p = repo / raw
-            if p.is_file() and not p.is_symlink():
-                out.append(p)
-        return out
+    if (repo / ".git").exists():
+        clean_env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        res = subprocess.run(
+            ["git", "-C", str(repo), "ls-files", "-z"],
+            capture_output=True,
+            check=False,
+            env=clean_env,
+        )
+        if res.returncode == 0 and res.stdout:
+            out: list[Path] = []
+            for raw in res.stdout.decode("utf-8", errors="replace").split("\0"):
+                if not raw:
+                    continue
+                p = repo / raw
+                if p.is_file() and not p.is_symlink():
+                    out.append(p)
+            return out
     files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(repo):
         dirnames[:] = [d for d in sorted(dirnames) if d not in SKIP_WALK_DIRS]
