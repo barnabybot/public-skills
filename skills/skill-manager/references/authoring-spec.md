@@ -1,136 +1,31 @@
-# Authoring spec — structure, frontmatter, description, budget
+# Authoring Spec
 
-## Skill structure
+Skills live as self-contained folders under `skills/<name>/` containing
+`SKILL.md` (at or under 100 lines; hard cap 500), plus optional `references/`,
+`workflows/`, `scripts/` (Python, following [cli-standard.md](cli-standard.md)),
+`templates/` and `assets/`.
 
-Skills are self-contained. Everything the skill needs lives inside its folder.
+## Frontmatter and description
 
-```
-my-skill/
-├── SKILL.md              # router — under 100 lines
-├── references/           # detail loaded on-demand
-├── workflows/            # step-by-step procedures
-├── scripts/              # deterministic helpers (Python by default)
-├── templates/            # templates INSIDE the skill
-└── docs/                 # troubleshooting, edge cases
-```
+- Required: `name` (kebab-case, matches folder name, <=64 chars) and
+  `description` (<=1024 chars, third person). Optional: `version`,
+  `allowed-tools`, `user-invocable`, `fallback`, `attribution`.
+- `description:` is the sole trigger signal when selecting a skill:
+  - User-facing: capability sentence + "Use for /<cmd>, <concrete trigger phrases>."
+  - Headless/scheduled: capability sentence + "Triggered by <schedule/event>. Produces <output>."
 
-## Frontmatter fields
+## Progressive disclosure and signal density
 
-Required:
+- Keep quick-start commands, routing table, intake panel and error recovery in
+  `SKILL.md`; push detail used <20% of the time or >50 lines into sibling files
+  (one hop deep).
+- Delete no-ops: cut truisms ("be thorough"), restatement of rules already
+  enforced by scripts, and duplication across sections.
+- Add a Python helper under `scripts/` whenever logic is deterministic, repeated
+  per run or needs structured error handling.
 
-```yaml
-name: my-skill          # kebab-case, ≤64 chars
-description: |          # see Description below
-```
+## Registration checklist
 
-Required for children of a skill family (see `naming-conventions.md`):
-
-```yaml
-parent: research        # the family router that owns this skill
-```
-
-Optional:
-
-```yaml
-origin: local | vendor
-version: X.Y.Z
-allowed-tools: [...]
-user-invocable: true
-fallback: "..."         # what to do if the skill's scripts cannot run
-```
-
-## Description field
-
-The `description:` in frontmatter is the ONLY text the agent reads when deciding
-whether to load a skill. It must teach both WHAT and WHEN.
-
-- ≤1024 characters
-- Third person ("Applies..." not "I apply...")
-- Name concrete user phrases, file types, or task shapes as triggers
-- Include the slash-command name in the description
-
-### User-facing skills
-
-Two-sentence shape: capability statement, then "Use when [triggers]".
-
-```
-description: |
-  Apply data-story judgement to charts and HTML outputs.
-  Use for /charts, or when the user asks to build, review, or choose
-  charts: "data visualisation", "chart", "dashboard", or "plot this".
-```
-
-### Headless / cron skills
-
-Headless skills have no user trigger. Use the shape: capability statement, then
-"Triggered by [schedule/event]. Produces [output]."
-
-```
-description: |
-  Collect yesterday's build failures and write a triage note. Triggered
-  by the 06:00 UTC cron. Produces notes/build-triage-<date>.md.
-```
-
-## SKILL.md length budget
-
-| Lines | Verdict |
-|---|---|
-| <100 | Target |
-| 100-200 | Warn — becoming a reference doc |
-| >200 | Split into references/, docs/, or workflows/ |
-
-Content used <20% of the time or exceeding 50 lines belongs in a sibling file.
-The base SKILL.md stays as a router.
-
-### Parent routers
-
-Family routers (a parent skill that routes to several children) are justified
-composite routers. They may exceed 100 lines when they carry an operator console,
-lifecycle diagram, routing table, role library, and context system. Even
-parent routers should stay under 200 lines — push detail into CLAUDE.md or
-AGENTS.md. Parent routing tables use a standard column schema:
-
-```markdown
-| User cue | Skill | Notes |
-```
-
-Where "Skill" is always the slash command (`/research-screen`), never a relative file
-path.
-
-## Progressive disclosure
-
-| In SKILL.md (always loaded) | In references/ or docs/ (on-demand) |
-|---|---|
-| Quick-start commands | Full framework detail |
-| Routing table | Edge cases |
-| One worked example | Historical content |
-| Script locations | Implementation details |
-
-## Signal density — kill no-ops
-
-Signal density is the second economy test, beneath the length budget. Delete any
-line that doesn't change behaviour: if a competent agent would act identically
-without it, it was a no-op. Agent-authored skills accumulate these, and they make
-a skill harder to evaluate and maintain while burning tokens.
-
-Three classes to strike:
-
-- **Truisms** — "be thorough", "write a clear commit message", "make it
-  readable". The agent already does this; the line adds nothing.
-- **Restatement** — re-asserting a rule the skill already gave. A single HARD
-  GATE may earn one echo; nothing else does.
-- **Duplication** — the same guidance spread across three sections, or inline
-  content that a referenced file already owns.
-
-No-ops are context-specific: a phrase that steers one skill is dead weight in
-another. The test is always the same — remove it, and check whether the output
-moves. Apply it at write-time, then again before shipping. The `signal_density`
-dimension in `workflows/skill-audit.js` scores it across the tree.
-
-## When to add scripts
-
-Add a `scripts/` helper when the operation is deterministic, would be
-regenerated on every invocation, or needs explicit error handling. Scripts save
-tokens, reduce variance, and are testable outside agent sessions.
-
-A command an agent runs follows `references/cli-standard.md`: subcommands, `--help`, `--json`, `--dry-run` on writers, and an error that says what to do next. `python3 scripts/cli_lint.py <skill-dir>` reports the gaps. The report is advisory.
+1. Add the skill row to `README.md`'s catalogue table.
+2. Run `bash skills/skill-manager/scripts/validate.sh skills/<name>`.
+3. Run `python3 scripts/check_public_hygiene.py --repo .`, `scripts/check_code_comments.py --root . --ratchet`, and `scripts/check_binary_ratchet.py --repo .`.

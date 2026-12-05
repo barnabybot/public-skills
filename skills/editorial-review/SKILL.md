@@ -1,72 +1,82 @@
 ---
 name: editorial-review
-version: 1.1.0
+version: 0.3.0
 description: >-
-  Review prose and argument. Use for /editorial-review, article critique, essays, whitepapers, evidence or charts.
+  Review prose and argument. Use for /editorial-review, article critique,
+  essays, whitepapers, evidence or charts.
+fallback: >-
+  If voice_lint.py cannot run, apply references/ai-voice-detection.md manually
+  and note that automated lexical checks were skipped.
+allowed-tools: Read, Grep, Glob, Bash, AskUserQuestion
 ---
 
-# Editorial review
+# Editorial Review
 
-An opinionated editorial review applying six lenses, substance first: structure
-and lede discipline, argument quality, thought-leadership effectiveness, prose
-quality, AI voice detection, and - where charts or data are present - visual and
-data quality.
-
-**Philosophy:** writing that works gets action from a busy reader. The substance
-has to land first, and surface hygiene comes last, because writing that reads as
-machine-generated erodes the credibility that earns a reader's attention. Short
-sentences. Vigorous English. Bold claims backed by evidence. Conclusion first,
-inverted pyramid throughout. Every word earns its place. Your writing is you.
-(After Kenneth Roman, Paul Graham, and the Kansas City Star copy rules.)
-
-This skill has no dependencies and no configuration. It reads a piece and
-returns a report.
+Six-lens editorial review, substance first: structure and lede, argument
+quality, thought leadership, prose quality, AI voice hygiene, and visual/data
+quality.
 
 ## Intake
 
-One panel, before the piece or any lens reference is read. Skip what the request
-settles; say what you read in the line above the panel.
+One panel before reading the piece or references. Skip settled items and state
+your reading above the panel.
 
-**Depth** - How deep is the pass?
-- Full - all six lenses, Lens F where charts or data appear (the default)
-- Quick - Structure and Lede plus Prose, the top three issues only
-- Deep - all lenses plus line-by-line rewrites for every flagged passage
-- Voice only - Lens E alone: the banned list and the structural tells; no substance verdict
+**Depth** - How deep is the review pass?
+- Full - all lenses, including Lens F when charts or data appear (default)
+- Quick - Structure and Lede plus Prose, top three issues only
+- Deep - all lenses plus line-by-line rewrites for flagged passages
+- Voice only - Lens E alone (structural scans, `voice_lint.py` and tonal tells)
 - settled by: "quick look" (Quick); "deep pass" or "line by line" (Deep); "voice check" or "AI tells" (Voice only)
 
 **Surface** - What is the piece for?
-- Essay - a post or a website essay; second person and fragments allowed
+- Essay - post or website essay; second person and fragments allowed
 - Newsletter - dek, body, call to action
-- Formal - a report, whitepaper or client document; acronyms defined on first use
-- Internal - a note or an email; terse, no ceremony
-- settled by: a `voice_surface` field in the file's frontmatter; a formal report template
+- Formal - report, whitepaper or external deliverable; expand acronyms on first use
+- Internal - note or internal email; terse
+- settled by: `voice_surface` frontmatter or formal report template
 
-**Sources** - Is there material to re-read before a rewrite?
-- On file - a braindump, scratch notes or a prior version at a path you give after the panel; re-read it before any compressive rewrite
-- None - nothing to re-read; every compressive rewrite is flagged for your check instead
-- settled by: a notes or prior-version path in the request (On file)
+**Sources** - Is source material on file to verify against?
+- On file - raw notes or prior version path supplied after the panel; re-read before any compressive rewrite
+- None - flag every compressive rewrite for user verification
+- settled by: a supplied source or prior-version path (On file)
 
 **Output** - What comes back?
-- Report - the template: verdict, strengths, the lens sections, recommended edits with quoted text
-- Report and rewrite - the report, then the rewrite applied in the same session
-- Verdict only - the overarching test and the verdict line, for a go or no-go
+- Report - structured verdict, top fixes and lens findings with quoted passages
+- Report and rewrite - report plus rewritten piece passing Lens E
+- Verdict only - overarching test and verdict sentence
 - settled by: "then fix it" or "and rewrite" (Report and rewrite); "is it ready" (Verdict only)
 
-Text fields, one message after the panel: the piece (a path, a URL, or pasted
-text) and the source-notes path where Sources is On file.
+Collect the piece (path, URL or pasted text) and source path (if On file) in one
+message after the panel.
 
-## Workflow & references
+## Workflow
 
-Read [`references/review-guide.md`](references/review-guide.md) for the full six-lens
-workflow, report template, editorial rules, voice rules, pre-emit self-lint and
-acronym conventions.
+1. **Read the full piece** before judging. Never review piecemeal.
+2. **Run the overarching test first**: is the point clear and up front, is it
+   specific, would a busy senior reader act on it, and does it sound like the
+   author at their best? Carry the answer into the Verdict.
+3. **Apply lenses in order**, loading each reference as needed:
+   - **Lens A (Structure & Lede):** [references/structure-lede.md](references/structure-lede.md)
+   - **Lens B (Argument Quality):** [references/argument-quality.md](references/argument-quality.md)
+   - **Lens C (Thought Leadership):** [references/thought-leadership.md](references/thought-leadership.md)
+   - **Lens D (Prose Quality):** [references/prose-quality.md](references/prose-quality.md)
+   - **Lens E (AI Voice Hygiene, final pass):** read [references/ai-voice-structural.md](references/ai-voice-structural.md), then run:
+     `python3 skills/editorial-review/scripts/voice_lint.py <file> --surface <analytical|professional|note|essay> [--strict-style]`
+     Then read [references/ai-voice-detection.md](references/ai-voice-detection.md) for residual judgement tells.
+   - **Lens F (Visual & Data, when charts/tables exist):** [references/visual-vocabulary.md](references/visual-vocabulary.md)
+4. **Before any compressive rewrite**, re-read original source notes if on file
+   so load-bearing specifics and framing do not drift.
+5. **Pre-emit self-lint**: verify every suggested rewrite passes `voice_lint.py`
+   and negation-contrast checks before emitting. Quote passages verbatim and
+   pair every critique with a concrete fix.
 
-| Pass | Reference |
-|---|---|
-| Lens A: Structure and Lede | `references/structure-lede.md` |
-| Lens B: Argument Quality | `references/argument-quality.md` |
-| Lens C: Thought Leadership | `references/thought-leadership.md` |
-| Lens D: Prose Quality | `references/prose-quality.md` |
-| Lens E: AI Voice Detection | `references/ai-voice-structural.md`, `references/ai-voice-detection.md`, `scripts/voice_lint.py` |
-| Lens F: Visual and Data Quality | `references/visual-vocabulary.md` |
-| Voice calibration | `references/voice-fingerprint.md` |
+## Report format
+
+Lead with **Verdict** (publishable / needs tightening / needs rethink + one
+sentence), **Top 3 Fixes** (ranked by impact), then concise **Lens Findings**
+with quoted passages and concrete rewrites.
+
+## Error recovery
+
+If `voice_lint.py` fails or Python is unavailable, run Lens E manually using
+`references/ai-voice-detection.md` and report the skipped automated check.

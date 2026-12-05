@@ -1,13 +1,13 @@
 # Home Repo instructions
 
-This repository can serve as `<your-home-repo>`. Keep global steering in
+This repository can serve as `<your-home-repo>`. Global steering lives in
 [home/global.md](home/global.md). Keep the repository map and local policy here.
-Read both files before cross-repo work.
+Read both before cross-repo work.
 
-## Instruction files and harness symlinks
+## Harness symlinks
 
-Symlink the global file into every provider instruction location your harnesses
-read:
+Symlink `home/global.md` into every provider instruction path your harnesses read
+(create parent folders first, use an absolute path, and merge existing rules):
 
 ```sh
 ln -s <your-home-repo>/home/global.md ~/.claude/CLAUDE.md
@@ -15,33 +15,22 @@ ln -s <your-home-repo>/home/global.md ~/.codex/AGENTS.md
 ln -s <your-home-repo>/home/global.md ~/.gemini/GEMINI.md
 ```
 
-Use an absolute path for `<your-home-repo>`. Create parent directories first.
-Review existing files and merge your rules before replacing them. Keep root
-`AGENTS.md` as the Home Repo map. Link root `CLAUDE.md` and `GEMINI.md` to
-`AGENTS.md` so harnesses that check only one filename never silently skip your
-rules. (If you prefer a single unified file in your private Home Repo, fold
-global steering into root `AGENTS.md` and point the three global symlinks there.)
+Keep root `AGENTS.md` as the repo map with `CLAUDE.md` and `GEMINI.md` symlinked
+to `AGENTS.md`. (Or fold global steering into one unified root `AGENTS.md` and
+point all three global links there.)
 
-Optional `home/harness/` files can hold declarative settings templates such as
-`claude-settings.json` or `codex-config.toml`. Merge shared keys into live
-config files rather than overwriting machine-local state. Keep credentials and
-machine-specific paths outside tracked settings. This repository supplies no
-personal settings.
+Optional `home/harness/` templates may hold declarative tool settings (merge
+shared keys into live config; keep credentials and machine paths outside Git).
 
 ## Customise the map
 
-Complete this checklist before adopting the layout:
-
-- Replace `<your-home-repo>` with your absolute checkout path (for example
-  `~/Repos/home`).
-- Set `$VAULTS_ROOT` to `<your-vaults-root>` (for example `~/Obsidian`) and map
-  each project and vault below. Keep Git repositories under `~/Repos/` and never
-  nest a Git repo inside a synced vault.
-- Set `$AGENT_NOTES` to your agent-notes root (for example `$VAULTS_ROOT/Agents`).
-  The skills default to `~/agent-notes`.
-- Replace `<provider-a-model-id>` and `<provider-b-model-id>` in your routing
-  configuration with supported IDs. Configure provider access and effort levels.
-- Read each destination's own `AGENTS.md` before changing its files.
+- Replace `<your-home-repo>` with your absolute checkout path (e.g. `~/Repos/home`).
+- Set `$VAULTS_ROOT` (default `~/vaults`) and keep Git repos under `~/Repos/`
+  (never nest a Git repo inside a synced vault).
+- Set `$AGENT_NOTES` (default `~/agent-notes`) to your agents vault root.
+- Replace placeholder `<provider-a-model-id>` / `<provider-b-model-id>` entries in
+  `skills/model-routing/references/routing-catalog.json` before dispatching work.
+- Read each destination's `AGENTS.md` before changing its files.
 
 | Destination | Path | Instructions |
 |---|---|---|
@@ -53,136 +42,89 @@ Complete this checklist before adopting the layout:
 
 ## Personal and work boundary
 
-Run a separate Home Repo on a work laptop. Use this repository (or a scrubbed
-fork of portable skills) as the bridge for generic capabilities you want in both
-environments. Enforce two rules across every vault and repo:
+Run a separate Home Repo on a work laptop and bridge only scrubbed portable
+skills. Enforce two rules everywhere:
 
-- **Boundary Rule.** Never move confidential project, client or employer
-  material into personal vaults, global instructions or public repositories.
-- **Leaving Test.** Every project or work vault must remain complete and
-  intelligible if handed over without your personal Home Repo.
+- **Boundary Rule.** Never move confidential project, client or employer material
+  into personal vaults, global instructions or public repositories.
+- **Leaving Test.** Every project or work vault must remain complete and usable
+  if handed over without your personal Home Repo.
 
-## Skill catalogue and locations
+## Skills and optional CLI wrapper
 
-[README.md](README.md) lists the shared skills and their prerequisites.
-Shared skills live in `skills/<name>/SKILL.md` (each kept at or under 100 lines,
-with deeper guides in `references/` and `workflows/`). Mount them into every
-global skills folder your harnesses read:
+[README.md](README.md) lists all ten shared skills under `skills/<name>/SKILL.md`
+(hard ceiling: 100 lines, enforced by `scripts/check_public_hygiene.py`). Mount
+shared skills into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`,
+and `~/.cursor/skills/`. Keep repo-local skills in `.agents/skills/<name>/` and
+symlink `.claude/skills/<name>` and `.cursor/skills/<name>` via
+`../../.agents/skills/<name>`.
 
-- `~/.agents/skills/` (T3 Code, Codex, Antigravity and Agent Skills hosts)
-- `~/.claude/skills/` (Claude Code)
-- `~/.codex/skills/` (Codex CLI)
-- `~/.cursor/skills/` (Cursor)
+Use `skills/model-routing/scripts/preflight.py` for deterministic routing across
+hosts (`--host t3 | cmux | cli`), circuit breakers and 2-hop takeovers. Use
+`orchestrator` explicitly for multi-item queues, parallel fan-outs and handoffs
+(read `skills/orchestrator/references/hosts.md` first). In a private Home Repo,
+front recurring scripts behind one thin `PATH` wrapper (e.g. `b <domain> <verb>`)
+while keeping personal credentials and private domains out of portable skills.
 
-Keep repo-local skills at `.agents/skills/<name>/SKILL.md`. Link each tool's
-local skill folder to the same source with relative symlinks:
+## Verification and hooks
 
-```sh
-mkdir -p .claude/skills .cursor/skills
-ln -s ../../.agents/skills/<name> .claude/skills/<name>
-ln -s ../../.agents/skills/<name> .cursor/skills/<name>
-```
+Enable local hooks once with `git config core.hooksPath .githooks`. Record
+non-obvious tooling traps in `docs/adr/` instead of inline code comments.
 
-Use `model-routing` (`skills/model-routing/scripts/preflight.py`) for
-deterministic model preflight across hosts (`--host t3 | cmux | cli`), the
-provider health circuit breaker and automated 2-hop takeovers. Use
-`orchestrator` explicitly for multi-item queues, multi-repo coordination,
-parallel fan-outs and session handoffs, reading its `references/hosts.md`
-before choosing a transport. Install `cmux` only for cmux workspace control.
-
-## Personal CLI front-door (optional)
-
-Keep deterministic routing, sync, vault search and operational commands in
-scripts rather than long prompt rules. Out of the box, agents call
-`python3 skills/model-routing/scripts/preflight.py` directly.
-
-In your private Home Repo, you can front those scripts behind one thin wrapper
-executable on `PATH` (for example `b <domain> <verb>`, such as `b route
-preflight --json`, `b sync --check --json`, `b qmd query`, `b sessions`) so
-every runtime invokes the same short command without hardcoding repo paths.
-Keep personal credentials, calendar, mail and machine-specific domains inside
-your private Home Repo wrapper rather than in portable skills.
-
-## Verification gates
-
-State the goal and a short plan with a check for each step. Read current source
-before editing. Keep changes within the request.
-
-Run the skill validator after skill edits. Run the affected self-tests after
-script changes. For this repository, start with these checks:
+Run the local verification suite after edits (mirrored by `.githooks/pre-push`
+and `.github/workflows/ci.yml`):
 
 ```sh
 ./.agents/skills/verify-public-skills/scripts/validate-all
+python3 scripts/check_public_hygiene.py --repo .
+python3 scripts/check_binary_ratchet.py --repo .
+python3 scripts/check_code_comments.py --root . --ratchet
 python3 skills/model-routing/scripts/check.py --no-live --no-log
+python3 skills/graph/scripts/selftest.py
+python3 -m unittest scripts/test_public_hygiene.py
 python3 -m unittest discover -s skills/model-routing/scripts -p 'test_*.py'
 python3 -m unittest discover -s skills/skill-manager/scripts/tests -p 'test_*.py'
 python3 -m unittest discover -s skills/session-intelligence/scripts/tests -p 'test_*.py'
-python3 skills/graph/scripts/selftest.py
-python3 scripts/check_binary_ratchet.py --repo .
-python3 scripts/check_code_comments.py --root . --ratchet
-```
-
-Enable the local pre-commit hooks with `git config core.hooksPath .githooks`.
-Record non-obvious tooling decisions in `docs/adr/` rather than inline code
-comments.
-
-Inspect rendered HTML, CSS, SVG, PDF and slides visually before declaring them
-complete. Source checks, rendered review and publication approval are separate
-gates. Report what passed with evidence. For each unverified check, state its
-cause and the next check. Record repeated failures and add a regression check.
-
-The cmux and editorial checks also run directly. Hyphenated test filenames need
-explicit invocations because unittest discovery skips them.
-
-```sh
-bash skills/cmux/scripts/test-spawn-workspace.sh
-bash skills/cmux/scripts/test-close-workspace.sh
+python3 -m unittest discover -s skills/editorial-review/scripts/tests
+python3 -m unittest discover -s skills/hygiene/scripts -p 'test_*.py'
 python3 -m unittest discover -s skills/cmux/scripts -p 'test*.py'
 python3 skills/cmux/scripts/test-group-header.py
 python3 skills/cmux/scripts/test-close-idle-codex.py
-python3 -m unittest discover -s skills/editorial-review/scripts/tests
-python3 -m unittest discover -s skills/hygiene/scripts -p 'test_*.py'
+bash skills/cmux/scripts/test-spawn-workspace.sh
+bash skills/cmux/scripts/test-close-workspace.sh
 ```
+
+Inspect rendered HTML, CSS, SVG, PDF and slides visually before declaring done.
+Report what passed with evidence, and name the cause and next check for anything
+unverified.
 
 ## Branch hygiene
 
-Work in an isolated branch or worktree. Treat the default branch as protected.
-Apply the Thin-Slice Gate in `home/global.md` before public pushes. A website
-push may publish the live site. Stage named files and keep commit hooks.
-
-Remote workers clean up their own branches after merge or closure. Preserve the
-default branch, open PR heads and uncertain ownership. Read the expected tip,
-verify the branch is eligible, then use an expected-tip lease for deletion:
+Work on an isolated branch or worktree. Treat `main` as protected. Apply the
+Thin-Slice Gate in `home/global.md` before public pushes. Stage named files and
+keep hooks enabled. Delete merged worker branches only with an expected-tip lease:
 
 ```sh
 git push origin --force-with-lease=refs/heads/<branch>:<expected-sha> --delete <branch>
 ```
 
-A changed tip must stop deletion. Recheck ownership and PR state before retrying.
-
 ## Child project or vault starter
-
-Copy this template into each destination and replace its placeholders:
 
 ```markdown
 # Project instructions
 
 ## Purpose
-
 <What this project or vault holds.>
 
 ## Paths and boundaries
-
 - Deliverables go to <destination>.
 - Working evidence goes to <scratch-or-operations-folder>.
 - <Protected paths> require separate approval.
 
 ## Skills
-
 Read <relevant-skill-path>/SKILL.md for <task>.
 
 ## Verify
-
 Run <validator-or-self-test>. Inspect <rendered-output> visually.
 Record evidence and any unresolved checks before declaring completion.
 ```

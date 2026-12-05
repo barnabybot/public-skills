@@ -1,100 +1,78 @@
 ---
 name: graph
-version: 1.2.0
+version: 0.2.0
 description: >-
-  Track a programme of work as a dependency graph of tasks and their status. Use for /graph,
-  work graphs, project state, what is left to do, node status, blocked or stale work, gates
-  awaiting a decision, and agent transition logs. NOT for charts or data visualisation.
+  Track a programme of work as a dependency graph of tasks and their status.
+  Use for /graph, work graphs, project state, what is left to do, node status,
+  blocked or stale work, gates awaiting a decision, and agent transition logs.
+  Not for data charts.
+allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 fallback: >-
-  If Python or PyYAML is unavailable, read the state YAML directly and report the graph as
-  text. Group nodes by stage and status, then report ready, gated, blocked and stale work.
-  Never hand-edit the rendered HTML; leave it stale and say so.
-allowed-tools:
-  - Read
-  - Write
-  - Edit
-  - Grep
-  - Glob
-  - Bash
+  If Python or PyYAML is unavailable, read the state YAML directly and report
+  the graph as text: nodes by stage with status, then ready, gated, blocked and
+  stale items. Never hand-edit the rendered HTML; leave it stale and say so.
 ---
 
-# /graph work-graph renderer
+# graph
 
-One programme of work, one YAML state file and one interactive HTML graph. Agents edit
-the state; the page is derived from it. The render also maintains a transition log and a
-fingerprint record beside the state file. Never hand-edit the HTML, because the next render
-overwrites it.
+One programme, one YAML state file (`<stem>.state.yaml`), one derived HTML
+render (`<stem>.html`), one append-only transition log (`<stem>.events.jsonl`),
+and machine-managed hashes (`<stem>.fingerprints.json`). Agents edit only
+`.state.yaml`; never hand-edit `.html` or `.fingerprints.json`.
+
+## Commands
+
+Run `scripts/render-graph.py --help` for full options. Exit codes: `0` clean,
+`1` check/schema failure, `5` (`--check` only) render drift or stale node.
 
 ```bash
-R=scripts/render-graph.py                         # relative to this skill
-python3 $R <programme>.state.yaml                 # render
-python3 $R <programme>.state.yaml --open          # render, then show it in cmux
-python3 $R <programme>.state.yaml --check         # validate, write nothing, exit 5 on drift
-python3 $R <programme>.state.yaml --frontier      # list unblocked frontier nodes read-only
-python3 $R <programme>.state.yaml --frontier --json  # machine-readable frontier and overlaps
-python3 $R <programme>.state.yaml --permissive    # breaking checks become warnings
-python3 $R <programme>.state.yaml --actor codex   # attribute logged transitions
-python3 scripts/selftest.py                       # smoke tests, run after any change
+python3 skills/graph/scripts/render-graph.py <programme>.state.yaml --actor <actor>
+python3 skills/graph/scripts/render-graph.py <programme>.state.yaml --open
+python3 skills/graph/scripts/render-graph.py <programme>.state.yaml --check
+python3 skills/graph/scripts/render-graph.py <programme>.state.yaml --frontier --json
+python3 skills/graph/scripts/selftest.py
 ```
 
-**T3 Code.** Render without `--open`. To show the graph in the conversation,
-pass the rendered HTML to `html_preview` then `html_render`. Use these display
-tools without starting a server or opening a cmux pane.
+- **T3 Code display:** render without `--open`, then pass `<stem>.html` to
+  `html_preview` and `html_render`.
+- **cmux display:** pass `--open` when a human will inspect the page so visual
+  layout defects are caught.
+- **Location:** keep all four files beside the project (`derive:` resolves paths
+  relative to `.state.yaml`; hardcoded user home paths are rejected).
 
-**Look at the page in cmux.** `--open` renders and then opens the file in the cmux browser
-pane, waits for the load to complete and prints the page title back. Use it whenever
-a human is going to read the result. It is never fatal. A run with no cmux on PATH
-prints one line and still renders, so cron and pre-commit are unaffected. It
-refuses to combine with `--check`, which writes nothing and would therefore show a
-stale page.
+## Statuses and invariants
 
-This exists because the checks in this skill guard the numbers and nothing guards the
-layout. Every layout defect found so far was found by looking: clipped stage labels, a
-footer naming the wrong state file, an overflowing node, and a node whose sub-line sat
-0.2px inside its own border.
+Statuses: `done`, `ready`, `queue`, `block`, `gate`, `fail`, `stale`.
+- Keep `gate` hand-set (explicit human decision). Never write `stale` by hand;
+  `output:` + `inputs:` computes content-hash staleness automatically and
+  rebuilding the output clears it.
+- With `derive:` present, strings are evaluated as Python f-strings; use single
+  quotes inside braces (`{CS['a']}`) for Python 3.9 compatibility. Without
+  `derive:`, braces are literal.
+- Text overflow is measured in pixels per box width (warns by default; set
+  `meta.width_check: break` once clean). `meta.maxlen` is an optional cap.
+- Always rerun the renderer with `--actor` after a status edit so
+  `.events.jsonl` logs the transition.
 
-Each programme owns a set of files beside its state file:
+## Authoring and draining a runnable graph
 
-| File | What it is |
+- **Schema:** see [references/state-schema.md](references/state-schema.md). Put
+  locked decisions and test seams in `meta.spec` (and node `spec`), keeping card
+  labels short. Demo fixture: [assets/demo.state.yaml](assets/demo.state.yaml).
+- **Dependencies and slices:** add `dependencies` only for real blockers; size
+  each node to one fresh context window with list-form `acceptance` checks;
+  declare `touches` on shared files so `--frontier` flags overlaps.
+- **Push gates right:** pair one early `gate` after the thin slice with one
+  final `gate` before merge/publish.
+- **Drain workflow:** read [references/run-frontier.md](references/run-frontier.md).
+  Only the coordinator edits `.state.yaml`; route multi-worker dispatch through
+  `orchestrator` and stop when `actionable` is empty.
+
+## Error recovery
+
+| Failure | Fix |
 |---|---|
-| `<stem>.state.yaml` | The state. Hand- or agent-edited. The only file anyone writes. |
-| `<stem>.html` | The render. Overwritten every run. |
-| `<stem>.events.jsonl` | Transition log, appended when a node's status moves. |
-| `<stem>.fingerprints.json` | Content hashes behind the `stale` status. Machine-managed. |
-
-Exit codes: `0` fine · `1` a check broke or the file is malformed · `5` (`--check` only)
-the render would change or a node reads stale. This follows the `cog --check` convention;
-`cog` is not required.
-
-## Where a state file lives
-
-**A state file lives with the project it describes**, because `derive:` resolves its
-sources relative to the state file. Keep the trio together and keep it beside the work.
-For example, use `docs/<programme>.state.yaml` in a project repository.
-
-A vault needs **Settings → Files & Links → Detect all file extensions** turned on, or the
-`.state.yaml` and `.jsonl` files are invisible in its file explorer.
-
-Needs Python 3.9+ and PyYAML (`python3 -m pip install --user pyyaml`). `--open` also needs
-[cmux](https://cmux.com); without it, open the HTML in any browser.
-
-## Interactive graph
-
-The rendered page draws a dependency DAG across stages. It provides:
-
-- explicit dependency edges, with an optional all-edges or focused view;
-- a frontier filter for nodes whose upstream dependencies are done;
-- foldable stages, search, status filters and an inspector for each node;
-- foldable child branches declared with `children`;
-- owner, acceptance condition, output and dependency details in the inspector.
-
-Click a node to inspect it, a stage gutter to fold its stage, or a branch badge to expand
-its child nodes. These controls are local to the generated HTML and need no server.
-
-## Conventions, schema & frontier runbook
-
-Read [`references/conventions.md`](references/conventions.md) for statuses,
-`derive:` / `checks:`, content-hash staleness and editing habits. Read
-[`references/state-schema.md`](references/state-schema.md) for the YAML schema
-and `--frontier --json` contract. When draining a graph to the next gate, read
-[`references/run-frontier.md`](references/run-frontier.md) first.
+| Failing `derive` check or invalid YAML | Fix source data or expression before rerunning; use `--permissive` only while drafting, then verify strictly. |
+| Pixel overflow warning or break | Shorten `label`, `sub` or `note`; move detail to `acceptance` or `meta.spec`. |
+| Stale node blocking frontier | Rebuild the declared `output` from current `inputs` and rerun `render-graph.py`. |
+| Overlapping `touches` in `--frontier` | Serialise colliding nodes in separate waves rather than running concurrent worktrees on shared files. |
