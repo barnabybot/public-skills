@@ -16,6 +16,8 @@ run_bg() {
 
 run_bg binary-ratchet python3 "$ROOT/scripts/check_binary_ratchet.py" --repo "$ROOT"
 run_bg comment-ratchet python3 "$ROOT/scripts/check_code_comments.py" --root "$ROOT" --ratchet
+run_bg public-hygiene python3 "$ROOT/scripts/check_public_hygiene.py" --repo "$ROOT"
+run_bg public-hygiene-tests python3 -m unittest "$ROOT/scripts/test_public_hygiene.py"
 run_bg validate-all env SHOT_OUT="$TMP/validate" bash "$ROOT/.agents/skills/verify-public-skills/scripts/validate-all"
 run_bg model-routing-check python3 "$ROOT/skills/model-routing/scripts/check.py" --no-live --no-log
 run_bg model-routing-tests python3 -m unittest discover -s "$ROOT/skills/model-routing/scripts" -p 'test_*.py'

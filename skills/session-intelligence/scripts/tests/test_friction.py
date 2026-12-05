@@ -287,7 +287,7 @@ class OrchestratorSignatureTests(unittest.TestCase):
         self.assertEqual(fired(ev_agent_outside_home, "orchestrator"), ["orchestrator-native-subagent-boundary"])
 
         ev_spawn_outside_home = [
-            user("review DAS notes"),
+            user("review Ops notes"),
             self._tool(
                 "spawn_agent",
                 {"message": "audit ~/Vaults/Ops/plan.md"},

@@ -84,6 +84,8 @@ jobs:
               ("model-routing-check", [sys.executable, "skills/model-routing/scripts/check.py", "--no-live", "--no-log"], None),
               ("comment-ratchet", [sys.executable, "scripts/check_code_comments.py", "--ratchet"], None),
               ("binary-ratchet", [sys.executable, "scripts/check_binary_ratchet.py"], None),
+              ("public-hygiene", [sys.executable, "scripts/check_public_hygiene.py"], None),
+              ("public-hygiene-tests", [sys.executable, "-m", "unittest", "scripts/test_public_hygiene.py"], None),
               ("hygiene-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/hygiene/scripts", "-p", "test_*.py"], None),
               ("editorial-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/editorial-review/scripts/tests"], None),
               ("skill-manager-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/skill-manager/scripts/tests", "-p", "test_*.py"], None),
