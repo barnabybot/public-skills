@@ -26,7 +26,7 @@ and state your reading above the panel.
 - Create - scaffold a new skill (`references/authoring-spec.md`)
 - Review - pre-ship pass via `scripts/validate.sh` and `references/review-checklist.md`
 - Audit - score every `SKILL.md` on seven dimensions (`scripts/skill_audit.py` / `workflows/skill-audit.workflow`)
-- Plumbing - naming, symlinks and catalogue sync (`references/naming-conventions.md`, `references/discovery-workflow.md`)
+- Plumbing - naming, symlinks and catalogue sync (`references/naming-conventions.md`, `README.md`)
 - settled by: "new skill" (Create); "review" or "before I ship" (Review); "audit" (Audit); "symlink", "rename" or "drift" (Plumbing)
 
 **Target** - Which skills?
@@ -56,7 +56,6 @@ one-sentence purpose plus trigger phrases.
 | Folder layout, frontmatter, description, length budget | [references/authoring-spec.md](references/authoring-spec.md) |
 | Human-judgement pre-ship checklist and create-vs-extend | [references/review-checklist.md](references/review-checklist.md) |
 | Folder/name rules and renames | [references/naming-conventions.md](references/naming-conventions.md) |
-| Discovery, symlinks and tree-wide audit | [references/discovery-workflow.md](references/discovery-workflow.md) |
 | Intake panel contract and host rendering | [references/intake-spec.md](references/intake-spec.md) |
 
 Validation bar:

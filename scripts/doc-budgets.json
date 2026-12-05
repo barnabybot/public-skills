@@ -1,0 +1,38 @@
+{
+  "budgets": {
+    ".agents/skills/verify-public-skills": 3049,
+    "AGENTS.md": 5683,
+    "README.md": 6511,
+    "docs/adr/0001-public-skills-tooling-decisions.md": 2481,
+    "docs/adr/README.md": 424,
+    "home/global.md": 4656,
+    "skills/cmux": 9038,
+    "skills/editorial-review": 17462,
+    "skills/graph": 9480,
+    "skills/hygiene": 16308,
+    "skills/model-routing": 8960,
+    "skills/orchestrator": 14708,
+    "skills/recall": 4509,
+    "skills/session-intelligence": 45388,
+    "skills/skill-manager": 14372,
+    "skills/vault-setup": 11701
+  },
+  "measured": {
+    ".agents/skills/verify-public-skills": 2949,
+    "AGENTS.md": 5572,
+    "README.md": 6384,
+    "docs/adr/0001-public-skills-tooling-decisions.md": 2381,
+    "docs/adr/README.md": 324,
+    "home/global.md": 4556,
+    "skills/cmux": 8861,
+    "skills/editorial-review": 17120,
+    "skills/graph": 9295,
+    "skills/hygiene": 15989,
+    "skills/model-routing": 8785,
+    "skills/orchestrator": 14420,
+    "skills/recall": 4409,
+    "skills/session-intelligence": 44499,
+    "skills/skill-manager": 14091,
+    "skills/vault-setup": 11472
+  }
+}

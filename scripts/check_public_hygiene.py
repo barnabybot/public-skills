@@ -25,7 +25,8 @@ BANNED_LOCAL_SKILLS = frozenset({"delete-comment"})
 SCAN_SUFFIXES = frozenset({
     ".md", ".py", ".sh", ".json", ".yaml", ".yml", ".toml", ".workflow", ".tmpl", ".txt",
 })
-MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)\s]+)\)")
+MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\n]+)\)")
+INLINE_CODE_RE = re.compile(r"`[^`]*`")
 ADR_FILE_RE = re.compile(r"^\d{4}-[a-z0-9-]+\.md$")
 PLACEHOLDER_MARKERS = ("<", ">", "{", "}", "*", "...", "$", "YYYY", "NNNN", "|", "~")
 VAULT_TYPES = ("agents", "operations", "personal", "projects", "wiki")
@@ -267,9 +268,12 @@ def check_markdown_links(repo: Path) -> list[Finding]:
                 continue
             if in_fence:
                 continue
-            for match in MD_LINK_RE.finditer(line):
-                href = match.group(1)
-                if href.startswith(("http://", "https://", "mailto:", "#", "file://")):
+            for match in MD_LINK_RE.finditer(INLINE_CODE_RE.sub("", line)):
+                raw_href = match.group(1).strip()
+                href = raw_href.split()[0] if raw_href else ""
+                if href.startswith("<") and href.endswith(">"):
+                    href = href[1:-1]
+                if not href or href.startswith(("http://", "https://", "mailto:", "#", "file://")):
                     continue
                 target = href.split("#", 1)[0].split("?", 1)[0]
                 if not target or any(m in target for m in PLACEHOLDER_MARKERS):
@@ -330,10 +334,14 @@ def check_domain_contracts(repo: Path) -> list[Finding]:
 
 def check_steering_voice(repo: Path) -> list[Finding]:
     findings: list[Finding] = []
-    for rel in ("AGENTS.md", "home/global.md"):
-        p = repo / rel
+    targets: list[Path] = [repo / "AGENTS.md", repo / "home/global.md"]
+    skills_dir = repo / "skills"
+    if skills_dir.is_dir():
+        targets.extend(sorted(skills_dir.glob("*/SKILL.md")))
+    for p in targets:
         if not p.is_file():
             continue
+        rel = p.relative_to(repo).as_posix()
         in_fence = False
         for line_no, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if line.strip().startswith("```"):
@@ -342,7 +350,7 @@ def check_steering_voice(repo: Path) -> list[Finding]:
             if in_fence:
                 continue
             if "\u2014" in line:
-                findings.append(Finding(rel, line_no, "steering-em-dash", "Em dash found in root steering document."))
+                findings.append(Finding(rel, line_no, "steering-em-dash", f"Em dash found in {rel}."))
     return findings
 
 

@@ -87,13 +87,18 @@ class PublicHygieneTests(unittest.TestCase):
             _make_minimal_repo(root)
             (root / "home" / "global.md").write_text("# Global\n\nBad \u2014 dash.\n", encoding="utf-8")
             (root / "skills" / "demo" / "SKILL.md").write_text(
-                "---\nname: demo\ndescription: Demo.\n---\n\nSee [missing](nope.md).\n" + ("line\n" * 100),
+                "---\nname: demo\ndescription: Demo.\n---\n\nSee `[ignored](no-file.md)` and [missing](nope.md \"title\").\n**Choice** \u2014 Bad dash.\n" + ("line\n" * 100),
                 encoding="utf-8",
             )
-            rules = {f.rule for f in hygiene.run_all_checks(root, check_budgets=False)}
+            findings = hygiene.run_all_checks(root, check_budgets=False)
+            rules = {f.rule for f in findings}
             self.assertIn("steering-em-dash", rules)
             self.assertIn("skill-line-ceiling", rules)
             self.assertIn("broken-markdown-link", rules)
+            broken = [f.message for f in findings if f.rule == "broken-markdown-link"]
+            self.assertEqual(broken, ["Broken relative link: nope.md"])
+            em_paths = {f.path for f in findings if f.rule == "steering-em-dash"}
+            self.assertEqual(em_paths, {"home/global.md", "skills/demo/SKILL.md"})
 
     def test_doc_budgets_fail_when_exceeded(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
