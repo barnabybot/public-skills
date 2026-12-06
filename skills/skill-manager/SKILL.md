@@ -1,96 +1,74 @@
 ---
 name: skill-manager
-version: 1.2.0
-fallback: "If validate.sh cannot run, apply references/review-checklist.md by hand."
-attribution: "Structure and progressive-disclosure patterns adapted from Artem Zhutov's skill-management skill"
+version: 0.3.1
 description: >-
-  Create and review agent skills. Use for /skill-manager, "new skill", "review this skill",
-  "audit my skills", skill descriptions, validation, naming or symlink issues.
-allowed-tools: [Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion]
+  Create and review Skills packages. Use for skill authoring, descriptions,
+  validation, naming or symlink issues.
+allowed-tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion
+fallback: >-
+  If validate.sh cannot run, apply references/review-checklist.md manually and
+  open the PR on a feature branch.
+attribution: Structure and progressive-disclosure patterns adapted from Artem Zhutov's skill-management skill
 ---
 
-# skill-manager — authoring and quality guide
+# skill-manager
 
-The router for skill authoring. Skills are self-contained folders: a SKILL.md
-router under 100 lines, with detail pushed into `references/`, `workflows/`,
-`scripts/`, `templates/`, and `docs/`. Read the reference for the task in hand.
+Author, review, audit and maintain portable skills under `skills/<name>/`. Keep
+`SKILL.md` at or under 100 lines (hard cap 500) and push detail into
+`references/`, `workflows/` and `scripts/`.
 
 ## Intake
 
-One panel, before any reference under `references/` or any skill folder is
-read. Skip what the request settles; say what you read in the line above the
-panel.
+One panel, before reading references or skill folders. Skip settled questions
+and state your reading above the panel.
 
-**Task** — What is the job?
-- Create — scaffold a new skill: folder, frontmatter, description, the length budget (`references/authoring-spec.md`)
-- Review — the pre-ship pass on a skill: `scripts/validate.sh`, then the checklist (`references/review-checklist.md`)
-- Audit — every SKILL.md in the tree scored on seven dimensions, worst first (`scripts/skill_audit.py`, `workflows/skill-audit.workflow`)
-- Plumbing — names, renames and symlinks (`references/naming-conventions.md`, `references/discovery-workflow.md`)
-- settled by: "new skill" (Create); "review" or "before I ship" (Review); "audit" (Audit); "symlink" or "rename" (Plumbing)
+**Task** - What is the job?
+- Create - scaffold a new skill (`references/authoring-spec.md`)
+- Review - pre-ship pass via `scripts/validate.sh` and `references/review-checklist.md`
+- Audit - score every `SKILL.md` on seven dimensions (`scripts/skill_audit.py` / `workflows/skill-audit.workflow`)
+- Plumbing - naming, symlinks and catalogue sync (`references/naming-conventions.md`, `README.md`)
+- settled by: "new skill" (Create); "review" or "before I ship" (Review); "audit" (Audit); "symlink", "rename" or "drift" (Plumbing)
 
-**Target** — Which skills?
-- Named — one skill, by name or path, given after the panel
-- Branch diff — every skill the current branch touches against `origin/main`
-- Whole tree — every skill under the skills root
-- settled by: a skill name or path (Named); Audit (Whole tree); Create (the new skill)
+**Target** - Which skills?
+- Named - one skill by name or path, given after the panel
+- Worktree diff - skills touched on the current branch vs `origin/main`
+- Whole tree - every skill under `skills/`
+- settled by: a skill name/path (Named); Audit (Whole tree); Create (new skill)
 
-**Standard** — Which bar?
-- Automated — `scripts/validate.sh` alone: FAILs block, WARNs advise (the default)
-- Full checklist — the automated bar plus the human-judgement items: voice, description quality, collision, worked example, `parent:`
-- settled by: "full review" or "checklist" (Full checklist); Audit (the seven dimensions)
+**Standard** - Which bar?
+- Automated - `scripts/validate.sh` + repo hygiene checks (default)
+- Full checklist - automated bar plus human-judgement items in `references/review-checklist.md`
+- settled by: "full review" or "checklist" (Full checklist); Audit (seven dimensions)
 
-**Delivery** — What comes back?
-- Report — findings and the fixes named; nothing edited (the default)
-- Apply — the fixes made in the working tree, one edit per file, diffs shown
+**Delivery** - What comes back?
+- Report - findings and fixes named; zero edits (default)
+- Apply - fixes applied in a branch or worktree with diffs shown
 - settled by: "fix it" (Apply)
 
-Text fields, one message after the panel: the skill name or path, and for
-Create the purpose in one sentence and the trigger phrases.
+Text fields, one message after the panel: skill name/path, and for Create
+one-sentence purpose plus trigger phrases.
 
-## References
+## References and tooling
 
-| Task | Read |
+| Task | Source |
 |---|---|
-| Folder layout, frontmatter fields, the description spec, length budget, progressive disclosure, when to add scripts | `references/authoring-spec.md` |
-| The full pre-ship review checklist + when-to-create-vs-extend | `references/review-checklist.md` |
-| Folder/name rules, families, native vs adopted children, renaming | `references/naming-conventions.md` |
-| Where the harness looks for skills, symlinking, validating, auditing the whole tree | `references/discovery-workflow.md` |
-| The intake panel: one panel first, every option explained, host rendering, required answers | `references/intake-spec.md` |
-| Small CLIs an agent runs, and the advisory lint | `references/cli-standard.md` |
+| Small agent CLIs (`--help`, `--json`, `--dry-run`) | [references/cli-standard.md](references/cli-standard.md) |
+| Folder layout, frontmatter, description, length budget | [references/authoring-spec.md](references/authoring-spec.md) |
+| Human-judgement pre-ship checklist and create-vs-extend | [references/review-checklist.md](references/review-checklist.md) |
+| Folder/name rules and renames | [references/naming-conventions.md](references/naming-conventions.md) |
+| Intake panel contract and host rendering | [references/intake-spec.md](references/intake-spec.md) |
 
-## The two non-negotiables
-
-- **Description quality.** The `description:` field is the only text the agent
-  reads when deciding to load a skill. ≤1024 chars, third person, naming
-  concrete trigger phrases and the slash command. See
-  `references/authoring-spec.md`.
-- **Length budget.** SKILL.md under 100 lines; 100-200 warns; over 200 splits
-  into references. Parent routers may reach 200 but no further. Content used
-  <20% of the time or over 50 lines moves to a sibling file.
-
-## Validate before shipping
-
-`scripts/validate.sh <skill-dir>` is the single automated bar — the
-machine-checkable subset of the review checklist. Run it on any skill; FAILs
-block, WARNs are advisory. Human-judgement items (voice, description quality,
-collision, worked example, `parent:` field) stay manual.
-
+Validation bar:
 ```bash
-scripts/validate.sh ~/.claude/skills/my-skill
-python3 scripts/cli_lint.py ~/.claude/skills/my-skill
+bash skills/skill-manager/scripts/validate.sh skills/<name>
+python3 skills/skill-manager/scripts/cli_lint.py skills/<name>
+python3 skills/skill-manager/scripts/skill_audit.py run --harness auto --out-html "<report.html>" --json
 ```
 
-`cli_lint.py` is advisory. It reports thin `--help`, missing `--json`, a writer without `--dry-run`, and terse errors. Findings do not fail `validate.sh`.
+## Error recovery
 
-## Audit the whole tree
-
-`scripts/skill_audit.py` (with `workflows/skill-audit.workflow` for hosts with
-`run_workflow`) scores every `SKILL.md` on seven dimensions (total /35), ranks
-worst-first, and names the single highest-value fix plus the top five:
-
-```bash
-python3 scripts/skill_audit.py run --root ~/my-skills --harness auto \
-  --out-html "$AGENT_NOTES/Audits/YYYY-MM-DD skill-audit.html" --json
-```
-
-Details and workflow usage live in `references/discovery-workflow.md`.
+| Failure | Fix |
+|---|---|
+| `validate.sh` unavailable | Apply `references/review-checklist.md` manually and note the skipped automated check. |
+| Skill fails validation or `cli_lint.py` | Fix frontmatter, `## Intake`, line ceiling or CLI flags and re-run `validate.sh`. |
+| Missing harness symlink after create/rename | Link `skills/<name>` into `~/.agents/skills/` and provider folders; update `README.md`. |

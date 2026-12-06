@@ -3,3 +3,4 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 python3 "$ROOT/scripts/check_binary_ratchet.py" --repo "$ROOT" --staged
 python3 "$ROOT/scripts/check_code_comments.py" --root "$ROOT" --ratchet --staged
+python3 "$ROOT/scripts/check_public_hygiene.py" --repo "$ROOT"

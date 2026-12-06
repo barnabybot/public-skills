@@ -59,15 +59,22 @@ def audit(root: Path) -> tuple[int, list[tuple[str, str]]]:
     return len(chosen), gaps
 
 
+def _top_excludes(root: Path) -> set[str]:
+    if (root / "SKILL.md").is_file():
+        return EXCLUDE_TOP - {"scripts"}
+    return EXCLUDE_TOP
+
+
 def discover(root: Path) -> list[Path]:
     found: list[Path] = []
+    top_excludes = _top_excludes(root)
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
         rel_dir = Path(dirpath).relative_to(root)
         if rel_dir == Path("."):
             dirnames[:] = [
                 name
                 for name in dirnames
-                if name not in EXCLUDE_TOP and not name.startswith(".")
+                if name not in top_excludes and not name.startswith(".")
             ]
         else:
             dirnames[:] = [
@@ -97,7 +104,8 @@ def discover(root: Path) -> list[Path]:
 
 def skill_tree(root: Path, directory: Path) -> bool:
     rel = directory.relative_to(root)
-    if rel.parts and (rel.parts[0] in EXCLUDE_TOP or rel.parts[0].startswith(".")):
+    top_excludes = _top_excludes(root)
+    if rel.parts and (rel.parts[0] in top_excludes or rel.parts[0].startswith(".")):
         return False
     if any(part in SKIP_PARTS or part.startswith("_archive") for part in rel.parts):
         return False

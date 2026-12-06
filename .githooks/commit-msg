@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+msg_file="${1:?commit message file required}"
+subject="$(head -n 1 "$msg_file" | tr -d '\r')"
+if [ -z "$subject" ]; then
+  echo "commit-msg FAIL: empty commit subject" >&2
+  exit 1
+fi
+case "$subject" in
+  Merge\ *|Revert\ *) exit 0 ;;
+esac
+len=${#subject}
+if [ "$len" -gt 72 ]; then
+  echo "commit-msg FAIL: subject is $len chars (max 72): $subject" >&2
+  exit 1
+fi

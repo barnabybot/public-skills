@@ -1,34 +1,27 @@
-# Open browser pages in one pane
+# Browser Pane Workflow
 
-Apply the [browser defaults](../SKILL.md#browser-sessions) to every browser page opened through cmux or orchestrator.
+Keep the terminal on the left and open all browser pages as tabs in one right-hand pane (~50% width).
 
-1. Run `cmux identify --json`. Capture the caller's workspace, window and terminal pane. Use `CMUX_WORKSPACE_ID` when present and confirm that it matches the caller. The selected workspace can belong to another task.
-2. Inspect `cmux list-panes` and `cmux list-pane-surfaces` in that workspace. Reuse its existing right-hand browser pane. Preserve the user's existing layout and tabs.
-3. If the browser pane is absent, focus the terminal pane and create one browser pane to its right. The default split is 50/50. Substitute the captured identities for the sample refs:
+1. Run `cmux identify --json` (confirm `CMUX_WORKSPACE_ID` matches the caller; the selected sidebar workspace may belong to another task).
+2. Inspect `cmux list-panes` and `cmux list-pane-surfaces` to reuse an existing right-hand browser pane.
+3. If none exists, focus the terminal pane and split right:
 
 ```bash
 cmux focus-pane --pane pane:T --workspace workspace:N --window window:W
 cmux new-pane --type browser --direction right --workspace workspace:N --window window:W --url 'https://example.com' --focus true
 ```
 
-Read `pane_ref` and `surface_ref` from the result. Use the returned browser pane for each later page:
+4. Open subsequent pages as tabs in that browser pane (`file://` URLs must be absolute with spaces encoded as `%20`):
 
 ```bash
-cmux new-surface --type browser --pane pane:M --workspace workspace:N --window window:W --url 'https://example.org' --focus true
+cmux new-surface --type browser --pane pane:M --workspace workspace:N --window window:W --url 'file:///abs/path/report%20name.html' --focus true
 ```
 
-4. For local HTML, pass an absolute `file://` URL and encode spaces as `%20`:
-
-```bash
-cmux new-surface --type browser --pane pane:M --workspace workspace:N --window window:W --url 'file:///absolute/path/report%20name.html' --focus true
-```
-
-5. Verify placement with `cmux tree --workspace workspace:N --window window:W --json`. Confirm the first split is about `0.5` and each browser tab belongs to the same browser pane. Check every new page using its returned surface:
+5. Verify layout (`cmux tree --workspace workspace:N --window window:W --json`) and page load:
 
 ```bash
 cmux browser --surface surface:S wait --load-state complete --timeout-ms 10000
-cmux browser --surface surface:S get title
-cmux browser --surface surface:S get url
+cmux browser --surface surface:S get title && cmux browser --surface surface:S get url
 ```
 
-Confirm the expected title and URL before reporting completion. If the workspace is hidden, `--focus true` can leave it hidden. Select the captured workspace when the user asks to see the result, then confirm the intended tab is visible.
+If the workspace is hidden, call `cmux select-workspace` when the user asks to view the page.

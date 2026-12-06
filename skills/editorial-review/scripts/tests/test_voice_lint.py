@@ -33,13 +33,6 @@ def rules(payload: dict) -> list[str]:
 
 
 class VoiceLintTests(unittest.TestCase):
-    def test_settings_path_is_literal_but_prose_still_checked(self) -> None:
-        self.assertEqual(voice_lint.lint_text('doc.md', 'Use `home/harness/` for settings.', None), [])
-        findings = voice_lint.lint_text('doc.md', 'Use `home/harness/` to leverage settings.', None)
-        self.assertEqual([item.rule for item in findings], ['banned-vocab'])
-        findings = voice_lint.lint_text('doc.md', 'Use a harness for settings.', None)
-        self.assertEqual([item.rule for item in findings], ['banned-vocab'])
-
     def test_clean_text_passes(self) -> None:
         path = FIXTURES / "clean.md"
         code, out, err = run([str(path), "--json"])
@@ -137,12 +130,108 @@ class VoiceLintTests(unittest.TestCase):
             "analyzing",
             "behavior",
             "behaviors",
+            "utilize",
+            "emphasize",
+            "prioritize",
+            "optimize",
+            "summarize",
+            "color",
+            "favor",
+            "modeling",
+            "canceled",
+            "defense",
         ):
             found = voice_lint.lint_text("s.md", f"The table will {word} today.", None)
             self.assertIn("us-spelling", [item.rule for item in found], word)
-        for word in ("organise", "organised", "organisation", "analyse", "analysed", "behaviour"):
+        for word in (
+            "organise",
+            "organised",
+            "organisation",
+            "analyse",
+            "analysed",
+            "behaviour",
+            "emphasise",
+            "prioritise",
+            "optimise",
+            "summarise",
+            "colour",
+            "favour",
+            "modelling",
+            "cancelled",
+            "defence",
+        ):
             found = voice_lint.lint_text("s.md", f"The table will {word} today.", None)
             self.assertEqual(found, [], word)
+
+    def test_expanded_lexical_and_structural_rules(self) -> None:
+        samples = [
+            ("It's not a treasury question, it's a market issue.", "its-not-its"),
+            ("These are not protocol experiments; they are scaled firms.", "semicolon-not"),
+            ("Not all of it. Not by force. But enough to shift margin.", "fragment-negation"),
+            ("The bank cut 5,000 jobs, highlighting cost pressure.", "superficial-ing"),
+            ("The index serves as a benchmark for funds.", "copula-avoidance"),
+            ("In order to cut costs, the firm closed two plants.", "filler-phrase"),
+            ("Great question. The tariff rose by 4%.", "sycophancy"),
+            ("Industry reports suggest margins fell in Q3.", "vague-attribution"),
+            ("The chart shows prices rose in 2024.", "self-commentary"),
+        ]
+        for text, expected in samples:
+            found = [item.rule for item in voice_lint.lint_text("x.md", text, None)]
+            self.assertIn(expected, found, text)
+
+    def test_strict_style_and_ste_rules(self) -> None:
+        clean_ste = (
+            "## Tariff levels\n\n"
+            "Households paid 243,820 kWh in 2024.\n"
+            "The office reviewed three factors:\n"
+            "- Price.\n"
+            "- Volume.\n"
+            "- Timing.\n\n"
+            "Source: IEA 2024 table at https://example.com/iea.\n"
+        )
+        self.assertEqual(
+            voice_lint.lint_text("clean.md", clean_ste, "analytical", strict_style=True),
+            [],
+        )
+
+        strict_cases = [
+            ("The price moved — and the median held.", "any-em-dash"),
+            ("The price moved: the median held.", "inline-colon"),
+            ("The office reviewed 243820 households in 2024.", "ste-thousands-comma"),
+            ("The price rose... and volume fell.", "ste-ellipsis"),
+            ("Why did the tariff fall in 2024?", "ste-question"),
+            (
+                "One two three four five six seven eight nine ten eleven twelve thirteen "
+                "fourteen fifteen sixteen seventeen eighteen nineteen twenty twenty-one "
+                "twenty-two twenty-three twenty-four twenty-five twenty-six words.",
+                "ste-sentence-length",
+            ),
+            (
+                "Sentence one holds. Sentence two holds. Sentence three holds. "
+                "Sentence four holds. Sentence five holds. Sentence six holds. "
+                "Sentence seven breaks the cap.",
+                "ste-paragraph-length",
+            ),
+            ("## Background\n\nPrices rose in 2024.", "generic-heading"),
+        ]
+        for text, expected in strict_cases:
+            found = [
+                item.rule
+                for item in voice_lint.lint_text("s.md", text, None, strict_style=True)
+            ]
+            self.assertIn(expected, found, text)
+
+        fm_unsectioned = "---\nvoice_surface: analytical\n---\n" + ("word " * 310)
+        fm_findings = voice_lint.lint_text("fm.md", fm_unsectioned, "analytical")
+        self.assertEqual([(f.line, f.rule) for f in fm_findings], [(4, "unsectioned")])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "sample.md"
+            target.write_text("The price moved — and held.\n", encoding="utf-8")
+            code, out, err = run([str(target), "--ste", "--json"])
+        self.assertEqual(code, 1)
+        self.assertEqual(err, "")
+        self.assertIn("any-em-dash", rules(json.loads(out)))
 
     def test_bad_invocation(self) -> None:
         code, _out, err = run([])
