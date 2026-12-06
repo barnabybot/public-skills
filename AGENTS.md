@@ -30,6 +30,9 @@ harnesses never silently skip your rules.
   templates into `harness/` (merge shared keys; keep credentials and
   machine-local paths outside Git).
 
+Before planning or editing in another repo, read its root `AGENTS.md` and any
+nested `AGENTS.md` that applies to the files you'll touch.
+
 | Destination | Path | Instructions |
 |---|---|---|
 | Home Repo | `<your-home-repo>` | This file |
