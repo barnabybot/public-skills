@@ -1,108 +1,157 @@
-# Home Repo instructions
+# Home
 
-This repository can serve as `<your-home-repo>`. Global steering lives in
-[home/global.md](home/global.md). Keep the repository map and local policy here.
-Read both before cross-repo work.
-
-## Harness symlinks
-
-Symlink `home/global.md` into every provider instruction path your harnesses read
-(create parent folders first, use an absolute path, and merge existing rules):
+This file is the unified `<your-home-repo>/AGENTS.md` starter for a Home Repo
+holding universal steering, reusable skills (`skills/`), shared docs (`docs/`),
+and optional harness config (`home/harness/`). Replace `<your-home-repo>` with
+your absolute checkout path (e.g. `~/Repos/home`) and symlink this single file
+into every provider instruction path your harnesses read:
 
 ```sh
-ln -s <your-home-repo>/home/global.md ~/.claude/CLAUDE.md
-ln -s <your-home-repo>/home/global.md ~/.codex/AGENTS.md
-ln -s <your-home-repo>/home/global.md ~/.gemini/GEMINI.md
+ln -s <your-home-repo>/AGENTS.md ~/.claude/CLAUDE.md
+ln -s <your-home-repo>/AGENTS.md ~/.codex/AGENTS.md
+ln -s <your-home-repo>/AGENTS.md ~/.gemini/GEMINI.md
 ```
 
-Keep root `AGENTS.md` as the repo map with `CLAUDE.md` and `GEMINI.md` symlinked
-to `AGENTS.md`. (Or fold global steering into one unified root `AGENTS.md` and
-point all three global links there.)
+Keep root `CLAUDE.md` and `GEMINI.md` symlinked to `AGENTS.md` so multi-provider
+harnesses never silently skip your rules.
 
-Optional `home/harness/` templates may hold declarative tool settings (merge
-shared keys into live config; keep credentials and machine paths outside Git).
+## Repo map
 
-## Customise the map
-
-- Replace `<your-home-repo>` with your absolute checkout path (e.g. `~/Repos/home`).
-- Set `$VAULTS_ROOT` (default `~/vaults`) and keep Git repos under `~/Repos/`
-  (never nest a Git repo inside a synced vault).
-- Set `$AGENT_NOTES` (default `~/agent-notes`) to your agents vault root.
-- Replace placeholder `<provider-a-model-id>` / `<provider-b-model-id>` entries in
-  `skills/model-routing/references/routing-catalog.json` before dispatching work.
-- Read each destination's `AGENTS.md` before changing its files.
+- [README.md](README.md) lists all ten shared skills (`skills/<name>/SKILL.md`,
+  100-line ceiling enforced by `scripts/check_public_hygiene.py`). Mount shared
+  skills into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, and
+  `~/.cursor/skills/`. Keep repo-local skills in `.agents/skills/<name>/` with
+  relative symlinks `../../.agents/skills/<name>` in `.claude/skills/` and
+  `.cursor/skills/`.
+- [docs/adr/README.md](docs/adr/README.md) holds Architecture Decision Records
+  for non-obvious tooling traps.
+- In a private Home Repo, push deeper policy into `docs/` (`coding-standards.md`,
+  `data-access.md`, `glossary.md`, `solutions/`) and optional declarative tool
+  templates into `home/harness/` (merge shared keys; keep credentials and
+  machine-local paths outside Git).
 
 | Destination | Path | Instructions |
 |---|---|---|
-| Home Repo | `<your-home-repo>` | This file and `home/global.md` |
+| Home Repo | `<your-home-repo>` | This file |
 | Repositories | `~/Repos/<repo>` | Repository `AGENTS.md` |
-| Vaults | `$VAULTS_ROOT` | Each vault's `AGENTS.md` |
-| Session records | `$AGENT_NOTES` | Agent-notes `AGENTS.md` |
+| Vaults | `$VAULTS_ROOT` (default `~/vaults`) | Each vault's `AGENTS.md` |
+| Session records | `$AGENT_NOTES` (default `~/agent-notes`) | Agent-notes `AGENTS.md` |
 | Scratch renders | `~/Scratch/YYYY-MM-DD/` | Throwaway previews and exports |
 
-## Personal and work boundary
+## Skills and approval
 
-Run a separate Home Repo on a work laptop and bridge only scrubbed portable
-skills. Enforce two rules everywhere:
+When a request matches a skill, read its `SKILL.md` first and present its
+`## Intake` panel before other file reads. Use the host's native question menu
+(`AskUserQuestion` or `request_user_input`) whenever exposed and permitted; fall
+back to numbered text only when asked, unavailable, incompatible, or failed, and
+state why first. Skip questions already settled by the request.
 
-- **Boundary Rule.** Never move confidential project, client or employer material
-  into personal vaults, global instructions or public repositories.
-- **Leaving Test.** Every project or work vault must remain complete and usable
-  if handed over without your personal Home Repo.
+State assumptions, surface trade-offs, and push back when a simpler design
+exists. Before any live, shared, public, or external write (pushing a public
+repo, publishing a site, sending an external message, replacing a live template,
+or batch-generating several artefacts), apply the Thin-Slice Gate: produce one
+representative slice, show it, and wait for an explicit go.
 
-## Skills and optional CLI wrapper
+Verify output against completion criteria before reporting done. Inspect
+rendered HTML, CSS, SVG, PDF, and slides visually. Report what passed with
+evidence, and name the cause and next check for anything unverified.
 
-[README.md](README.md) lists all ten shared skills under `skills/<name>/SKILL.md`
-(hard ceiling: 100 lines, enforced by `scripts/check_public_hygiene.py`). Mount
-shared skills into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`,
-and `~/.cursor/skills/`. Keep repo-local skills in `.agents/skills/<name>/` and
-symlink `.claude/skills/<name>` and `.cursor/skills/<name>` via
-`../../.agents/skills/<name>`.
+## Writing and code
 
-Use `skills/model-routing/scripts/preflight.py` for deterministic routing across
-hosts (`--host t3 | cmux | cli`), circuit breakers and 2-hop takeovers. Use
-`orchestrator` explicitly for multi-item queues, parallel fan-outs and handoffs
-(read `skills/orchestrator/references/hosts.md` first). In a private Home Repo,
-front recurring scripts behind one thin `PATH` wrapper (e.g. `b <domain> <verb>`)
-while keeping personal credentials and private domains out of portable skills.
+Apply `editorial-review` and `voice_lint.py` to prose artefacts. Use British
+English (`en-GB`), short declarative sentences, zero em dashes, colons only
+before lists, and affirmative claims (no `X, not Y` contrasts or stock AI
+vocabulary).
 
-## Verification and hooks
+Let code carry its meaning. Keep comments only for licences, shebangs, lint or
+type directives, machine sentinels, and external constraints. Move non-obvious
+design decisions to `docs/adr/NNNN-<slug>.md` and delete inline tautologies,
+stale comments, and excuses (filing an issue for the underlying defect).
 
-Enable local hooks once with `git config core.hooksPath .githooks`. Record
-non-obvious tooling traps in `docs/adr/` instead of inline code comments.
+Keep PR CI under 1 minute at p50 and 2 minutes at p95, and local hooks under 9
+seconds. Fix failing checks instead of adding retries, wider timeouts, or skips.
+Log red CI runs in `docs/ci-failure-log.md` for two weeks before retiring a
+test, and protect security, privacy, leak-scan, ratchet, and publish-gate tests.
+Stage named files, keep hooks enabled (`git config core.hooksPath .githooks`),
+and make one logical change per commit with an imperative subject under 72
+characters.
 
-Run the local verification suite after edits (mirrored by `.githooks/pre-push`
-and `.github/workflows/ci.yml`):
+### Browser, desktop, and T3 orchestration
+
+Prefer connectors and CLIs. Never quit or restart an app or browser the user is
+using. Run automated browser sessions in the background where supported, close
+every tab you open unless asked to keep it open, and pause at login, 2FA,
+passkey, or payment gates naming the waiting tab.
+
+In T3 Code, always use `delegate_task` when working outside your primary repo,
+across providers, in a separate worktree, or on a linked environment. Force
+`isolation: "shared"` whenever `target.environmentId` names a linked environment.
+
+## Tooling discovery
+
+Front recurring deterministic scripts behind one thin `PATH` CLI in your private
+Home Repo (`b <domain> <verb>`, e.g. `b --help`, `b route preflight --json`,
+`b sync --check --json`, `b qmd query`, `b vault`, `b sessions`) plus one
+`scripts/run-tests --help` entrypoint. Agents discover live domains, verbs,
+flags, and test suites from `--help` instead of carrying long command lists in
+`AGENTS.md`. Keep personal credentials, mail, calendar, and machine-specific
+domains inside your private wrapper so portable skills stay standalone.
+
+Out of the box in this repository, call the portable scripts and hooks directly:
 
 ```sh
 ./.agents/skills/verify-public-skills/scripts/validate-all
 python3 scripts/check_public_hygiene.py --repo .
-python3 scripts/check_binary_ratchet.py --repo .
-python3 scripts/check_code_comments.py --root . --ratchet
-python3 skills/model-routing/scripts/check.py --no-live --no-log
-python3 skills/graph/scripts/selftest.py
-python3 -m unittest scripts/test_public_hygiene.py
-python3 -m unittest discover -s skills/model-routing/scripts -p 'test_*.py'
-python3 -m unittest discover -s skills/skill-manager/scripts/tests -p 'test_*.py'
-python3 -m unittest discover -s skills/session-intelligence/scripts/tests -p 'test_*.py'
-python3 -m unittest discover -s skills/editorial-review/scripts/tests
-python3 -m unittest discover -s skills/hygiene/scripts -p 'test_*.py'
-python3 -m unittest discover -s skills/cmux/scripts -p 'test*.py'
-python3 skills/cmux/scripts/test-group-header.py
-python3 skills/cmux/scripts/test-close-idle-codex.py
-bash skills/cmux/scripts/test-spawn-workspace.sh
-bash skills/cmux/scripts/test-close-workspace.sh
+bash .githooks/pre-push
+python3 skills/model-routing/scripts/preflight.py --help
 ```
 
-Inspect rendered HTML, CSS, SVG, PDF and slides visually before declaring done.
-Report what passed with evidence, and name the cause and next check for anything
-unverified.
+Replace placeholder `<provider-a-model-id>` / `<provider-b-model-id>` entries in
+`skills/model-routing/references/routing-catalog.json` before dispatching real
+work. Use `orchestrator` explicitly for multi-item queues, parallel fan-outs,
+and handoffs (`skills/orchestrator/references/hosts.md`).
 
-## Branch hygiene
+## Files, sessions, and memory
 
-Work on an isolated branch or worktree. Treat `main` as protected. Apply the
-Thin-Slice Gate in `home/global.md` before public pushes. Stage named files and
-keep hooks enabled. Delete merged worker branches only with an expected-tip lease:
+Name generated artefacts `YYYY-MM-DD Title.ext` from the build date and preserve
+raw evidence filenames. Put temporary renders in `~/Scratch/YYYY-MM-DD/`, use
+`/tmp/` for mechanical scratch, and keep the Desktop empty. Convert recurring
+PDFs, decks, spreadsheets, and web pages into clean Markdown (or HTML when
+layout carries meaning) once rather than re-parsing.
+
+Start non-trivial work with `$AGENT_NOTES/Sessions/YYYY-MM-DD <3-to-5-word-slug>.md`
+containing YAML frontmatter `agent:`, `host:` (`cmux`, `t3-code`, or `cli`),
+`status:` (`queued`, `in-progress`, `review`, `done`, `blocked`, `failed`), and
+`started:`. Update today's note for the same goal and close with `ended:` and
+`## Outcome`.
+
+At 30% context usage or 300k tokens, whichever comes first, interactive
+coordinators and long-lived top-level threads finish the current step and hand
+off before compaction. Bounded `delegate_task` children and workflow workers are
+exempt and complete their single ticket. Save a dated brief under
+`$AGENT_NOTES/Sessions/Handoffs/` with goal, decisions, changed files, evidence,
+and next step.
+
+Search indexed vaults through your search MCP or CLI (such as QMD) before
+grepping disk. Read secrets at runtime from the OS keychain or a CLI password
+manager; never commit secrets or paste credentials into tracked files, prompts,
+or notes.
+
+## Vaults and repositories
+
+Knowledge vaults are live synced data; edit them in place without git PRs and
+never nest a Git repo inside a synced vault. Read each destination's `AGENTS.md`
+first. Run a separate Home Repo on a work laptop and bridge only scrubbed
+portable skills, enforcing two rules everywhere:
+
+- **Boundary Rule.** Confidential project, client, or employer material never
+  leaves its designated vault or repository.
+- **Leaving Test.** Every project or work vault remains complete and usable if
+  handed over without your personal Home Repo.
+
+Keep Git repos under `~/Repos/`. Work on isolated branches or worktrees, treat
+`main` as protected, apply the Thin-Slice Gate before public or website pushes,
+and delete merged worker branches only with an expected-tip lease:
 
 ```sh
 git push origin --force-with-lease=refs/heads/<branch>:<expected-sha> --delete <branch>

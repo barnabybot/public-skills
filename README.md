@@ -2,9 +2,9 @@
 
 **Agentic engineering for knowledge workers on the command line.**
 
-Ten portable skills, a [global steering contract](home/global.md) and a
-[Home Repo map](AGENTS.md) for running Claude Code, Codex, T3 Code, Antigravity
-or other CLI agents on analysis, research, writing and multi-agent delivery.
+Ten portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter
+for running Claude Code, Codex, T3 Code, Antigravity or other CLI agents on
+analysis, research, writing and multi-agent delivery.
 
 Download individual skills or the full bundle at
 [barnabyrobson.org/downloads](https://barnabyrobson.org/downloads/). Each archive
@@ -85,11 +85,13 @@ done
 export AGENT_NOTES="$HOME/vaults/Agents"  # defaults to ~/agent-notes
 ```
 
-4. Adopt either the **split layout** (symlink `home/global.md` to
-   `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md`, keeping
-   `AGENTS.md` as the repo map) or a **unified layout** in your private Home Repo.
-   See [AGENTS.md](AGENTS.md) for symlink commands, child templates and
-   verification commands.
+4. Adopt the unified Home Repo `AGENTS.md` by symlinking `<your-home-repo>/AGENTS.md`
+   to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md`
+   (keeping root `CLAUDE.md` and `GEMINI.md` linked to `AGENTS.md`). In a
+   private Home Repo, front recurring scripts behind one thin `PATH` wrapper
+   (`b <domain> <verb>`, discoverable via `b --help`) so agents avoid long
+   hardcoded command lists. See [AGENTS.md](AGENTS.md) for setup, tooling
+   discovery and child templates.
 5. For Codex CLI, enable `default_mode_request_user_input = true` under
    `[features]` in `~/.codex/config.toml` for native intake menus.
 
@@ -108,12 +110,12 @@ export AGENT_NOTES="$HOME/vaults/Agents"  # defaults to ~/agent-notes
 
 ## Verify
 
-Run the full verification suite listed in [AGENTS.md](AGENTS.md#verification-and-hooks),
-starting with:
+Run the local verification suite (mirrored by CI):
 
 ```bash
 ./.agents/skills/verify-public-skills/scripts/validate-all
 python3 scripts/check_public_hygiene.py --repo .
+bash .githooks/pre-push
 ```
 
 ## Licence
