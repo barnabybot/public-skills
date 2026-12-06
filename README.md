@@ -1,7 +1,7 @@
 # public-skills
 
 **Agentic engineering for knowledge workers on the command line.**
-By [Barnaby Robson](https://barnabyrobson.org/) · Visual overview at [barnabyrobson.org/downloads](https://barnabyrobson.org/downloads/).
+By [Barnaby Robson](https://barnabyrobson.org/) · Visual overview at [barnabyrobson.org/skills](https://barnabyrobson.org/skills/).
 
 Sixteen portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter for running T3 Code, Claude Code, Codex, Antigravity or other CLI agents on analysis, research, writing and multi-agent delivery.
 
@@ -148,9 +148,21 @@ Opt-in pre-flight reframing that diagnoses the binding cap in a draft task or br
 
 #### storyboard
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/storyboard-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/storyboard-light.webp">
+  <img alt="Shape messy notes into an approved arc: spine claim, 3-7 sourced claims, three-beat arc and sign-off before drafting" src="assets/storyboard-light.webp">
+</picture>
+
 Shapes raw notes, links, clips, transcripts or structured research handoffs into an approved article plan before drafting. Walks eight one-question stages across surface, spine claim, 3 to 7 sourced claims, three-beat arc, length and source-fact map, then hands off cleanly to optional sibling `simplify` or `editorial-review`. Read [`skills/storyboard/SKILL.md`](skills/storyboard/SKILL.md).
 
 #### show-me
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/show-me-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/show-me-light.webp">
+  <img alt="One clear visual beats a wall of prose: dominant visual, named arrows and state changes, standalone HTML preview" src="assets/show-me-light.webp">
+</picture>
 
 Explains a concept, comparison or change through one dominant visual and minimal prose. Prefers inline Mermaid, inline preview or optional sibling `tufte` for dense quantitative data, falls back to self-contained HTML with clean monochrome-plus-accent visual craft, and ships `scripts/local_preview.py` (Python 3 stdlib) for `127.0.0.1` loopback previews. Read [`skills/show-me/SKILL.md`](skills/show-me/SKILL.md).
 
