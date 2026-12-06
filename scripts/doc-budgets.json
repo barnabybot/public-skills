@@ -2,7 +2,7 @@
   "budgets": {
     ".agents/skills/verify-public-skills": 2958,
     "AGENTS.md": 8550,
-    "README.md": 7641,
+    "README.md": 13584,
     "docs/adr/0001-public-skills-tooling-decisions.md": 1387,
     "docs/adr/README.md": 424,
     "skills/editorial-review": 17533,
@@ -18,7 +18,7 @@
   "measured": {
     ".agents/skills/verify-public-skills": 2858,
     "AGENTS.md": 8383,
-    "README.md": 7492,
+    "README.md": 13318,
     "docs/adr/0001-public-skills-tooling-decisions.md": 1287,
     "docs/adr/README.md": 324,
     "skills/editorial-review": 17190,

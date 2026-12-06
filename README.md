@@ -1,9 +1,9 @@
 # public-skills
 
 **Agentic engineering for knowledge workers on the command line.**
-By [Barnaby Robson](https://barnabyrobson.org/) · Individual ZIPs and visual guides at [barnabyrobson.org/downloads](https://barnabyrobson.org/downloads/).
+By [Barnaby Robson](https://barnabyrobson.org/) · Visual overview at [barnabyrobson.org/downloads](https://barnabyrobson.org/downloads/).
 
-Nine portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter for running T3 Code, Claude Code, Codex, Antigravity or other CLI agents on analysis, research, writing and multi-agent delivery. Each downloadable archive links back to its source commit here.
+Nine portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter for running T3 Code, Claude Code, Codex, Antigravity or other CLI agents on analysis, research, writing and multi-agent delivery.
 
 <p align="center">
   <picture>
@@ -35,35 +35,113 @@ Nine portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter fo
 
 ## Skill catalogue
 
+| Skill | Purpose | Source |
+|---|---|---|
+| [`vault-setup`](#vault-setup) | Scaffolds all five vault types with folder trees, templates and `AGENTS.md` | [`skills/vault-setup/`](skills/vault-setup/) |
+| [`recall`](#recall) | Recalls past work from `$AGENT_NOTES/Sessions/` and native Claude Code / Codex transcripts | [`skills/recall/`](skills/recall/) |
+| [`session-intelligence`](#session-intelligence) | Mines multi-runtime traces and `$AGENT_NOTES` notes into an automation roadmap (`index.html`) and portrait (`life.html`) | [`skills/session-intelligence/`](skills/session-intelligence/) |
+| [`model-routing`](#model-routing) | Stdlib model routing across T3 Code and CLI with circuit breakers and automated 2-hop takeovers | [`skills/model-routing/`](skills/model-routing/) |
+| [`orchestrator`](#orchestrator) | Explicit-only coordinator for multi-item queues, parallel fan-outs and session handoffs | [`skills/orchestrator/`](skills/orchestrator/) |
+| [`graph`](#graph) | Renders a YAML work graph into interactive HTML with staleness detection and read-only `--frontier` drain mode | [`skills/graph/`](skills/graph/) |
+| [`editorial-review`](#editorial-review) | Six-lens prose, argument and visual review backed by `voice_lint.py` lexical and STE style checks | [`skills/editorial-review/`](skills/editorial-review/) |
+| [`skill-manager`](#skill-manager) | Skill authoring specs, pre-ship checklist, Bash validator and portable multi-runtime whole-tree audit | [`skills/skill-manager/`](skills/skill-manager/) |
+| [`hygiene`](#hygiene) | Five-pillar repository hygiene sweep across Git/hooks, ratchets, 150-run CI audits, debt and agent safety | [`skills/hygiene/`](skills/hygiene/) |
+
+### vault-setup
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/orchestrator-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="assets/orchestrator-light.webp">
-  <img alt="One goal, coordinated agents: orchestrator delegating parallel worktrees and clean handoffs" src="assets/orchestrator-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/vault-setup-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/vault-setup-light.webp">
+  <img alt="Five Markdown vault types (Personal, Projects, Operations, Wiki, Agents) with folder trees and AGENTS.md instruction files" src="assets/vault-setup-light.webp">
 </picture>
 
-| Skill | Purpose |
-|---|---|
-| [`vault-setup`](skills/vault-setup/) | Scaffolds all five vault types with folder trees, templates and `AGENTS.md` |
-| [`recall`](skills/recall/) | Recalls past work from `$AGENT_NOTES/Sessions/` and native Claude Code / Codex transcripts |
-| [`session-intelligence`](skills/session-intelligence/) | Mines multi-runtime traces and `$AGENT_NOTES` notes into an automation roadmap (`index.html`) and portrait (`life.html`) |
-| [`model-routing`](skills/model-routing/) | Stdlib model routing across T3 Code and CLI with circuit breakers and automated 2-hop takeovers |
-| [`orchestrator`](skills/orchestrator/) | Explicit-only coordinator for multi-item queues, parallel fan-outs and session handoffs |
-| [`graph`](skills/graph/) | Renders a YAML work graph into interactive HTML with staleness detection and read-only `--frontier` drain mode |
-| [`editorial-review`](skills/editorial-review/) | Six-lens prose, argument and visual review backed by `voice_lint.py` lexical and STE style checks |
-| [`skill-manager`](skills/skill-manager/) | Skill authoring specs, pre-ship checklist, Bash validator and portable multi-runtime whole-tree audit |
-| [`hygiene`](skills/hygiene/) | Five-pillar repository hygiene sweep: Git/hooks, comment burn-down, 150-run CI audit, architecture debt and safety audit |
+Scaffolds a Markdown knowledge vault for Personal, Projects, Operations, Wiki or Agents work. Each type carries its own folder tree, starter templates and root `AGENTS.md`. Read [`skills/vault-setup/SKILL.md`](skills/vault-setup/SKILL.md).
+
+### recall
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/recall-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/recall-light.webp">
+  <img alt="Past agent sessions condensed across temporal, topic and graph modes into decisions, open work and the One Thing next step" src="assets/recall-light.webp">
+</picture>
+
+Loads past-work memory in temporal, topic or graph mode. Reads session notes under `$AGENT_NOTES/Sessions/` first, expands native Claude Code or Codex transcripts when detail is missing, and finishes with one concrete next step. Read [`skills/recall/SKILL.md`](skills/recall/SKILL.md).
+
+### session-intelligence
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/session-intelligence-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/session-intelligence-light.webp">
+  <img alt="Multi-runtime agent traces mined and quote-verified into an automation roadmap, working portrait and WikiSkill patches" src="assets/session-intelligence-light.webp">
+</picture>
+
+Mines local traces across Claude Code, Codex, Grok, Muse and Antigravity alongside `$AGENT_NOTES` session notes into a verbatim-verified automation roadmap (`index.html`), working portrait (`life.html`) and WikiSkill pattern patches. Read [`skills/session-intelligence/SKILL.md`](skills/session-intelligence/SKILL.md).
+
+### model-routing
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/model-routing-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/model-routing-light.webp">
-  <img alt="Right model, every task: model-routing preflight health checks and automated takeover" src="assets/model-routing-light.webp">
+  <img alt="Model-routing classifies simple and complex tasks to fit-for-purpose models and fails over automatically when a limit hits" src="assets/model-routing-light.webp">
 </picture>
+
+Routes each task category to the best eligible model across T3 Code and CLI hosts using Python 3 stdlib only. Runs preflight checks, tracks 20-minute provider circuit breakers and triggers automated 2-hop takeovers preserving worktrees when a limit hits. Read [`skills/model-routing/SKILL.md`](skills/model-routing/SKILL.md).
+
+### orchestrator
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/orchestrator-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/orchestrator-light.webp">
+  <img alt="An orchestrator dispatches parallel isolated worktree workers, cross-model review and clean 30%-context handoffs" src="assets/orchestrator-light.webp">
+</picture>
+
+Explicit-only coordinator for multi-item queues, multi-repo work, parallel worktree fan-outs and cross-provider review batches. Delegates via thin pointer briefs, calls `model-routing` for preflight and takeover, and writes handoff briefs at 30% context usage or 300k tokens. Read [`skills/orchestrator/SKILL.md`](skills/orchestrator/SKILL.md).
+
+### graph
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/graph-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/graph-light.webp">
+  <img alt="A programme dependency graph tracks frontier readiness, human gates and content-hash stale deliverables" src="assets/graph-light.webp">
+</picture>
+
+Tracks a programme of work in one YAML state file rendered to interactive HTML with dependency tracing, content-hash staleness detection, explicit human gates, an append-only event log and read-only `--frontier --json` drain mode. Read [`skills/graph/SKILL.md`](skills/graph/SKILL.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="skills/graph/assets/preview-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="skills/graph/assets/preview-light.png">
   <img alt="Interactive graph render of a sample website relaunch in monochrome and Dossier Red" src="skills/graph/assets/preview-light.png">
 </picture>
+
+### editorial-review
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial-review-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/editorial-review-light.webp">
+  <img alt="Six-lens editorial review backed by voice_lint.py returns a verdict, ranked Top 3 Fixes and quoted rewrites" src="assets/editorial-review-light.webp">
+</picture>
+
+Reviews prose and argument through six lenses covering structure and lede, argument quality, thought leadership, prose quality, AI voice hygiene via `voice_lint.py`, and visual/data quality. Returns a verdict, ranked Top 3 Fixes and quoted rewrites. Read [`skills/editorial-review/SKILL.md`](skills/editorial-review/SKILL.md).
+
+### skill-manager
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skill-manager-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/skill-manager-light.webp">
+  <img alt="A bloated prompt reorganised into a lean SKILL.md under 100 lines with references, workflows, scripts and 7-dimension audits" src="assets/skill-manager-light.webp">
+</picture>
+
+Authors, validates and audits portable skill folders, keeping every `SKILL.md` at or under 100 lines while moving detail into `references/`, `workflows/` and `scripts/`. Ships `validate.sh`, `cli_lint.py` and a portable 7-dimension whole-tree audit. Read [`skills/skill-manager/SKILL.md`](skills/skill-manager/SKILL.md).
+
+### hygiene
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hygiene-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hygiene-light.webp">
+  <img alt="A read-only five-pillar repository hygiene sweep audits Git hooks, ratchets, 150-run CI noise, debt and agent safety" src="assets/hygiene-light.webp">
+</picture>
+
+Runs read-only post-event and weekly five-pillar hygiene sweeps across one repository or a full fleet covering Git state and under-9-second hooks, binary and code-comment ratchets, 150-run CI speed and cost audits, architecture debt triage and agent safety audits. Read [`skills/hygiene/SKILL.md`](skills/hygiene/SKILL.md).
 
 ## Getting started
 
