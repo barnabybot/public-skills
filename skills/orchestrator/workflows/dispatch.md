@@ -1,7 +1,7 @@
 # Dispatch
 
 Check the activation gate in `SKILL.md`, run
-`python3 skills/model-routing/scripts/preflight.py preflight --host <t3|cmux|cli>`,
+`python3 skills/model-routing/scripts/preflight.py preflight --host <t3|cli>`,
 and follow `references/hosts.md`.
 
 ## Pre-flight recon

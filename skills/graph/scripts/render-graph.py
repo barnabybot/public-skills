@@ -5,7 +5,7 @@ Edit the YAML, run this. Never hand-edit the HTML — this overwrites it.
 
     render-graph.py <programme>.state.yaml     # render
     render-graph.py <programme>.state.yaml --check   # validate, write nothing
-    render-graph.py <programme>.state.yaml --open    # render, then show it in cmux
+    render-graph.py <programme>.state.yaml --open    # render, then open in default browser
 
 Each programme owns a trio beside its state file:
 
@@ -24,8 +24,8 @@ f-string over that namespace.
 A state file with no `derive:` block is left exactly as it was: no substitution is
 attempted, so text containing braces cannot break, and the render is unchanged.
 """
-import argparse, datetime, hashlib, importlib.util, json, pathlib, shutil, subprocess, sys
-import urllib.parse
+import argparse, datetime, hashlib, importlib.util, json, pathlib, sys
+import urllib.parse, webbrowser
 
 EXIT_OK, EXIT_ERROR, EXIT_WOULD_CHANGE = 0, 1, 5
 
@@ -437,108 +437,93 @@ def check_lengths(layout, maxlen, on_fail="warn", permissive=False):
         raise DeriveError(msg + "\n  Nothing was written.")
     return [msg]
 
-def show_in_cmux(path):
-    """Open a rendered graph in the cmux browser pane.
-
-    WHY THIS EXISTS. The renderer wrote the file and stopped, so every guard in this
-    skill watches the numbers and nothing watches the page. Three defects in one
-    graph were found only by looking — clipped stage labels, a footer naming the wrong
-    state file, and a node whose text touched its own border. Making `render` mean
-    `render and show me` is the cheap half of closing that gap; the other half is
-    check_lengths measuring pixels.
-
-    NEVER FATAL. Cron and pre-commit runs have no cmux and must still render, so every
-    failure here reports and returns.
-    """
-    if not shutil.which("cmux"):
-        print("  --open: cmux is not on PATH, so nothing was shown")
-        return
-    def cmux(*args, timeout=20):
-        return subprocess.run(("cmux",) + args, capture_output=True, text=True,
-                              timeout=timeout).stdout.strip()
+def open_in_browser(path):
+    """Open a rendered graph in the default browser. Never fatal in headless runs."""
     try:
-        if (status := cmux("browser", "status", timeout=10)) != "enabled":
-            print(f"  --open: cmux browser reports {status!r}, so nothing was shown")
-            return
         url = "file://" + urllib.parse.quote(str(path))
-        out = cmux("browser", "open", url, "--focus", "true")
-        surface = next((t.split("=", 1)[1] for t in out.split() if t.startswith("surface=")), None)
-        if not surface:
-            print(f"  --open: {out or 'cmux browser open returned nothing'}")
-            return
-        cmux("browser", "--surface", surface, "wait", "--load-state", "complete",
-             "--timeout-ms", "10000", timeout=25)
-        title = cmux("browser", "--surface", surface, "get", "title", timeout=10)
-        print(f"  opened in cmux {surface}: {title or '(no title)'}")
-    except (subprocess.SubprocessError, OSError) as exc:
-        print(f"  --open: could not drive cmux ({exc}), so nothing was shown")
+        if webbrowser.open(url):
+            print(f"  opened in browser: {path.name}")
+        else:
+            print("  --open: browser could not open URL, so nothing was shown")
+    except OSError as exc:
+        print(f"  --open: could not open browser ({exc}), so nothing was shown")
 
 import html as _html
 import re
 
 V3_CSS = """:root {
   --p-scale: 1;
-  --serif: 'Meta Serif Pro', 'Hiragino Sans', Georgia, 'Times New Roman', serif;
-  --sans: 'Meta Pro', 'Hiragino Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  --meta: 'Meta Pro', 'Hiragino Sans', -apple-system, sans-serif;
+  --serif: 'Signifier', 'Meta Serif Pro', Georgia, 'Times New Roman', serif;
+  --sans: 'Switzer', 'Meta Pro', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --meta: 'Meta Pro', 'Switzer', -apple-system, sans-serif;
   --symbol: 'Hiragino Sans', 'Apple Symbols', 'Segoe UI Symbol', sans-serif;
-  --mono: 'JetBrains Mono', 'Hiragino Sans', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --bg: \x23F4F4F2;
-  --surface: \x23EDEDEA;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg: \x23FFFFFF;
+  --surface: \x23F7F7F7;
   --card: \x23FFFFFF;
-  --ink: \x233F3F3C;
-  --prose: \x234A4A48;
-  --muted: \x235F5F5B;
-  --faint: \x236A6A66;
-  --rule: \x23DDDDD9;
-  --rule-strong: \x23C9C9C4;
+  --ink: \x23000000;
+  --prose: \x23444444;
+  --muted: \x236B6B6B;
+  --faint: \x239AA0A6;
+  --rule: \x23E5E7EB;
+  --rule-strong: \x23C8CCD1;
   --coral: \x23E8483F;
   --coral-text: \x23C82118;
-  --slate: \x233E4E54;
-  --bg: \x23F3F6FA;
-  --surface: \x23E9EEF5;
-  --card: \x23FFFFFF;
-  --ink: \x2314181F;
-  --prose: \x232C3440;
-  --muted: \x23526070;
-  --faint: \x236E7D8F;
-  --rule: \x23D8E1EB;
-  --rule-strong: \x23B6C5D6;
-  --coral: \x23D13B2E;
-  --coral-text: \x23B8291E;
-  --slate: \x23385A7C;
-  --done-f: \x23FFFFFF;  --done-b: \x2368A384;  --done-badge-bg: \x23EAF5EE;  --done-badge-t: \x231F5C3B;
-  --ready-f: \x23DFEEFF; --ready-b: \x23385A7C; --ready-badge-bg: \x23CBE2FC; --ready-badge-t: \x231A3A5C;
-  --gate-f: \x23FFFFFF;  --gate-b: \x23C68B34;  --gate-badge-bg: \x23FBF1DF;  --gate-badge-t: \x236E460B;
-  --block-f: \x23FAFBFD; --block-b: \x239A7B69; --block-badge-bg: \x23F3ECE8; --block-badge-t: \x235C4030;
-  --queue-f: \x23FFFFFF; --queue-b: \x237496B4; --queue-badge-bg: \x23EBF2F8; --queue-badge-t: \x232D4D69;
-  --fail-f: \x23FFFDFD;  --fail-b: \x23C45147;  --fail-badge-bg: \x23FBEAE8;  --fail-badge-t: \x23781E16;
-  --stale-f: \x23FFFDFD; --stale-b: \x23C45147; --stale-badge-bg: \x23FBEAE8; --stale-badge-t: \x23781E16;
-  --wire: \x236E90B0;
+  --slate: \x231A1A1A;
+  --done-f: \x23FFFFFF;  --done-b: \x239AA0A6;  --done-badge-bg: \x23F3F4F6;  --done-badge-t: \x234A4F57;
+  --ready-f: \x23FFFFF8; --ready-b: \x231A1A1A; --ready-badge-bg: \x231A1A1A; --ready-badge-t: \x23FFFFFF;
+  --gate-f: \x23FFFFFF;  --gate-b: \x23816739;  --gate-badge-bg: \x23F6EFE2;  --gate-badge-t: \x23664F29;
+  --block-f: \x23F7F7F7; --block-b: \x236B6B6B; --block-badge-bg: \x23EDEDED; --block-badge-t: \x23444444;
+  --queue-f: \x23FFFFFF; --queue-b: \x23C8CCD1; --queue-badge-bg: \x23F7F7F7; --queue-badge-t: \x236B6B6B;
+  --fail-f: \x23FDEEED;  --fail-b: \x23E8483F;  --fail-badge-bg: \x23FDEEED;  --fail-badge-t: \x23C82118;
+  --stale-f: \x23FDEEED; --stale-b: \x23E8483F; --stale-badge-bg: \x23FDEEED; --stale-badge-t: \x23C82118;
+  --wire: \x239AA0A6;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: \x230B0E14;
-    --surface: \x23121721;
-    --card: \x23161C28;
-    --ink: \x23EEF2F7;
-    --prose: \x23C8D1DC;
-    --muted: \x238B9BB0;
-    --faint: \x2368778C;
-    --rule: \x23232C3B;
-    --rule-strong: \x23364459;
-    --coral: \x23E85A4F;
-    --coral-text: \x23F28B82;
-    --slate: \x237CC4FA;
-    --done-f: \x23161C28;  --done-b: \x234E9A74;  --done-badge-bg: \x23162E23;  --done-badge-t: \x2386EFAC;
-    --ready-f: \x2318293E; --ready-b: \x237CC4FA; --ready-badge-bg: \x231E3A5F; --ready-badge-t: \x23BAE6FD;
-    --gate-f: \x23161C28;  --gate-b: \x23D49B43;  --gate-badge-bg: \x232E2312;  --gate-badge-t: \x23FDE68A;
-    --block-f: \x23141923; --block-b: \x239E8272; --block-badge-bg: \x2329211D; --block-badge-t: \x23E6CFC2;
-    --queue-f: \x23161C28; --queue-b: \x235C7C99; --queue-badge-bg: \x231B2836; --queue-badge-t: \x23BAE6FD;
-    --fail-f: \x23161C28;  --fail-b: \x23D9655B;  --fail-badge-bg: \x23301917;  --fail-badge-t: \x23FECACA;
-    --stale-f: \x23161C28; --stale-b: \x23D9655B; --stale-badge-bg: \x23301917; --stale-badge-t: \x23FECACA;
-    --wire: \x23587898;
+  :root:not([data-theme='light']) {
+    --bg: \x23121212;
+    --surface: \x231C1C1C;
+    --card: \x23181818;
+    --ink: \x23EDEDED;
+    --prose: \x23C8C8C8;
+    --muted: \x239AA0A6;
+    --faint: \x236B6B6B;
+    --rule: \x232A2A2A;
+    --rule-strong: \x233E3E3E;
+    --coral: \x23FF6B63;
+    --coral-text: \x23E8483F;
+    --slate: \x23EDEDED;
+    --done-f: \x23181818;  --done-b: \x234A4F57;  --done-badge-bg: \x23242424;  --done-badge-t: \x239AA0A6;
+    --ready-f: \x23202020; --ready-b: \x23EDEDED; --ready-badge-bg: \x23EDEDED; --ready-badge-t: \x23121212;
+    --gate-f: \x23181818;  --gate-b: \x23C5AF86;  --gate-badge-bg: \x23282218;  --gate-badge-t: \x23E3CBA6;
+    --block-f: \x23161616; --block-b: \x236B6B6B; --block-badge-bg: \x23242424; --block-badge-t: \x23B5B5B5;
+    --queue-f: \x23181818; --queue-b: \x23383838; --queue-badge-bg: \x23202020; --queue-badge-t: \x238A8A8A;
+    --fail-f: \x23261615;  --fail-b: \x23FF6B63;  --fail-badge-bg: \x23331B1A;  --fail-badge-t: \x23FFB4AF;
+    --stale-f: \x23261615; --stale-b: \x23FF6B63; --stale-badge-bg: \x23331B1A; --stale-badge-t: \x23FFB4AF;
+    --wire: \x23555A62;
   }
+}
+:root[data-theme='dark'] {
+  --bg: \x23121212;
+  --surface: \x231C1C1C;
+  --card: \x23181818;
+  --ink: \x23EDEDED;
+  --prose: \x23C8C8C8;
+  --muted: \x239AA0A6;
+  --faint: \x236B6B6B;
+  --rule: \x232A2A2A;
+  --rule-strong: \x233E3E3E;
+  --coral: \x23FF6B63;
+  --coral-text: \x23E8483F;
+  --slate: \x23EDEDED;
+  --done-f: \x23181818;  --done-b: \x234A4F57;  --done-badge-bg: \x23242424;  --done-badge-t: \x239AA0A6;
+  --ready-f: \x23202020; --ready-b: \x23EDEDED; --ready-badge-bg: \x23EDEDED; --ready-badge-t: \x23121212;
+  --gate-f: \x23181818;  --gate-b: \x23C5AF86;  --gate-badge-bg: \x23282218;  --gate-badge-t: \x23E3CBA6;
+  --block-f: \x23161616; --block-b: \x236B6B6B; --block-badge-bg: \x23242424; --block-badge-t: \x23B5B5B5;
+  --queue-f: \x23181818; --queue-b: \x23383838; --queue-badge-bg: \x23202020; --queue-badge-t: \x238A8A8A;
+  --fail-f: \x23261615;  --fail-b: \x23FF6B63;  --fail-badge-bg: \x23331B1A;  --fail-badge-t: \x23FFB4AF;
+  --stale-f: \x23261615; --stale-b: \x23FF6B63; --stale-badge-bg: \x23331B1A; --stale-badge-t: \x23FFB4AF;
+  --wire: \x23555A62;
 }
 * { box-sizing: border-box; }
 body {
@@ -597,43 +582,43 @@ h1 {
   position: sticky; top: 8px; z-index: 30;
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
   margin: 14px 0; padding: 9px 12px;
-  border: 1px solid var(--rule-strong); border-radius: 8px;
+  border: 1px solid var(--rule-strong); border-radius: 4px;
   background: var(--card);
 }
 .filters, .actions, .views { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .filter-btn, .act-btn, .view-btn {
   cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 11px; border: 1.5px solid var(--rule-strong); border-radius: 8px;
+  padding: 5px 11px; border: 1.5px solid var(--rule-strong); border-radius: 3px;
   background: var(--card); color: var(--ink);
   font: inherit; font-size: 12.5px; font-weight: 500;
-  transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
+  transition: background .12s ease, border-color .12s ease;
 }
 .filter-btn:hover, .act-btn:hover, .view-btn:hover { border-color: var(--slate); }
 .filter-btn.active, .act-btn.active, .view-btn.active {
-  background: var(--ink); color: var(--card); border-color: var(--ink); font-weight: 600;
+  background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600;
 }
 .sw { width: 9px; height: 9px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
-.fb-frontier { border-color: rgba(184, 41, 30, 0.45); }
-.fb-frontier .sw { background: var(--coral-text); }
-.fb-frontier.active { background: var(--coral-text); color: \x23fff; border-color: var(--coral-text); }
+.fb-frontier { border-color: var(--coral); }
+.fb-frontier .sw { background: var(--coral); }
+.fb-frontier.active { background: var(--coral); color: \x23fff; border-color: var(--coral); }
 .fb-frontier.active .sw { background: \x23fff; }
-.fb-gate { border-color: rgba(198, 139, 52, 0.55); }
+.fb-gate { border-color: var(--gate-b); }
 .fb-gate .sw { background: var(--gate-b); }
 .fb-gate.active { background: var(--gate-b); color: \x23fff; border-color: var(--gate-b); }
 .fb-gate.active .sw { background: \x23fff; }
-.fb-ready { border-color: rgba(56, 90, 124, 0.55); background: var(--ready-f); }
+.fb-ready { border-color: var(--ready-b); background: var(--ready-f); }
 .fb-ready .sw { background: var(--ready-b); }
-.fb-ready.active { background: var(--ready-b); color: \x23fff; border-color: var(--ready-b); }
-.fb-ready.active .sw { background: \x23fff; }
-.fb-block { border-color: rgba(154, 123, 105, 0.6); border-style: dashed; }
+.fb-ready.active { background: var(--ready-b); color: var(--bg); border-color: var(--ready-b); }
+.fb-ready.active .sw { background: var(--bg); }
+.fb-block { border-color: var(--block-b); border-style: dashed; }
 .fb-block .sw { background: var(--block-b); }
 .fb-block.active { background: var(--block-b); color: \x23fff; border-color: var(--block-b); border-style: solid; }
 .fb-block.active .sw { background: \x23fff; }
-.fb-queue { border-color: rgba(116, 150, 180, 0.6); }
+.fb-queue { border-color: var(--queue-b); }
 .fb-queue .sw { background: var(--queue-b); }
-.fb-queue.active { background: var(--queue-b); color: \x23fff; border-color: var(--queue-b); }
-.fb-queue.active .sw { background: \x23fff; }
-.fb-done { border-color: rgba(104, 163, 132, 0.55); }
+.fb-queue.active { background: var(--queue-b); color: var(--ink); border-color: var(--queue-b); }
+.fb-queue.active .sw { background: var(--ink); }
+.fb-done { border-color: var(--done-b); }
 .fb-done .sw { background: var(--done-b); }
 .fb-done.active { background: var(--done-b); color: \x23fff; border-color: var(--done-b); }
 .fb-done.active .sw { background: \x23fff; }
@@ -667,7 +652,7 @@ h1 {
 }
 .canvas-card {
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 4px;
   background: var(--card);
   padding: 14px 16px 20px;
 }
@@ -710,7 +695,7 @@ svg.edge-layer {
   cursor: pointer;
   padding: 8px 10px;
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   transition: border-color .12s ease;
 }
@@ -732,7 +717,7 @@ svg.edge-layer {
 .stage-bar-track {
   height: 4px; border-radius: 2px; background: var(--rule); margin-top: 6px; overflow: hidden;
 }
-.stage-bar-fill { height: 100%; background: var(--done-b); }
+.stage-bar-fill { height: 100%; background: var(--ink); }
 .stage-rows {
   display: flex;
   flex-direction: column;
@@ -767,24 +752,23 @@ svg.edge-layer {
 .node-card {
   position: relative;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 13px 16px;
-  border: 1.75px solid var(--queue-b);
+  border: 1.5px solid var(--queue-b);
   background: var(--card);
   color: var(--ink);
-  transition: transform .12s ease, opacity .15s ease, box-shadow .15s ease, border-color .15s ease;
+  transition: transform .12s ease, opacity .15s ease, border-color .15s ease;
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 .node-card:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+  border-color: var(--ink);
 }
 .node-card.selected {
-  box-shadow: 0 0 0 2.5px var(--slate), 0 8px 20px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 0 0 2px var(--slate);
 }
 .node-wrap.dimmed { opacity: 0.16; }
 .node-card.st-done  { background: var(--done-f);  border-color: var(--done-b); }
@@ -826,21 +810,21 @@ svg.edge-layer {
   font: 10.5px/1.2 var(--mono);
   font-weight: 600;
   padding: 2.5px 6px;
-  border-radius: 5px;
-  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  border: 1px solid var(--rule);
   background: var(--surface);
   color: var(--muted);
   text-transform: lowercase;
   letter-spacing: 0.01em;
 }
-.badge-st-done  { background: var(--done-badge-bg);  color: var(--done-badge-t);  border-color: rgba(104, 163, 132, 0.4); }
-.badge-st-ready { background: var(--ready-badge-bg); color: var(--ready-badge-t); border-color: rgba(56, 90, 124, 0.4); }
-.badge-st-gate  { background: var(--gate-badge-bg);  color: var(--gate-badge-t);  border-color: rgba(198, 139, 52, 0.45); }
-.badge-st-block { background: var(--block-badge-bg); color: var(--block-badge-t); border-color: rgba(154, 123, 105, 0.45); }
-.badge-st-queue { background: var(--queue-badge-bg); color: var(--queue-badge-t); border-color: rgba(116, 150, 180, 0.45); }
-.badge-st-stale, .badge-st-fail { background: var(--fail-badge-bg); color: var(--fail-badge-t); border-color: rgba(196, 81, 71, 0.45); }
+.badge-st-done  { background: var(--done-badge-bg);  color: var(--done-badge-t);  border-color: var(--rule); }
+.badge-st-ready { background: var(--ready-badge-bg); color: var(--ready-badge-t); border-color: var(--ready-b); }
+.badge-st-gate  { background: var(--gate-badge-bg);  color: var(--gate-badge-t);  border-color: var(--rule); }
+.badge-st-block { background: var(--block-badge-bg); color: var(--block-badge-t); border-color: var(--rule); }
+.badge-st-queue { background: var(--queue-badge-bg); color: var(--queue-badge-t); border-color: var(--rule); }
+.badge-st-stale, .badge-st-fail { background: var(--fail-badge-bg); color: var(--fail-badge-t); border-color: var(--rule); }
 .badge-frontier {
-  background: var(--coral-text); color: \x23fff; border-color: var(--coral-text);
+  background: var(--coral); color: \x23fff; border-color: var(--coral);
   text-transform: uppercase; font-weight: 700; letter-spacing: 0.03em;
 }
 .badge-branch {
@@ -1889,8 +1873,8 @@ def main(argv=None):
                     help="downgrade breaking checks to warnings, for drafting")
     ap.add_argument("--actor", default="render-graph", help="actor recorded on logged transitions")
     ap.add_argument("--open", action="store_true", dest="open_",
-                    help="after rendering, show the page in the cmux browser pane. "
-                         "Never fatal: a run without cmux still renders")
+                    help="after rendering, open the page in the default browser. "
+                         "Never fatal: headless runs still render")
     args = ap.parse_args(argv)
     if args.as_json and not args.frontier:
         return "--json requires --frontier"
@@ -1964,7 +1948,7 @@ def main(argv=None):
     for rec in events:
         print(f"  logged {rec['node']}: {rec['from']} → {rec['to']}")
     if args.open_:
-        show_in_cmux(out_path)
+        open_in_browser(out_path)
     return EXIT_OK
 
 if __name__ == "__main__":

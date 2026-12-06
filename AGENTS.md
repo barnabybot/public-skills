@@ -17,7 +17,7 @@ harnesses never silently skip your rules.
 
 ## Repo map
 
-- [README.md](README.md) lists all ten shared skills (`skills/<name>/SKILL.md`,
+- [README.md](README.md) lists all nine shared skills (`skills/<name>/SKILL.md`,
   100-line ceiling enforced by `scripts/check_public_hygiene.py`). Mount shared
   skills into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, and
   `~/.cursor/skills/`. Keep repo-local skills in `.agents/skills/<name>/` with
@@ -120,7 +120,7 @@ PDFs, decks, spreadsheets, and web pages into clean Markdown (or HTML when
 layout carries meaning) once rather than re-parsing.
 
 Start non-trivial work with `$AGENT_NOTES/Sessions/YYYY-MM-DD <3-to-5-word-slug>.md`
-containing YAML frontmatter `agent:`, `host:` (`cmux`, `t3-code`, or `cli`),
+containing YAML frontmatter `agent:`, `host:` (`t3-code` or `cli`),
 `status:` (`queued`, `in-progress`, `review`, `done`, `blocked`, `failed`), and
 `started:`. Update today's note for the same goal and close with `ended:` and
 `## Outcome`.

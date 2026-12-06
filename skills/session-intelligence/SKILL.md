@@ -1,6 +1,8 @@
 ---
 name: session-intelligence
 version: 1.0.0
+author: Barnaby Robson
+homepage: https://barnabyrobson.org/downloads/
 description: >-
   Mine multi-harness agent traces and $AGENT_NOTES session notes into an
   automation roadmap and behavioural portrait, evidence-verified. Use for

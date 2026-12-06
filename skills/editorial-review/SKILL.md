@@ -1,6 +1,8 @@
 ---
 name: editorial-review
 version: 0.3.0
+author: Barnaby Robson
+homepage: https://barnabyrobson.org/downloads/
 description: >-
   Review prose and argument. Use for /editorial-review, article critique,
   essays, whitepapers, evidence or charts.

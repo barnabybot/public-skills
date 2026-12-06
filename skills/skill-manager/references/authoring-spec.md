@@ -8,8 +8,8 @@ Skills live as self-contained folders under `skills/<name>/` containing
 ## Frontmatter and description
 
 - Required: `name` (kebab-case, matches folder name, <=64 chars) and
-  `description` (<=1024 chars, third person). Optional: `version`,
-  `allowed-tools`, `user-invocable`, `fallback`, `attribution`.
+  `description` (<=1024 chars, third person). Optional: `version`, `author`,
+  `homepage`, `allowed-tools`, `user-invocable`, `fallback`, `attribution`.
 - `description:` is the sole trigger signal when selecting a skill:
   - User-facing: capability sentence + "Use for /<cmd>, <concrete trigger phrases>."
   - Headless/scheduled: capability sentence + "Triggered by <schedule/event>. Produces <output>."

@@ -1,8 +1,10 @@
 ---
 name: model-routing
 version: 1.0.0
+author: Barnaby Robson
+homepage: https://barnabyrobson.org/downloads/
 description: >-
-  Route tasks to the best eligible model across hosts (T3 Code, cmux and CLI),
+  Route tasks to the best eligible model across T3 Code and CLI hosts,
   run preflight checks, manage provider circuit breakers and automated 2-hop
   takeovers, and maintain the routing catalogue. Use for /model-routing, model
   routing, preflight, provider health, circuit breaker, takeover or routing
@@ -15,7 +17,7 @@ fallback: >-
 
 # Model Routing
 
-Own the stdlib routing catalogue, host adapters (`--host t3 | cmux | cli`),
+Own the stdlib routing catalogue, host adapters (`--host t3 | cli`),
 provider circuit breaker (`~/.cache/model-routing/health.json`) and automated
 2-hop takeover. Resolve paths from this directory. Multi-worker dispatch and
 session handoffs live in `../orchestrator/`.
@@ -25,7 +27,7 @@ session handoffs live in `../orchestrator/`.
 Read the request and skip settled questions.
 
 **Action** - What routing operation is needed?
-- Preflight - resolve ordered targets for a category or explicit model (`--host t3 | cmux | cli`)
+- Preflight - resolve ordered targets for a category or explicit model (`--host t3 | cli`)
 - Health & takeover - inspect, record or clear circuit breaker trips, or plan automated takeover
 - Routing review - check catalogue alignment or propose a table update
 - settled by: preflight, route or pick model (Preflight); health, failure, trip or takeover (Health & takeover); review, check or table update (Routing review)
@@ -45,7 +47,6 @@ Optionally symlink it onto `PATH` or front it with a personal Home Repo CLI
 
 ```bash
 python3 scripts/preflight.py preflight --category coding --host t3 --capabilities /path/to/capabilities.json --json
-python3 scripts/preflight.py preflight --category coding --host cmux --json
 python3 scripts/preflight.py preflight --category coding --host cli --json
 python3 scripts/preflight.py takeover --category coding --host t3 --failed-provider provider_a --error "HTTP 403 geo-block" --attempt 0 --json
 python3 scripts/preflight.py health --json
@@ -56,7 +57,6 @@ python3 scripts/preflight.py clear-health --provider provider_a --json
 Host adapters:
 
 - `t3` (default): emits `delegate_target` (`providerInstanceId`, `driverKind`, `model`, `options`, optional `environmentId`) and `isolation` (`shared` on linked environments, `worktree` locally), intersected with `--capabilities` when supplied.
-- `cmux`: emits `agent`, `model`, `effort`, `cli_flags` and `cli_flags_str`.
 - `cli`: emits a host-neutral `target` (`provider`, `model`, `effort`).
 
 ## Model preferences

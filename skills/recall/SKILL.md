@@ -1,6 +1,8 @@
 ---
 name: recall
 version: 1.1.0
+author: Barnaby Robson
+homepage: https://barnabyrobson.org/downloads/
 description: >-
   Load past-work memory. Use for recall, prime context, yesterday, last week,
   session history or topic memory.

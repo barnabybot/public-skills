@@ -1,8 +1,7 @@
 # Orchestration Hosts
 
-T3 Code is the primary host (follow injected T3 tool rules first). `cmux`
-mechanics live in `../cmux/`; routing, quota, health and takeover run via
-`skills/model-routing/scripts/preflight.py`.
+T3 Code is the primary host (follow injected T3 tool rules first). Routing,
+quota, health and takeover run via `skills/model-routing/scripts/preflight.py`.
 
 ## Dispatch in T3 Code
 
@@ -16,14 +15,14 @@ on a linked environment. Force `isolation: "shared"` whenever
 3. Pass `targets[0].delegate_target` (`providerInstanceId`, `driverKind`, `model`, `options`) and `isolation` (`"shared"` on linked environments, `"worktree"` on local repos) straight to `delegate_task`.
 4. Write a short pointer brief via `workflows/dispatch.md` and `references/worker-behaviours.md`, and record `taskId`, thread link, target and checkout in the session note. Pause for a ruling on exit `3`.
 
-## Dispatch in cmux and CLI
+## Dispatch in CLI
 
-Run `preflight.py preflight --host cmux --category <cat> --json` (pass `agent`
-and `cli_flags` to `cmux`) or `--host cli` (pass `target`).
+Run `preflight.py preflight --host cli --category <cat> --json` and pass the
+returned `target` (`provider`, `model`, `effort`).
 
 ## Automated takeover
 
-On worker failure, run `python3 skills/model-routing/scripts/preflight.py takeover --host <t3|cmux|cli> --category <cat> --failed-provider <p> --failed-model <m> --error "<text>" --attempt <n> [--worktree <path>] [--capabilities <json>] --json` (adding `--of` and `--builder` for `review`). Follow returned `salvage` (`task_cancel` on zero-edit launch failure, or preserve worktree and pass `salvage.brief_context`). Escalate on exit `3`.
+On worker failure, run `python3 skills/model-routing/scripts/preflight.py takeover --host <t3|cli> --category <cat> --failed-provider <p> --failed-model <m> --error "<text>" --attempt <n> [--worktree <path>] [--capabilities <json>] --json` (adding `--of` and `--builder` for `review`). Follow returned `salvage` (`task_cancel` on zero-edit launch failure, or preserve worktree and pass `salvage.brief_context`). Escalate on exit `3`.
 
 ## Long-run checkpoints, status, handoff and visuals
 

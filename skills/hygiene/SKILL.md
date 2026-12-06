@@ -1,6 +1,8 @@
 ---
 name: hygiene
 version: 0.3.0
+author: Barnaby Robson
+homepage: https://barnabyrobson.org/downloads/
 description: >-
   Post-event and weekly full repository hygiene sweep covering Git state, local
   hooks, binary ratchets, code-comment burn-down and ADR extraction, 150-run CI
