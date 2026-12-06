@@ -66,9 +66,21 @@ Scaffolds a Markdown knowledge vault for Personal, Projects, Operations, Wiki or
 
 #### ingest
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ingest-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/ingest-light.webp">
+  <img alt="Turn messy files into clean Markdown: PDFs via Marker/Surya, Office via MarkItDown, and emails with originals preserved" src="assets/ingest-light.webp">
+</picture>
+
 Converts local PDFs, Microsoft Office files (`.docx`, `.pptx`, `.xlsx`, `.xls`, `.msg`) and raw emails into clean Markdown once rather than re-parsing originals. PDF runs use on-device Marker/Surya with a host-wide RAM lock and optional Ollama refinement; Office runs use MarkItDown. Read [`skills/ingest/SKILL.md`](skills/ingest/SKILL.md).
 
 #### ambition
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ambition-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/ambition-light.webp">
+  <img alt="Upgrade the brief before you build: diagnose the binding cap, draft Altitude, Depth and Range options with outside tests, and stop at a hard gate" src="assets/ambition-light.webp">
+</picture>
 
 Opt-in pre-flight reframing that diagnoses the binding cap in a draft task or brief and drafts upgraded options along Altitude, Depth and Range. Stops at a hard gate until you pick a direction. Adapted from Felix Rieseberg's essay on ambition with models. Read [`skills/ambition/SKILL.md`](skills/ambition/SKILL.md).
 
@@ -146,9 +158,21 @@ Reviews prose and argument through six lenses covering structure and lede, argum
 
 #### simplify
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/simplify-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/simplify-light.webp">
+  <img alt="Plain English, zero invented claims: finding first, Simplified Technical English pass, voice_lint.py and number_audit.py" src="assets/simplify-light.webp">
+</picture>
+
 Rewrites analytical, formal, note or essay prose into ASD-STE100 Simplified Technical English. Leads with the finding, preserves every number via `scripts/number_audit.py` with zero invented figures, and pairs optionally with sibling `editorial-review/scripts/voice_lint.py --ste`. Read [`skills/simplify/SKILL.md`](skills/simplify/SKILL.md).
 
 #### tufte
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tufte-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/tufte-light.webp">
+  <img alt="Make the data carry the claim: assertive title, grey-first series with one accent protagonist, direct labels and clean range-frame axes" src="assets/tufte-light.webp">
+</picture>
 
 Applies Tufte data-story judgement over a monochrome-plus-single-accent palette with a pre-ship review checklist. Covers HTML/SVG charts, Tufte CSS documents, Recharts, ECharts, Chart.js, matplotlib and Plotly. Adapted from `caylent/tufte-data-viz` and `edwardtufte/tufte-css`. Read [`skills/tufte/SKILL.md`](skills/tufte/SKILL.md).
 
@@ -175,6 +199,12 @@ Authors, validates and audits portable skill folders, keeping every `SKILL.md` a
 Runs read-only post-event and weekly five-pillar hygiene sweeps across one repository or a full fleet covering Git state and under-9-second hooks, binary and code-comment ratchets, 150-run CI speed and cost audits, architecture debt triage and agent safety audits. Read [`skills/hygiene/SKILL.md`](skills/hygiene/SKILL.md).
 
 #### guard
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/guard-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/guard-light.webp">
+  <img alt="Block disasters before they run: PreToolUse hook deny-dangerous.sh blocks destructive wipes and credential leaks while allowing safe local shell commands" src="assets/guard-light.webp">
+</picture>
 
 Shared `PreToolUse` shell deny list (`deny-dangerous.sh` and `dangerous-patterns.txt`) blocking irreversible destruction, raw disk writes, remote Git history rewrites, remote ref deletion and keychain exfiltration. Keeps recoverable local commands allowed and ships an installer plus `test-guard.sh`. Read [`skills/guard/SKILL.md`](skills/guard/SKILL.md).
 
