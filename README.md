@@ -1,9 +1,9 @@
 # public-skills
 
 **Agentic engineering for knowledge workers on the command line.**
-By [Barnaby Robson](https://barnabyrobson.org/) · Visual overview at [barnabyrobson.org/downloads](https://barnabyrobson.org/downloads/).
+By [Barnaby Robson](https://barnabyrobson.org/) · Visual overview at [barnabyrobson.org/skills](https://barnabyrobson.org/skills/).
 
-Nine portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter for running T3 Code, Claude Code, Codex, Antigravity or other CLI agents on analysis, research, writing and multi-agent delivery.
+Sixteen portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter for running T3 Code, Claude Code, Codex, Antigravity or other CLI agents on analysis, research, writing and multi-agent delivery.
 
 <p align="center">
   <picture>
@@ -35,19 +35,28 @@ Nine portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter fo
 
 ## Skill catalogue
 
-| Skill | Purpose | Source |
-|---|---|---|
-| [`vault-setup`](#vault-setup) | Scaffolds all five vault types with folder trees, templates and `AGENTS.md` | [`skills/vault-setup/`](skills/vault-setup/) |
-| [`recall`](#recall) | Recalls past work from `$AGENT_NOTES/Sessions/` and native Claude Code / Codex transcripts | [`skills/recall/`](skills/recall/) |
-| [`session-intelligence`](#session-intelligence) | Mines multi-runtime traces and `$AGENT_NOTES` notes into an automation roadmap (`index.html`) and portrait (`life.html`) | [`skills/session-intelligence/`](skills/session-intelligence/) |
-| [`model-routing`](#model-routing) | Stdlib model routing across T3 Code and CLI with circuit breakers and automated 2-hop takeovers | [`skills/model-routing/`](skills/model-routing/) |
-| [`orchestrator`](#orchestrator) | Explicit-only coordinator for multi-item queues, parallel fan-outs and session handoffs | [`skills/orchestrator/`](skills/orchestrator/) |
-| [`graph`](#graph) | Renders a YAML work graph into interactive HTML with staleness detection and read-only `--frontier` drain mode | [`skills/graph/`](skills/graph/) |
-| [`editorial-review`](#editorial-review) | Six-lens prose, argument and visual review backed by `voice_lint.py` lexical and STE style checks | [`skills/editorial-review/`](skills/editorial-review/) |
-| [`skill-manager`](#skill-manager) | Skill authoring specs, pre-ship checklist, Bash validator and portable multi-runtime whole-tree audit | [`skills/skill-manager/`](skills/skill-manager/) |
-| [`hygiene`](#hygiene) | Five-pillar repository hygiene sweep across Git/hooks, ratchets, 150-run CI audits, debt and agent safety | [`skills/hygiene/`](skills/hygiene/) |
+| Bucket | Skill | Purpose | Source |
+|---|---|---|---|
+| Context Engineering | [`vault-setup`](#vault-setup) | Scaffolds all five vault types with folder trees, templates and `AGENTS.md` | [`skills/vault-setup/`](skills/vault-setup/) |
+| Context Engineering | [`ingest`](#ingest) | Converts PDFs (Marker/Surya), Office files (MarkItDown) and raw emails into clean Markdown | [`skills/ingest/`](skills/ingest/) |
+| Context Engineering | [`recall`](#recall) | Recalls past work from `$AGENT_NOTES/Sessions/` and native Claude Code / Codex transcripts | [`skills/recall/`](skills/recall/) |
+| Context Engineering | [`session-intelligence`](#session-intelligence) | Mines multi-runtime traces and `$AGENT_NOTES` notes into an automation roadmap (`index.html`) and portrait (`life.html`) | [`skills/session-intelligence/`](skills/session-intelligence/) |
+| Multi-Agent Delivery | [`model-routing`](#model-routing) | Stdlib model routing across T3 Code and CLI with circuit breakers and automated 2-hop takeovers | [`skills/model-routing/`](skills/model-routing/) |
+| Multi-Agent Delivery | [`orchestrator`](#orchestrator) | Explicit-only coordinator for multi-item queues, parallel fan-outs and session handoffs | [`skills/orchestrator/`](skills/orchestrator/) |
+| Multi-Agent Delivery | [`graph`](#graph) | Renders a YAML work graph into interactive HTML with staleness detection and read-only `--frontier` drain mode | [`skills/graph/`](skills/graph/) |
+| Shaping & Productivity | [`ambition`](#ambition) | Opt-in pre-flight reframing that upgrades a draft brief along Altitude, Depth and Range before execution | [`skills/ambition/`](skills/ambition/) |
+| Shaping & Productivity | [`storyboard`](#storyboard) | Shapes raw notes, links and handoffs into an approved spine, claim list, arc and source-fact map before drafting | [`skills/storyboard/`](skills/storyboard/) |
+| Shaping & Productivity | [`show-me`](#show-me) | Explains an idea, comparison or change through one dominant visual and minimal prose with a stdlib loopback previewer | [`skills/show-me/`](skills/show-me/) |
+| Writing & Visuals | [`tufte`](#tufte) | Tufte data-story judgement, monochrome-plus-accent HTML/SVG chart rules, library adapters and review checklist | [`skills/tufte/`](skills/tufte/) |
+| Writing & Visuals | [`editorial-review`](#editorial-review) | Six-lens prose, argument and visual review backed by `voice_lint.py` lexical and STE style checks | [`skills/editorial-review/`](skills/editorial-review/) |
+| Writing & Visuals | [`simplify`](#simplify) | Rewrites prose into ASD-STE100 Simplified Technical English backed by `number_audit.py` number preservation | [`skills/simplify/`](skills/simplify/) |
+| Maintenance | [`guard`](#guard) | Shared `PreToolUse` shell deny list blocking catastrophic commands for autonomous agents | [`skills/guard/`](skills/guard/) |
+| Maintenance | [`skill-manager`](#skill-manager) | Skill authoring specs, pre-ship checklist, Bash validator and portable multi-runtime whole-tree audit | [`skills/skill-manager/`](skills/skill-manager/) |
+| Maintenance | [`hygiene`](#hygiene) | Five-pillar repository hygiene sweep across Git/hooks, ratchets, 150-run CI audits, debt and agent safety | [`skills/hygiene/`](skills/hygiene/) |
 
-### vault-setup
+### Context Engineering
+
+#### vault-setup
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/vault-setup-dark.webp">
@@ -57,7 +66,17 @@ Nine portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter fo
 
 Scaffolds a Markdown knowledge vault for Personal, Projects, Operations, Wiki or Agents work. Each type carries its own folder tree, starter templates and root `AGENTS.md`. Read [`skills/vault-setup/SKILL.md`](skills/vault-setup/SKILL.md).
 
-### recall
+#### ingest
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ingest-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/ingest-light.webp">
+  <img alt="Turn messy files into clean Markdown: PDFs via Marker/Surya, Office via MarkItDown, and emails with originals preserved" src="assets/ingest-light.webp">
+</picture>
+
+Converts local PDFs, Microsoft Office files (`.docx`, `.pptx`, `.xlsx`, `.xls`, `.msg`) and raw emails into clean Markdown once rather than re-parsing originals. PDF runs use on-device Marker/Surya with a host-wide RAM lock and optional Ollama refinement; Office runs use MarkItDown. Read [`skills/ingest/SKILL.md`](skills/ingest/SKILL.md).
+
+#### recall
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/recall-dark.webp">
@@ -67,7 +86,7 @@ Scaffolds a Markdown knowledge vault for Personal, Projects, Operations, Wiki or
 
 Loads past-work memory in temporal, topic or graph mode. Reads session notes under `$AGENT_NOTES/Sessions/` first, expands native Claude Code or Codex transcripts when detail is missing, and finishes with one concrete next step. Read [`skills/recall/SKILL.md`](skills/recall/SKILL.md).
 
-### session-intelligence
+#### session-intelligence
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/session-intelligence-dark.webp">
@@ -77,7 +96,9 @@ Loads past-work memory in temporal, topic or graph mode. Reads session notes und
 
 Mines local traces across Claude Code, Codex, Grok, Muse and Antigravity alongside `$AGENT_NOTES` session notes into a verbatim-verified automation roadmap (`index.html`), working portrait (`life.html`) and WikiSkill pattern patches. Read [`skills/session-intelligence/SKILL.md`](skills/session-intelligence/SKILL.md).
 
-### model-routing
+### Multi-Agent Delivery
+
+#### model-routing
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/model-routing-dark.webp">
@@ -87,7 +108,7 @@ Mines local traces across Claude Code, Codex, Grok, Muse and Antigravity alongsi
 
 Routes each task category to the best eligible model across T3 Code and CLI hosts using Python 3 stdlib only. Runs preflight checks, tracks 20-minute provider circuit breakers and triggers automated 2-hop takeovers preserving worktrees when a limit hits. Read [`skills/model-routing/SKILL.md`](skills/model-routing/SKILL.md).
 
-### orchestrator
+#### orchestrator
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/orchestrator-dark.webp">
@@ -97,7 +118,7 @@ Routes each task category to the best eligible model across T3 Code and CLI host
 
 Explicit-only coordinator for multi-item queues, multi-repo work, parallel worktree fan-outs and cross-provider review batches. Delegates via thin pointer briefs, calls `model-routing` for preflight and takeover, and writes handoff briefs at 30% context usage or 300k tokens. Read [`skills/orchestrator/SKILL.md`](skills/orchestrator/SKILL.md).
 
-### graph
+#### graph
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/graph-dark.webp">
@@ -113,7 +134,51 @@ Tracks a programme of work in one YAML state file rendered to interactive HTML w
   <img alt="Interactive graph render of a sample website relaunch in monochrome and Dossier Red" src="skills/graph/assets/preview-light.png">
 </picture>
 
-### editorial-review
+### Shaping & Productivity
+
+#### ambition
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ambition-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/ambition-light.webp">
+  <img alt="Upgrade the brief before you build: diagnose the binding cap, draft Altitude, Depth and Range options with outside tests, and stop at a hard gate" src="assets/ambition-light.webp">
+</picture>
+
+Opt-in pre-flight reframing that diagnoses the binding cap in a draft task or brief and drafts upgraded options along Altitude, Depth and Range. Stops at a hard gate until you pick a direction. Adapted from Felix Rieseberg's essay on ambition with models. Read [`skills/ambition/SKILL.md`](skills/ambition/SKILL.md).
+
+#### storyboard
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/storyboard-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/storyboard-light.webp">
+  <img alt="Shape messy notes into an approved arc: spine claim, 3-7 sourced claims, three-beat arc and sign-off before drafting" src="assets/storyboard-light.webp">
+</picture>
+
+Shapes raw notes, links, clips, transcripts or structured research handoffs into an approved article plan before drafting. Walks eight one-question stages across surface, spine claim, 3 to 7 sourced claims, three-beat arc, length and source-fact map, then hands off cleanly to optional sibling `simplify` or `editorial-review`. Read [`skills/storyboard/SKILL.md`](skills/storyboard/SKILL.md).
+
+#### show-me
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/show-me-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/show-me-light.webp">
+  <img alt="One clear visual beats a wall of prose: dominant visual, named arrows and state changes, standalone HTML preview" src="assets/show-me-light.webp">
+</picture>
+
+Explains a concept, comparison or change through one dominant visual and minimal prose. Prefers inline Mermaid, inline preview or optional sibling `tufte` for dense quantitative data, falls back to self-contained HTML with clean monochrome-plus-accent visual craft, and ships `scripts/local_preview.py` (Python 3 stdlib) for `127.0.0.1` loopback previews. Read [`skills/show-me/SKILL.md`](skills/show-me/SKILL.md).
+
+### Writing & Visuals
+
+#### tufte
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tufte-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/tufte-light.webp">
+  <img alt="Make the data carry the claim: assertive title, grey-first series with one accent protagonist, direct labels and clean range-frame axes" src="assets/tufte-light.webp">
+</picture>
+
+Applies Tufte data-story judgement over a monochrome-plus-single-accent palette with a pre-ship review checklist. Covers HTML/SVG charts, Tufte CSS documents, Recharts, ECharts, Chart.js, matplotlib and Plotly. Adapted from `caylent/tufte-data-viz` and `edwardtufte/tufte-css`. Read [`skills/tufte/SKILL.md`](skills/tufte/SKILL.md).
+
+#### editorial-review
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial-review-dark.webp">
@@ -123,7 +188,29 @@ Tracks a programme of work in one YAML state file rendered to interactive HTML w
 
 Reviews prose and argument through six lenses covering structure and lede, argument quality, thought leadership, prose quality, AI voice hygiene via `voice_lint.py`, and visual/data quality. Returns a verdict, ranked Top 3 Fixes and quoted rewrites. Read [`skills/editorial-review/SKILL.md`](skills/editorial-review/SKILL.md).
 
-### skill-manager
+#### simplify
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/simplify-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/simplify-light.webp">
+  <img alt="Plain English, zero invented claims: finding first, Simplified Technical English pass, voice_lint.py and number_audit.py" src="assets/simplify-light.webp">
+</picture>
+
+Rewrites analytical, formal, note or essay prose into ASD-STE100 Simplified Technical English. Leads with the finding, preserves every number via `scripts/number_audit.py` with zero invented figures, and pairs optionally with sibling `editorial-review/scripts/voice_lint.py --ste`. Read [`skills/simplify/SKILL.md`](skills/simplify/SKILL.md).
+
+### Maintenance
+
+#### guard
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/guard-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/guard-light.webp">
+  <img alt="Block disasters before they run: PreToolUse hook deny-dangerous.sh blocks destructive wipes and credential leaks while allowing safe local shell commands" src="assets/guard-light.webp">
+</picture>
+
+Shared `PreToolUse` shell deny list (`deny-dangerous.sh` and `dangerous-patterns.txt`) blocking irreversible destruction, raw disk writes, remote Git history rewrites, remote ref deletion and keychain exfiltration. Keeps recoverable local commands allowed and ships an installer plus `test-guard.sh`. Read [`skills/guard/SKILL.md`](skills/guard/SKILL.md).
+
+#### skill-manager
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/skill-manager-dark.webp">
@@ -133,7 +220,7 @@ Reviews prose and argument through six lenses covering structure and lede, argum
 
 Authors, validates and audits portable skill folders, keeping every `SKILL.md` at or under 100 lines while moving detail into `references/`, `workflows/` and `scripts/`. Ships `validate.sh`, `cli_lint.py` and a portable 7-dimension whole-tree audit. Read [`skills/skill-manager/SKILL.md`](skills/skill-manager/SKILL.md).
 
-### hygiene
+#### hygiene
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hygiene-dark.webp">
@@ -171,8 +258,10 @@ export AGENT_NOTES="$HOME/vaults/Agents"  # defaults to ~/agent-notes
 
 ## Dependencies and assumptions
 
-- **Python 3 stdlib + Bash only** for eight of the nine skills (`model-routing`, `orchestrator`, `session-intelligence`, `editorial-review`, `hygiene`, `vault-setup`, `skill-manager`, and `recall` core). `gh` is optional for remote CI runs in `hygiene`; `networkx` and `pyvis` are optional for `recall` graph mode.
-- **Only `graph` requires PyYAML** (`python3 -m pip install --user PyYAML`).
+- **Python 3 stdlib + Bash only** for thirteen of the sixteen skills (`vault-setup`, `recall` core, `session-intelligence`, `model-routing`, `orchestrator`, `ambition`, `storyboard`, `show-me`, `tufte`, `editorial-review`, `simplify`, `skill-manager`, and `hygiene`). `gh` is optional for remote CI runs in `hygiene`; `networkx` and `pyvis` are optional for `recall` graph mode.
+- **`guard` requires `jq`** on `PATH` for JSON hook parsing (plus Bash and `grep -E`).
+- **`graph` requires PyYAML** (`python3 -m pip install --user PyYAML`).
+- **`ingest` uses optional local converters per format:** `marker-pdf` (`marker_single`) for PDFs (with optional local Ollama for `--quality` and `--caption`) and `markitdown >= 0.1.6` for Office files. Email conversion uses no external binary.
 - **Placeholder routing catalogue:** `skills/model-routing/references/routing-catalog.json` ships sample `provider_a` IDs and intentionally invalid `provider_b` IDs so an unconfigured second provider fails loudly. Edit both `SKILL.md` and `routing-catalog.json` before real dispatch.
 
 ## Verify

@@ -17,7 +17,7 @@ harnesses never silently skip your rules.
 
 ## Repo map
 
-- [README.md](README.md) lists all nine shared skills (`skills/<name>/SKILL.md`,
+- [README.md](README.md) lists all sixteen shared skills (`skills/<name>/SKILL.md`,
   100-line ceiling enforced by `scripts/check_public_hygiene.py`). Mount shared
   skills into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, and
   `~/.cursor/skills/`. Keep repo-local skills in `.agents/skills/<name>/` with

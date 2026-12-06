@@ -52,6 +52,9 @@ jobs:
               ("public-hygiene-tests", [sys.executable, "-m", "unittest", "scripts/test_public_hygiene.py"], None),
               ("hygiene-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/hygiene/scripts", "-p", "test_*.py"], None),
               ("editorial-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/editorial-review/scripts/tests"], None),
+              ("simplify-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/simplify/scripts", "-p", "test_*.py"], None),
+              ("show-me-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/show-me/scripts", "-p", "test_*.py"], None),
+              ("guard-tests", ["bash", "skills/guard/scripts/test-guard.sh"], None),
               ("skill-manager-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/skill-manager/scripts/tests", "-p", "test_*.py"], None),
               ("session-intelligence-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/session-intelligence/scripts/tests", "-p", "test_*.py"], None),
           ]

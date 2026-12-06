@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tufte sparkline table example</title>
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --ink: #1a1a1a;
+      --muted: #6b665d;
+      --rule: #d8d4cc;
+      --accent: #b3261e;
+    }
+    body {
+      margin: 32px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    table {
+      border-collapse: collapse;
+      width: min(760px, 100%);
+      font-size: 15px;
+    }
+    th {
+      border-bottom: 1px solid var(--ink);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: .04em;
+      padding: 8px 10px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+    td {
+      border-bottom: .5px solid var(--rule);
+      padding: 9px 10px;
+      vertical-align: middle;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .spark { color: var(--muted); display: block; }
+    .focus { color: var(--accent); }
+    .note { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <table aria-label="Example snapshot table with sparklines and comparison context">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th class="num">Now</th>
+        <th>Trend</th>
+        <th>Context</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Revenue growth</td>
+        <td class="num">18%</td>
+        <td>
+          <svg class="spark focus" viewBox="0 0 90 22" width="90" height="22" role="img" aria-label="Revenue growth rose across the last eight quarters.">
+            <polyline fill="none" stroke="currentColor" stroke-width="1.2" points="0,18 12,16 24,15 36,12 48,13 60,9 72,7 90,4"></polyline>
+            <circle cx="90" cy="4" r="1.8" fill="currentColor"></circle>
+          </svg>
+        </td>
+        <td class="note">vs. 12% peer median</td>
+      </tr>
+      <tr>
+        <td>Gross margin</td>
+        <td class="num">61%</td>
+        <td>
+          <svg class="spark" viewBox="0 0 90 22" width="90" height="22" role="img" aria-label="Gross margin stayed broadly stable across the last eight quarters.">
+            <polyline fill="none" stroke="currentColor" stroke-width="1.2" points="0,8 12,9 24,8 36,7 48,8 60,7 72,8 90,7"></polyline>
+            <circle cx="90" cy="7" r="1.8" fill="currentColor"></circle>
+          </svg>
+        </td>
+        <td class="note">within historic range</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

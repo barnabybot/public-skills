@@ -34,7 +34,7 @@ BUDGET_FILE_REL = "scripts/doc-budgets.json"
 
 ALLOWED_PUBLIC_ATTRIBUTION_RE = re.compile(
     r"(?:https?://github\.com/)?barnabybot/public-skills\b|"
-    r"(?:https?://)?barnabyrobson\.org(?:/downloads/?|/)?|"
+    r"(?:https?://)?barnabyrobson\.org(?:/(?:skills|downloads)/?|/)?|"
     r"^author:\s*Barnaby Robson$|"
     r"By \[Barnaby Robson\]\(https://barnabyrobson\.org/?\)",
     re.IGNORECASE,
