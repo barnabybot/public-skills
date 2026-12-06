@@ -1,8 +1,8 @@
 {
   "budgets": {
-    ".agents/skills/verify-public-skills": 2962,
-    "AGENTS.md": 8554,
-    "README.md": 18827,
+    ".agents/skills/verify-public-skills": 2961,
+    "AGENTS.md": 8553,
+    "README.md": 20228,
     "docs/adr/0001-public-skills-tooling-decisions.md": 1387,
     "docs/adr/README.md": 424,
     "skills/ambition": 6587,
@@ -15,15 +15,17 @@
     "skills/orchestrator": 14666,
     "skills/recall": 4579,
     "skills/session-intelligence": 45460,
+    "skills/show-me": 3588,
     "skills/simplify": 7050,
     "skills/skill-manager": 14466,
+    "skills/storyboard": 8335,
     "skills/tufte": 72839,
     "skills/vault-setup": 11772
   },
   "measured": {
-    ".agents/skills/verify-public-skills": 2862,
-    "AGENTS.md": 8387,
-    "README.md": 18458,
+    ".agents/skills/verify-public-skills": 2861,
+    "AGENTS.md": 8386,
+    "README.md": 19832,
     "docs/adr/0001-public-skills-tooling-decisions.md": 1287,
     "docs/adr/README.md": 324,
     "skills/ambition": 6458,
@@ -36,8 +38,10 @@
     "skills/orchestrator": 14379,
     "skills/recall": 4479,
     "skills/session-intelligence": 44569,
+    "skills/show-me": 3488,
     "skills/simplify": 6912,
     "skills/skill-manager": 14183,
+    "skills/storyboard": 8172,
     "skills/tufte": 71411,
     "skills/vault-setup": 11542
   }
