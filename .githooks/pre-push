@@ -26,10 +26,6 @@ run_bg hygiene-tests python3 -m unittest discover -s "$ROOT/skills/hygiene/scrip
 run_bg editorial-tests python3 -m unittest discover -s "$ROOT/skills/editorial-review/scripts/tests"
 run_bg skill-manager-tests python3 -m unittest discover -s "$ROOT/skills/skill-manager/scripts/tests" -p 'test_*.py'
 run_bg session-intelligence-tests python3 -m unittest discover -s "$ROOT/skills/session-intelligence/scripts/tests" -p 'test_*.py'
-run_bg cmux-unittest python3 -m unittest discover -s "$ROOT/skills/cmux/scripts" -p 'test*.py'
-run_bg cmux-close-sh bash "$ROOT/skills/cmux/scripts/test-close-workspace.sh"
-run_bg cmux-loop-sh bash "$ROOT/skills/cmux/scripts/test-spawn-loop.sh"
-run_bg cmux-spawn-sh bash "$ROOT/skills/cmux/scripts/test-spawn-workspace.sh"
 
 fail=0
 for i in "${!pids[@]}"; do

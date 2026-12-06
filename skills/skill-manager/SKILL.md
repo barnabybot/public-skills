@@ -1,6 +1,8 @@
 ---
 name: skill-manager
 version: 0.3.1
+author: Barnaby Robson
+homepage: https://barnabyrobson.org/downloads/
 description: >-
   Create and review Skills packages. Use for skill authoring, descriptions,
   validation, naming or symlink issues.

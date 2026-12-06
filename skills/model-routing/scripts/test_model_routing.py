@@ -34,7 +34,7 @@ class ModelRoutingTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("PASS", proc.stdout)
 
-    def test_preflight_shapes_t3_cmux_and_cli_hosts(self):
+    def test_preflight_shapes_t3_and_cli_hosts(self):
         with tempfile.TemporaryDirectory() as tmp:
             health = Path(tmp) / "health.json"
             caps = Path(tmp) / "caps.json"
@@ -67,10 +67,6 @@ class ModelRoutingTests(unittest.TestCase):
             )
             self.assertEqual(linked["isolation"], "shared")
             self.assertEqual(linked["targets"][0]["delegate_target"]["environmentId"], "env-remote-1")
-
-            cmux = preflight.run_preflight(category="coding", host="cmux", health_path=health)
-            self.assertEqual(cmux["targets"][0]["agent"], "claude")
-            self.assertIn("--model", cmux["targets"][0]["cli_flags"])
 
             cli = preflight.run_preflight(category="coding", host="cli", health_path=health)
             self.assertEqual(cli["targets"][0]["target"], {"provider": "provider_a", "model": "claude-sonnet-5-5", "effort": "high"})

@@ -1,6 +1,8 @@
 ---
 name: orchestrator
 version: 0.7.1
+author: Barnaby Robson
+homepage: https://barnabyrobson.org/downloads/
 description: >-
   Coordinate multi-item queues, multi-repo work, parallel fan-outs and session
   handoffs. Explicit-only invocation. Use for /orchestrator, /orchestrate,
@@ -19,8 +21,7 @@ fallback: >-
 Coordinate multi-item queues, multi-repo changes, parallel fan-outs,
 cross-provider review batches, fleet status, relays and `/handoff`
 (explicit-only; keep single-item work direct). Routing, preflight, health and
-takeover live in `../model-routing/scripts/preflight.py`; raw cmux mechanics
-live in `../cmux/`.
+takeover live in `../model-routing/scripts/preflight.py`.
 
 ## Intake
 
@@ -62,7 +63,7 @@ Skip settled questions; a handoff goes straight to `workflows/handoff.md`.
 ## Failures and fallback
 
 On launch or mid-flight worker failure, classify and divert via
-`python3 skills/model-routing/scripts/preflight.py takeover --host <t3|cmux|cli>`
+`python3 skills/model-routing/scripts/preflight.py takeover --host <t3|cli>`
 (2-hop cap, worktree salvage). Cancel unneeded children with `task_cancel`. If
 `preflight` or `takeover` exits `3`, preserve partial state, report skip reasons
 and pause for a user ruling.

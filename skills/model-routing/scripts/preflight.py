@@ -17,7 +17,7 @@ if str(HERE) not in sys.path:
 import provider_health as ph
 import routing_catalog as rc
 
-HOST_CHOICES = ("t3", "cmux", "cli")
+HOST_CHOICES = ("t3", "cli")
 MAX_TAKEOVER_HOPS = 2
 
 
@@ -56,19 +56,6 @@ def _capability_model_ids(cap_entry: dict[str, Any]) -> set[str]:
     return ids
 
 
-def _cmux_flags(agent: str, model_id: str, effort: str) -> list[str]:
-    flags = ["--model", model_id]
-    if not effort:
-        return flags
-    if agent == "codex":
-        flags += ["-c", f"model_reasoning_effort={effort}"]
-    elif agent == "grok":
-        flags += ["--reasoning-effort", effort]
-    else:
-        flags += ["--effort", effort]
-    return flags
-
-
 def _shape_target(
     host: str,
     provider_key: str,
@@ -78,18 +65,6 @@ def _shape_target(
     environment_id: str = "",
 ) -> dict[str, Any]:
     effort_opt = str(model.get("effort_option") or provider.get("effort_option") or "effort")
-    if host == "cmux":
-        agent = str(provider.get("agent") or provider_key)
-        flags = _cmux_flags(agent, model["id"], effort)
-        return {
-            "provider": provider_key,
-            "agent": agent,
-            "model": model["id"],
-            "display": model["display"],
-            "effort": effort,
-            "cli_flags": flags,
-            "cli_flags_str": " ".join(shlex.quote(tok) for tok in flags),
-        }
     if host == "cli":
         return {
             "provider": provider_key,

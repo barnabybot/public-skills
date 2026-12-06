@@ -1,6 +1,8 @@
 ---
 name: graph
 version: 0.2.0
+author: Barnaby Robson
+homepage: https://barnabyrobson.org/downloads/
 description: >-
   Track a programme of work as a dependency graph of tasks and their status.
   Use for /graph, work graphs, project state, what is left to do, node status,
@@ -35,8 +37,8 @@ python3 skills/graph/scripts/selftest.py
 
 - **T3 Code display:** render without `--open`, then pass `<stem>.html` to
   `html_preview` and `html_render`.
-- **cmux display:** pass `--open` when a human will inspect the page so visual
-  layout defects are caught.
+- **Browser display:** pass `--open` when a human will inspect the page in the
+  default browser so visual layout defects are caught.
 - **Location:** keep all four files beside the project (`derive:` resolves paths
   relative to `.state.yaml`; hardcoded user home paths are rejected).
 

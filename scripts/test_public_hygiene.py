@@ -53,13 +53,17 @@ class PublicHygieneTests(unittest.TestCase):
             root = Path(tmp)
             _make_minimal_repo(root)
             (root / "README.md").write_text(
-                "# public-skills\n\nClone https://github.com/barnabybot/public-skills or visit https://barnabyrobson.org/downloads/.\n- [demo](skills/demo/)\n",
+                "# public-skills\n\nBy [Barnaby Robson](https://barnabyrobson.org/). Clone https://github.com/barnabybot/public-skills or visit https://barnabyrobson.org/downloads/.\n- [demo](skills/demo/)\n",
+                encoding="utf-8",
+            )
+            (root / "skills" / "demo" / "SKILL.md").write_text(
+                "---\nname: demo\nauthor: Barnaby Robson\nhomepage: https://barnabyrobson.org/downloads/\ndescription: Demo skill for tests.\n---\n\n# demo\n",
                 encoding="utf-8",
             )
             self.assertEqual(hygiene.check_public_leaks(root), [])
 
             (root / "skills" / "demo" / "leak.md").write_text(
-                "Path /Users/jdoe/secret and ~/Obsidian/Client and KPMG internal and SW1A 1AA and vault.kdbx\n",
+                "Path /Users/jdoe/secret and ~/Obsidian/Client and KPMG internal and SW1A 1AA and vault.kdbx and ask Barnaby\n",
                 encoding="utf-8",
             )
             rules = {f.rule for f in hygiene.check_public_leaks(root)}
@@ -68,6 +72,7 @@ class PublicHygieneTests(unittest.TestCase):
             self.assertIn("leak:private-organisation", rules)
             self.assertIn("leak:pii-uk-postcode", rules)
             self.assertIn("leak:private-store", rules)
+            self.assertIn("leak:personal-attribution", rules)
 
     def test_tracked_files_ignores_inherited_git_dir(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,6 +1,8 @@
 ---
 name: vault-setup
 version: 1.0.0
+author: Barnaby Robson
+homepage: https://barnabyrobson.org/downloads/
 description: >-
   Set up a Markdown knowledge vault. Use for /vault-setup, a new personal,
   projects, operations, agents or wiki vault, scaffolding, templates or search
