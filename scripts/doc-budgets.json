@@ -1,11 +1,10 @@
 {
   "budgets": {
-    ".agents/skills/verify-public-skills": 3049,
-    "AGENTS.md": 8569,
+    ".agents/skills/verify-public-skills": 2957,
+    "AGENTS.md": 8558,
     "README.md": 6630,
     "docs/adr/0001-public-skills-tooling-decisions.md": 2481,
     "docs/adr/README.md": 424,
-    "home/global.md": 781,
     "skills/cmux": 9038,
     "skills/editorial-review": 17462,
     "skills/graph": 9480,
@@ -18,12 +17,11 @@
     "skills/vault-setup": 11701
   },
   "measured": {
-    ".agents/skills/verify-public-skills": 2949,
-    "AGENTS.md": 8401,
+    ".agents/skills/verify-public-skills": 2857,
+    "AGENTS.md": 8391,
     "README.md": 6500,
     "docs/adr/0001-public-skills-tooling-decisions.md": 2381,
     "docs/adr/README.md": 324,
-    "home/global.md": 681,
     "skills/cmux": 8861,
     "skills/editorial-review": 17120,
     "skills/graph": 9295,

@@ -17,11 +17,9 @@ import check_public_hygiene as hygiene  # noqa: E402
 
 
 def _make_minimal_repo(root: Path) -> None:
-    (root / "AGENTS.md").write_text("# Agents\n\nSee [global](home/global.md).\n", encoding="utf-8")
+    (root / "AGENTS.md").write_text("# Agents\n\nSee [README](README.md).\n", encoding="utf-8")
     os.symlink("AGENTS.md", root / "CLAUDE.md")
     os.symlink("AGENTS.md", root / "GEMINI.md")
-    (root / "home").mkdir()
-    (root / "home" / "global.md").write_text("# Global\n\nPlain prose.\n", encoding="utf-8")
     (root / "README.md").write_text("# public-skills\n\n- [demo](skills/demo/)\n", encoding="utf-8")
     (root / "docs" / "adr").mkdir(parents=True)
     (root / "docs" / "adr" / "0001-demo.md").write_text("# ADR 0001\n", encoding="utf-8")
@@ -101,7 +99,7 @@ class PublicHygieneTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             _make_minimal_repo(root)
-            (root / "home" / "global.md").write_text("# Global\n\nBad \u2014 dash.\n", encoding="utf-8")
+            (root / "AGENTS.md").write_text("# Agents\n\nBad \u2014 dash.\n", encoding="utf-8")
             (root / "skills" / "demo" / "SKILL.md").write_text(
                 "---\nname: demo\ndescription: Demo.\n---\n\nSee `[ignored](no-file.md)` and [missing](nope.md \"title\").\n**Choice** \u2014 Bad dash.\n" + ("line\n" * 100),
                 encoding="utf-8",
@@ -114,7 +112,7 @@ class PublicHygieneTests(unittest.TestCase):
             broken = [f.message for f in findings if f.rule == "broken-markdown-link"]
             self.assertEqual(broken, ["Broken relative link: nope.md"])
             em_paths = {f.path for f in findings if f.rule == "steering-em-dash"}
-            self.assertEqual(em_paths, {"home/global.md", "skills/demo/SKILL.md"})
+            self.assertEqual(em_paths, {"AGENTS.md", "skills/demo/SKILL.md"})
 
     def test_doc_budgets_fail_when_exceeded(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

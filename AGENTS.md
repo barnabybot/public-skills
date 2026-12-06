@@ -2,7 +2,7 @@
 
 This file is the unified `<your-home-repo>/AGENTS.md` starter for a Home Repo
 holding universal steering, reusable skills (`skills/`), shared docs (`docs/`),
-and optional harness config (`home/harness/`). Replace `<your-home-repo>` with
+and optional harness config (`harness/`). Replace `<your-home-repo>` with
 your absolute checkout path (e.g. `~/Repos/home`) and symlink this single file
 into every provider instruction path your harnesses read:
 
@@ -27,7 +27,7 @@ harnesses never silently skip your rules.
   for non-obvious tooling traps.
 - In a private Home Repo, push deeper policy into `docs/` (`coding-standards.md`,
   `data-access.md`, `glossary.md`, `solutions/`) and optional declarative tool
-  templates into `home/harness/` (merge shared keys; keep credentials and
+  templates into `harness/` (merge shared keys; keep credentials and
   machine-local paths outside Git).
 
 | Destination | Path | Instructions |

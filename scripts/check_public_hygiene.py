@@ -334,7 +334,7 @@ def check_domain_contracts(repo: Path) -> list[Finding]:
 
 def check_steering_voice(repo: Path) -> list[Finding]:
     findings: list[Finding] = []
-    targets: list[Path] = [repo / "AGENTS.md", repo / "home/global.md"]
+    targets: list[Path] = [repo / "AGENTS.md"]
     skills_dir = repo / "skills"
     if skills_dir.is_dir():
         targets.extend(sorted(skills_dir.glob("*/SKILL.md")))
@@ -416,7 +416,7 @@ def check_public_leaks(repo: Path) -> list[Finding]:
 
 def measure_doc_budgets(repo: Path) -> dict[str, int]:
     budgets: dict[str, int] = {}
-    for rel in ("AGENTS.md", "home/global.md", "README.md", "docs/adr/README.md", "docs/adr/0001-public-skills-tooling-decisions.md"):
+    for rel in ("AGENTS.md", "README.md", "docs/adr/README.md", "docs/adr/0001-public-skills-tooling-decisions.md"):
         p = repo / rel
         if p.is_file() and not p.is_symlink():
             budgets[rel] = p.stat().st_size
