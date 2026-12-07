@@ -2,7 +2,7 @@
   "budgets": {
     ".agents/skills/verify-public-skills": 2961,
     "AGENTS.md": 8694,
-    "README.md": 22252,
+    "README.md": 22327,
     "docs/adr/0001-public-skills-tooling-decisions.md": 1387,
     "docs/adr/README.md": 424,
     "skills/ambition": 6587,
@@ -17,7 +17,7 @@
     "skills/session-intelligence": 45550,
     "skills/show-me": 3704,
     "skills/simplify": 7050,
-    "skills/skill-manager": 14549,
+    "skills/skill-manager": 19684,
     "skills/storyboard": 8335,
     "skills/tufte": 72839,
     "skills/vault-setup": 11772
@@ -25,7 +25,7 @@
   "measured": {
     ".agents/skills/verify-public-skills": 2861,
     "AGENTS.md": 8524,
-    "README.md": 21816,
+    "README.md": 21890,
     "docs/adr/0001-public-skills-tooling-decisions.md": 1287,
     "docs/adr/README.md": 324,
     "skills/ambition": 6458,
@@ -40,7 +40,7 @@
     "skills/session-intelligence": 44657,
     "skills/show-me": 3604,
     "skills/simplify": 6912,
-    "skills/skill-manager": 14264,
+    "skills/skill-manager": 19299,
     "skills/storyboard": 8172,
     "skills/tufte": 71411,
     "skills/vault-setup": 11542
