@@ -44,6 +44,7 @@ jobs:
           tasks = [
               ("model-routing-unittest", [sys.executable, "-m", "unittest", "discover", "-s", "skills/model-routing/scripts", "-p", "test_*.py"], None),
               ("graph-selftest", [sys.executable, "skills/graph/scripts/selftest.py"], None),
+              ("graph-cli-tests", [sys.executable, "skills/graph/scripts/test_b_graph.py"], None),
               ("validate-all", ["bash", "./.agents/skills/verify-public-skills/scripts/validate-all"], {"SHOT_OUT": "/tmp/validate-public-skills"}),
               ("model-routing-check", [sys.executable, "skills/model-routing/scripts/check.py", "--no-live", "--no-log"], None),
               ("comment-ratchet", [sys.executable, "scripts/check_code_comments.py", "--ratchet"], None),

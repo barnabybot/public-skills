@@ -13,14 +13,17 @@ HERE = pathlib.Path(__file__).parent
 RENDER = HERE / "render-graph.py"
 FAILURES = []
 
+
 def run(state, *extra):
     return subprocess.run([sys.executable, str(RENDER), str(state), *extra],
-                          capture_output=True, text=True, cwd=state.parent)
+                          capture_output=True, text=True)
+
 
 def check(name, cond, detail=""):
     print(f"  {'PASS' if cond else 'FAIL'}  {name}" + (f"  — {detail}" if detail and not cond else ""))
     if not cond:
         FAILURES.append(name)
+
 
 BASE = """meta:
   title: T
@@ -30,10 +33,12 @@ BASE = """meta:
 sections: []
 """
 
+
 def write(d, name, body):
     p = d / name
     p.write_text(body, encoding="utf-8")
     return p
+
 
 def main():
     with tempfile.TemporaryDirectory() as td:
@@ -61,11 +66,11 @@ def main():
                   - - id: a
                       status: done
                       label: L
-                      sub: "USD{M['n']/1e6:.1f}m"
+                      sub: "RMB{M['n']/1e6:.1f}m"
             """))
         r = run(s)
         html = (d / "der.html").read_text(encoding="utf-8")
-        check("derive substitutes and formats", "USD1.2m" in html, r.stderr)
+        check("derive substitutes and formats", "RMB1.2m" in html, r.stderr)
 
         s2 = write(d, "bad.state.yaml", textwrap.dedent("""\
             derive:
@@ -312,7 +317,7 @@ def main():
                       status: gate
                       label: Approve slice
                       sub: human go
-                      owner: human
+                      owner: owner
                       dependencies: [base]
                     - id: h1
                       status: ready
@@ -395,12 +400,20 @@ def main():
               r_stf.returncode == 0 and stf_data.get("counts", {}).get("stale") == 1
               and stf_data.get("actionable") == [], str(stf_data))
 
+        hspec = importlib.util.spec_from_file_location(
+            "selftest_hardening", HERE / "selftest_hardening.py"
+        )
+        hmod = importlib.util.module_from_spec(hspec)
+        hspec.loader.exec_module(hmod)
+        hmod.run_hardening_checks(d, run, write, check, rg, BASE)
+
     print()
     if FAILURES:
         print(f"{len(FAILURES)} FAILED: {', '.join(FAILURES)}")
         return 1
     print("all checks passed")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())
