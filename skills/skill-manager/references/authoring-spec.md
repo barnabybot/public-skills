@@ -10,6 +10,10 @@ Skills live as self-contained folders under `skills/<name>/` containing
 - Required: `name` (kebab-case, matches folder name, <=64 chars) and
   `description` (<=1024 chars, third person). Optional: `version`, `author`,
   `homepage`, `allowed-tools`, `user-invocable`, `fallback`, `attribution`.
+- Multi-team and enterprise libraries can opt into the structured YAML
+  `metadata:` contract in [enterprise-metadata.md](enterprise-metadata.md) and
+  validate it with `scripts/validate.sh --enterprise` or
+  `scripts/check_metadata.py --schema <org-schema.json>`.
 - `description:` is the sole trigger signal when selecting a skill:
   - User-facing: capability sentence + "Use for /<cmd>, <concrete trigger phrases>."
   - Headless/scheduled: capability sentence + "Triggered by <schedule/event>. Produces <output>."

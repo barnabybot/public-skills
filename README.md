@@ -218,7 +218,7 @@ Shared `PreToolUse` shell deny list (`deny-dangerous.sh` and `dangerous-patterns
   <img alt="A bloated prompt reorganised into a lean SKILL.md under 100 lines with references, workflows, scripts and 7-dimension audits" src="assets/skill-manager-light.webp">
 </picture>
 
-Authors, validates and audits portable skill folders, keeping every `SKILL.md` at or under 100 lines while moving detail into `references/`, `workflows/` and `scripts/`. Ships `validate.sh`, `cli_lint.py` and a portable 7-dimension whole-tree audit. Read [`skills/skill-manager/SKILL.md`](skills/skill-manager/SKILL.md).
+Authors, validates and audits portable skill folders, keeping every `SKILL.md` at or under 100 lines while moving detail into `references/`, `workflows/` and `scripts/`. Ships `validate.sh` (with opt-in `--enterprise` YAML metadata checks via `check_metadata.py`), `cli_lint.py` and a portable 7-dimension whole-tree audit. Read [`skills/skill-manager/SKILL.md`](skills/skill-manager/SKILL.md).
 
 #### hygiene
 

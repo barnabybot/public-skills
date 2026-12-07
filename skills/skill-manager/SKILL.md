@@ -1,6 +1,6 @@
 ---
 name: skill-manager
-version: 0.3.1
+version: 0.4.0
 author: Barnaby Robson
 homepage: https://barnabyrobson.org/downloads/
 description: >-
@@ -56,6 +56,7 @@ one-sentence purpose plus trigger phrases.
 |---|---|
 | Small agent CLIs (`--help`, `--json`, `--dry-run`) | [references/cli-standard.md](references/cli-standard.md) |
 | Folder layout, frontmatter, description, length budget | [references/authoring-spec.md](references/authoring-spec.md) |
+| Enterprise YAML `metadata:` profile and custom JSON schemas | [references/enterprise-metadata.md](references/enterprise-metadata.md) |
 | Human-judgement pre-ship checklist and create-vs-extend | [references/review-checklist.md](references/review-checklist.md) |
 | Folder/name rules and renames | [references/naming-conventions.md](references/naming-conventions.md) |
 | Intake panel contract and host rendering | [references/intake-spec.md](references/intake-spec.md) |
@@ -63,6 +64,8 @@ one-sentence purpose plus trigger phrases.
 Validation bar (optionally symlink onto `PATH` or front with a thin Home CLI such as `b skill`):
 ```bash
 bash skills/skill-manager/scripts/validate.sh skills/<name>
+bash skills/skill-manager/scripts/validate.sh --enterprise skills/<name>
+python3 skills/skill-manager/scripts/check_metadata.py --help
 python3 skills/skill-manager/scripts/cli_lint.py skills/<name>
 python3 skills/skill-manager/scripts/skill_audit.py run --harness auto --out-html "<report.html>" --json
 ```

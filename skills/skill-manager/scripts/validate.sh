@@ -1,9 +1,63 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-SKILL_DIR="${1:-}"
+usage() {
+  echo "Usage: $0 [--enterprise] [--metadata-schema <path.json>] <path-to-skill-dir>" >&2
+}
+
+SKILL_DIR=""
+ENTERPRISE=false
+METADATA_SCHEMA=""
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --enterprise)
+      ENTERPRISE=true
+      shift
+      ;;
+    --metadata-schema)
+      if [ $# -lt 2 ] || [ -z "${2:-}" ]; then
+        echo "Error: --metadata-schema requires a JSON file path." >&2
+        usage
+        exit 2
+      fi
+      ENTERPRISE=true
+      METADATA_SCHEMA="$2"
+      shift 2
+      ;;
+    --metadata-schema=*)
+      METADATA_SCHEMA="${1#*=}"
+      if [ -z "$METADATA_SCHEMA" ]; then
+        echo "Error: --metadata-schema requires a JSON file path." >&2
+        usage
+        exit 2
+      fi
+      ENTERPRISE=true
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    --*)
+      echo "Error: unknown option: $1" >&2
+      usage
+      exit 2
+      ;;
+    *)
+      if [ -n "$SKILL_DIR" ]; then
+        echo "Error: unexpected extra argument: $1" >&2
+        usage
+        exit 2
+      fi
+      SKILL_DIR="$1"
+      shift
+      ;;
+  esac
+done
+
 if [ -z "$SKILL_DIR" ] || [ ! -d "$SKILL_DIR" ]; then
-  echo "Usage: $0 <path-to-skill-dir>" >&2
+  usage
   exit 2
 fi
 
@@ -114,6 +168,34 @@ if [ -f "$LINT_PY" ]; then
   else
     echo "  PASS  CLI standard (advisory)"
     PASS=$((PASS+1))
+  fi
+fi
+
+if [ "$ENTERPRISE" = true ]; then
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  CHECK_METADATA="$SCRIPT_DIR/check_metadata.py"
+  PYTHON_BIN="${PYTHON:-python3}"
+  if [ ! -f "$CHECK_METADATA" ]; then
+    echo "Error: metadata validator not found at $CHECK_METADATA" >&2
+    exit 2
+  fi
+  META_CMD=("$PYTHON_BIN" "$CHECK_METADATA")
+  if [ -n "$METADATA_SCHEMA" ]; then
+    META_CMD+=("--schema" "$METADATA_SCHEMA")
+  fi
+  META_CMD+=("$SKILL_DIR")
+  META_OUT="$("${META_CMD[@]}" 2>&1)"
+  META_RC=$?
+  if [ "$META_RC" -eq 0 ]; then
+    echo "  PASS  Enterprise metadata profile"
+    PASS=$((PASS+1))
+  elif [ "$META_RC" -eq 1 ]; then
+    echo "  FAIL  Enterprise metadata profile"
+    printf '%s\n' "$META_OUT" | sed 's/^/        /'
+    FAIL=$((FAIL+1))
+  else
+    printf '%s\n' "$META_OUT" >&2
+    exit 2
   fi
 fi
 
