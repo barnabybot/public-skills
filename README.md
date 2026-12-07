@@ -253,8 +253,29 @@ done
 export AGENT_NOTES="$HOME/vaults/Agents"  # defaults to ~/agent-notes
 ```
 
-4. Adopt the unified Home Repo `AGENTS.md` by symlinking `<your-home-repo>/AGENTS.md` to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md` (keeping root `CLAUDE.md` and `GEMINI.md` linked to `AGENTS.md`). In a private Home Repo, front recurring scripts behind one thin `PATH` wrapper (`b <domain> <verb>`, discoverable via `b --help`) so agents avoid long hardcoded command lists. See [AGENTS.md](AGENTS.md) for setup, tooling discovery and child templates.
-5. For Codex CLI, enable `default_mode_request_user_input = true` under `[features]` in `~/.codex/config.toml` for native intake menus.
+4. Adopt the unified Home Repo `AGENTS.md` by symlinking `<your-home-repo>/AGENTS.md` to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md` (keeping root `CLAUDE.md` and `GEMINI.md` linked to `AGENTS.md`). See [AGENTS.md](AGENTS.md) for setup, tooling discovery and child templates.
+5. **Optional thin `PATH` CLI:** Every skill script runs standalone with zero install and is marked executable (`0755`). If you use several skills from project folders, symlink one script onto `PATH` (for example `ln -s ~/.agents/skills/graph/scripts/b_graph.py ~/.local/bin/wgraph`, avoiding bare `graph` which clashes with GNU `plotutils`), or drop a thin dispatcher in `~/.local/bin/h` (`chmod +x ~/.local/bin/h`) matching your `AGENTS.md`:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+S="${SKILLS_DIR:-$HOME/.agents/skills}"
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  graph)    exec "$S/graph/scripts/b_graph.py" "$@" ;;
+  route)    exec "$S/model-routing/scripts/preflight.py" "$@" ;;
+  recall)   exec "$S/recall/scripts/recall-day.py" "$@" ;;
+  sessions) exec "$S/session-intelligence/scripts/runner.py" "$@" ;;
+  ingest)   exec "$S/ingest/scripts/convert.py" "$@" ;;
+  lint)     exec "$S/editorial-review/scripts/voice_lint.py" "$@" ;;
+  hygiene)  exec "$S/hygiene/scripts/ci_audit.py" "$@" ;;
+  show)     exec "$S/show-me/scripts/local_preview.py" "$@" ;;
+  skill)    exec "$S/skill-manager/scripts/skill_audit.py" "$@" ;;
+  *) echo "usage: $(basename "$0") <graph|route|recall|sessions|ingest|lint|hygiene|show|skill> [args]" ;;
+esac
+```
+
+6. For Codex CLI, enable `default_mode_request_user_input = true` under `[features]` in `~/.codex/config.toml` for native intake menus.
 
 ## Dependencies and assumptions
 

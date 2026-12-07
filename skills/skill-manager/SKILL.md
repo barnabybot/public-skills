@@ -60,7 +60,7 @@ one-sentence purpose plus trigger phrases.
 | Folder/name rules and renames | [references/naming-conventions.md](references/naming-conventions.md) |
 | Intake panel contract and host rendering | [references/intake-spec.md](references/intake-spec.md) |
 
-Validation bar:
+Validation bar (optionally symlink onto `PATH` or front with a thin Home CLI such as `b skill`):
 ```bash
 bash skills/skill-manager/scripts/validate.sh skills/<name>
 python3 skills/skill-manager/scripts/cli_lint.py skills/<name>

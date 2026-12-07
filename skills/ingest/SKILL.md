@@ -57,7 +57,9 @@ panel.
 3. Inspect the converted Markdown for broken tables, missing headings, or
    garbled text before copying into a vault.
 4. Keep the original binary untouched in `raw/` (or beside the source) and report
-   the output path, attachment count, and any skipped optional passes.
+   the output path, attachment count, and any skipped optional passes. Optionally
+   symlink `scripts/convert.py` onto `PATH` or front it with a thin Home CLI
+   (for example `b ingest`).
 
 ## Error recovery
 

@@ -56,6 +56,7 @@ python3 scripts/b_graph.py portfolio --json [--html <out.html>]
 python3 scripts/b_graph.py import-md <tracker.md> --out <out.state.yaml>
 ```
 
+- **Optional CLI on PATH:** symlink `scripts/b_graph.py` onto `PATH` (for example `ln -s ~/.agents/skills/graph/scripts/b_graph.py ~/.local/bin/wgraph`, avoiding bare `graph` which clashes with GNU `plotutils`) or front it with a thin Home CLI (`b graph`) so copied commands run from any folder.
 - **Display:** render without `--open` inside an embedded preview host, or pass `--open` to view in a browser.
 - **Placement:** keep `.state.yaml`, `.html`, `.events.jsonl`, and `.fingerprints.json` beside the project (hardcoded `/Users/<name>/` paths fail).
 
