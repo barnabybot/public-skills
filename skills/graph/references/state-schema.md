@@ -1,51 +1,51 @@
 # State-File Schema
 
-Canonical schema for `<stem>.state.yaml`. All paths resolve relative to the state
-file; hardcoded user home paths fail validation.
+Canonical schema for `<stem>.state.yaml`. All paths resolve relative to the state file; hardcoded `/Users/<name>/` paths fail validation.
 
 ## `derive:` (optional)
 
-Absent `derive:`, strings undergo zero substitution. Present, `today` (ISO date)
-plus loaded sources/hooks enter an f-string namespace applied to every string
-containing `{`.
+Absent `derive:`, strings undergo zero substitution. Present, `today` (ISO date) plus loaded sources/hooks enter a substitution namespace.
 
-- `sources: {NAME: rel/path.json}` - loaded via `json.load`.
-- `hooks: {NAME: rel/module.py:func}` - calls `func()` with the hook's folder on `sys.path`.
-- `checks: [expr | {expr, on_fail: warn|break, message}]` - breaking failures write nothing and exit `1` (`--permissive` downgrades breaks to warnings).
-- **Quoting (Python 3.9):** use single quotes inside braces (`"{CS['a']['b']}"`) and quote any YAML scalar starting with `{`.
+- `sources: {NAME: rel/path.json}`: loaded via `json.load`.
+- `hooks: {NAME: rel/module.py:func}`: calls `func()` with the hook folder on `sys.path`.
+- `checks:` list of declarative checks (preferred) or legacy Python expressions (`on_fail: warn|break`, `message`):
+  - `{sha256_file: rel/path, expected: "<hex>", on_fail: break, message: "..."}`
+  - `{exists: rel/path, on_fail: break, message: "..."}`
+  - `{json_path: "SOURCE.key", eq|gt|gte|lt|lte: <val>, on_fail: break}`
+- Legacy f-string quoting (Python 3.9): use single quotes inside braces (`"{CS['a']['b']}"`) and quote YAML scalars starting with `{`.
 
 ## `meta:`
 
-- **Required:** `title`, `lede` (inline HTML allowed), `updated` (usually `"{today}"`), `pills` (`{label: value}`).
-- **Optional:** `pills_hot` (list), `spec`, `notes`, `integration_branch`, `aria`, `maxlen` (char cap), `width_check: warn|break` (pixel overflow guard), `legend` (`{status: label}`), `palette`, `palette_dark`.
+- **Required:** `title`, `lede`, `updated`, `pills` (`{label: value}`).
+- **Optional:** `pills_hot` (list), `spec`, `notes`, `integration_branch`, `aria`, `maxlen`, `width_check: warn|break`, `legend`, `palette`, `palette_dark`.
 
-## `layout:`
+## `layout:` and `edges:`
 
-List of stages (`stage`, optional `seq_note`, `rows` of node lists). A stage
-starting with `·` renders as an aside with a dashed connector.
+`layout:` is a list of stages (`stage`, `rows` of node lists). Optional top-level `edges: [{from: id_a, to: id_b}]` merges into node dependencies alongside per-node `dependencies:`. Cycles, duplicate IDs, dangling dependencies, and unknown statuses fail `b graph lint` and strict `render`.
 
 | Node key | Notes |
 |---|---|
-| `id` | Required for event logging and dependencies. |
-| `status` | `done`, `ready`, `queue`, `block`, `gate`, `fail` (`stale` is computed, never hand-written). |
-| `label`, `sub`, `note`, `note2` | Card lines (checked against box pixel width). |
-| `span` | `mid` (8 cols), `wide` (10 cols), `full` (12 cols); single-node rows only. |
-| `dependencies` | Upstream node IDs (also auto-parsed from `Depends:` notes or dependency tables). |
-| `owner` | Human owners (`human`, `user`) route to `gates` instead of `actionable`. |
-| `acceptance` | String or list of strings (normalised to a list in `--frontier --json`). |
-| `spec`, `brief` | Relative path to node spec/brief. |
-| `touches` | File paths/globs edited by this node; `--frontier` warns on overlaps across actionable nodes. |
-| `role` | `worker` or `checker` override. |
-| `children`, `collapsed`, `branch_label` | Foldable sub-branch rows (`collapsed: true` by default). |
-| `output`, `inputs` | Enables content-hash staleness in `<stem>.fingerprints.json`. |
+| `id` | Required unique identifier for dependencies, leasing, and event logs. |
+| `status` | `done`, `running`, `ready`, `queue`, `block`, `gate`, `fail` (`stale` is computed, never hand-written). |
+| `label`, `sub`, `note`, `note2` | Card text lines. |
+| `span` | `mid`, `wide`, `full` (single-node rows in Stages view). |
+| `dependencies` | Upstream node IDs (all cross-stage edges render in DAG Layers and focus cones). |
+| `owner` | Human owners (`owner`, `human`, `user`) route to `gates` instead of `actionable`. |
+| `executor` | Optional typed executor: `script`, `model`, `fanout`, `gate`, `human`. |
+| `lease` | Machine-managed by `b graph claim` (`worker`, `worktree`, `started_at`, `ttl_min`). |
+| `acceptance` | String or list of release criteria. |
+| `verify` | Ordered verification checks (`[{kind: script|reference|judge, cmd|rubric, max_retries}]`). |
+| `spec`, `brief` | Relative path to node spec or brief. |
+| `touches` | File paths/globs edited by this node; `claim` refuses overlaps with `running` nodes and `frontier` computes conflict-free `waves`. |
+| `children`, `collapsed`, `branch_label` | Foldable sub-branch rows. |
+| `output`, `inputs` | Content-hash staleness tracked in `<stem>.fingerprints.json` with transitive propagation across `done` dependents. |
 
 ## `sections:` (optional)
 
-Rendered below the graph in order: `callout` (`title`, `rows: [[term, def]]`),
-`table` (`title`, `head`, `rows`), `list` (`title`, `items`).
+Rendered below the board: `callout` (`title`, `rows: [[term, def]]`), `table` (`title`, `head`, `rows`), `list` (`title`, `items`).
 
-## Machine files and `--frontier --json`
+## Machine files and `b graph` outputs
 
-- `<stem>.fingerprints.json`: stores input/output SHA-256 hashes per `output`-bearing node. Unchanged output + changed inputs -> `stale`; rebuilding output re-blesses automatically. `--check` and `--frontier` never mutate it.
-- `<stem>.events.jsonl`: append-only JSONL (`ts`, `node`, `from`, `to`, `actor`, `note`). Unchanged renders append nothing.
-- `--frontier --json`: read-only JSON exposing `state_file`, `title`, `spec`, `notes`, `integration_branch`, `counts`, `frontier`, `actionable`, `gates` and `overlap_warnings`. Upstream `stale` nodes block downstream nodes from entering the frontier.
+- `<stem>.fingerprints.json`: SHA-256 input/output hashes (`check` and `frontier` never mutate it).
+- `<stem>.events.jsonl`: append-only JSONL (`ts`, `node`, `from`, `to`, `actor`, `note`, optional `ruling`/`lease`), embedded into HTML for Event Replay.
+- `b graph frontier --json`: exposes `counts`, `frontier`, `actionable`, `gates`, `running`, `waves`, and `overlap_warnings`.

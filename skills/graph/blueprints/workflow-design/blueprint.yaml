@@ -1,0 +1,126 @@
+workflow:
+  name: workflow-design
+  version: "1.0.0"
+  title: "Workflow Blueprint Design & Hill-Climb"
+  description: "Design, verify, and hill-climb a repeatable executable workflow blueprint from golden deliverables before publishing to skills/."
+
+meta:
+  title: "{title}"
+  lede: "Five-node meta-blueprint for building repeatable deliverable pipelines: golden conventions, 5 AI redesign levers, software-first verifiers, pass/fail fixture proof, and human publish gate."
+  updated: "{date}"
+  pills:
+    blueprint: "workflow-design v1.0.0"
+    retries: "max 2"
+  pills_hot:
+    - retries
+
+layout:
+  - stage: "Stage 1 — Conventions & Redesign"
+    rows:
+      - - id: extract-conventions
+          label: "Extract Golden Conventions"
+          sub: "Distil conventions.md from 3 real golden outputs"
+          status: ready
+          executor: model
+          owner: "Workflow Designer"
+          max_retries: 2
+          inputs:
+            - "{input_rel}"
+          output: "conventions.md"
+          touches:
+            - "conventions.md"
+          verify:
+            - kind: script
+              tier: "1 · Script (Conventions)"
+              desc: "Check conventions.md cites >= 2 golden references, concrete invariants, and zero em dashes."
+              cmd: "{python} {blueprint_dir}/scripts/verify_conventions.py --conventions conventions.md --out verify-conventions.json"
+
+      - - id: redesign-dag
+          label: "Redesign DAG (5 AI Levers)"
+          sub: "Apply 5 levers and draft candidate/blueprint.yaml"
+          status: queue
+          executor: model
+          owner: "Workflow Designer"
+          max_retries: 2
+          dependencies:
+            - extract-conventions
+          inputs:
+            - "conventions.md"
+          output: "candidate/blueprint.yaml"
+          touches:
+            - "redesign-brief.md"
+            - "candidate/blueprint.yaml"
+          verify:
+            - kind: script
+              tier: "1 · Script + 2 · Reference (DAG)"
+              desc: "Verify all 5 AI levers documented, zero DAG cycles, software-first checks, judge rubric, and human gate."
+              cmd: "{python} {blueprint_dir}/scripts/verify_blueprint_design.py --brief redesign-brief.md --blueprint candidate/blueprint.yaml --out verify-design.json"
+
+  - stage: "Stage 2 — Verifiers First & Proof"
+    rows:
+      - - id: build-verifiers-first
+          label: "Build Tier 1/2 Scripts & Rubric"
+          sub: "Code deterministic checks & rubric.yaml before prompts"
+          status: queue
+          executor: model
+          owner: "Workflow Engineer"
+          max_retries: 2
+          dependencies:
+            - redesign-dag
+          inputs:
+            - "candidate/blueprint.yaml"
+            - "conventions.md"
+          output: "candidate/rubric.yaml"
+          touches:
+            - "candidate/scripts/"
+            - "candidate/rubric.yaml"
+          verify:
+            - kind: script
+              tier: "1 · Script (Verifiers)"
+              desc: "Compile every candidate script, check --help exits 0, and validate rubric.yaml schema."
+              cmd: "{python} {blueprint_dir}/scripts/verify_verifiers_pack.py --blueprint candidate/blueprint.yaml --rubric candidate/rubric.yaml --out verify-verifiers.json"
+
+      - - id: prove-pass-and-fail
+          label: "Prove Pass, Retry & Escalation"
+          sub: "Run synthetic pass/fail fixtures + cross-family review"
+          status: queue
+          executor: script
+          owner: "Fixture Runner & Judge"
+          max_retries: 2
+          dependencies:
+            - build-verifiers-first
+          inputs:
+            - "candidate/blueprint.yaml"
+            - "candidate/rubric.yaml"
+          output: "fixture-proof.json"
+          touches:
+            - "fixture-proof.json"
+          verify:
+            - kind: script
+              tier: "1 · Script (Fixture Proof)"
+              desc: "Instantiate candidate blueprint in a temp dir, render HTML, and verify synthetic test suite passes."
+              cmd: "{python} {blueprint_dir}/scripts/verify_fixtures.py --blueprint candidate/blueprint.yaml --tests candidate/test_blueprint.py --out fixture-proof.json"
+            - kind: judge
+              tier: "3 · Judge"
+              rubric: "{blueprint_dir}/rubric.yaml"
+              desc: "Independent model family reviews blueprint leverage, verification strength, and failure coverage."
+
+  - stage: "Stage 3 — Publish Gate"
+    rows:
+      - - id: publish-gate
+          label: "Human Blueprint Publish Gate"
+          sub: "Explicit GO before promoting blueprint to skills/"
+          status: gate
+          executor: human
+          owner: "owner"
+          note: "Approve via b graph decide once fixture proof passes."
+          dependencies:
+            - prove-pass-and-fail
+          inputs:
+            - "candidate/blueprint.yaml"
+            - "candidate/rubric.yaml"
+            - "fixture-proof.json"
+          acceptance:
+            - "Confirm 5 AI redesign levers improved over the manual process."
+            - "Confirm deterministic checks catch real failure modes before judge escalation."
+            - "Promote into skills/ via a dedicated worktree PR."

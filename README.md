@@ -43,7 +43,7 @@ Sixteen portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter
 | Context Engineering | [`session-intelligence`](#session-intelligence) | Mines multi-runtime traces and `$AGENT_NOTES` notes into an automation roadmap (`index.html`) and portrait (`life.html`) | [`skills/session-intelligence/`](skills/session-intelligence/) |
 | Multi-Agent Delivery | [`model-routing`](#model-routing) | Stdlib model routing across T3 Code and CLI with circuit breakers and automated 2-hop takeovers | [`skills/model-routing/`](skills/model-routing/) |
 | Multi-Agent Delivery | [`orchestrator`](#orchestrator) | Explicit-only coordinator for multi-item queues, parallel fan-outs and session handoffs | [`skills/orchestrator/`](skills/orchestrator/) |
-| Multi-Agent Delivery | [`graph`](#graph) | Renders a YAML work graph into interactive HTML with staleness detection and read-only `--frontier` drain mode | [`skills/graph/`](skills/graph/) |
+| Multi-Agent Delivery | [`graph`](#graph) | Designs, runs, and tracks dependency and workflow graphs (`b_graph.py` CLI, DAG Studio, Portfolio Gate Inbox, stale hashes, and frontier waves) | [`skills/graph/`](skills/graph/) |
 | Shaping & Productivity | [`ambition`](#ambition) | Opt-in pre-flight reframing that upgrades a draft brief along Altitude, Depth and Range before execution | [`skills/ambition/`](skills/ambition/) |
 | Shaping & Productivity | [`storyboard`](#storyboard) | Shapes raw notes, links and handoffs into an approved spine, claim list, arc and source-fact map before drafting | [`skills/storyboard/`](skills/storyboard/) |
 | Shaping & Productivity | [`show-me`](#show-me) | Explains an idea, comparison or change through one dominant visual and minimal prose with a stdlib loopback previewer | [`skills/show-me/`](skills/show-me/) |
@@ -126,7 +126,7 @@ Explicit-only coordinator for multi-item queues, multi-repo work, parallel workt
   <img alt="A programme dependency graph tracks frontier readiness, human gates and content-hash stale deliverables" src="assets/graph-light.webp">
 </picture>
 
-Tracks a programme of work in one YAML state file rendered to interactive HTML with dependency tracing, content-hash staleness detection, explicit human gates, an append-only event log and read-only `--frontier --json` drain mode. Read [`skills/graph/SKILL.md`](skills/graph/SKILL.md).
+Designs, runs, and tracks dependency and workflow graphs across four modes (repeatable workflow automation with 3-tier verification and `workflow-design`, programme work graphs, cross-programme Portfolio Gate Inbox, and Markdown tracker projection) rendered to interactive HTML in monochrome and Dossier Red with atomic `claim|complete|decide` locking, transitive SHA-256 staleness, and event replay. Read [`skills/graph/SKILL.md`](skills/graph/SKILL.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="skills/graph/assets/preview-dark.png">

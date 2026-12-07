@@ -1,80 +1,72 @@
 ---
 name: graph
-version: 0.2.0
+version: 0.3.0
 author: Barnaby Robson
 homepage: https://barnabyrobson.org/downloads/
 description: >-
-  Track a programme of work as a dependency graph of tasks and their status.
-  Use for /graph, work graphs, project state, what is left to do, node status,
-  blocked or stale work, gates awaiting a decision, and agent transition logs.
-  Not for data charts.
+  Design, run, and track dependency and workflow graphs. Use for /graph,
+  repeatable end-to-end workflow automation, programme work graphs, frontier
+  waves, open human gates, portfolio rollups, stale hashes, Markdown tracker
+  projection, and transition replay. Not for data charts.
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 fallback: >-
-  If Python or PyYAML is unavailable, read the state YAML directly and report
-  the graph as text: nodes by stage with status, then ready, gated, blocked and
-  stale items. Never hand-edit the rendered HTML; leave it stale and say so.
+  If Python or PyYAML is unavailable, read the YAML directly and report nodes
+  by stage with status, frontier, gates, blocked and stale items. Never
+  hand-edit HTML; leave it stale and say so.
 ---
 
 # graph
 
-One programme, one YAML state file (`<stem>.state.yaml`), one derived HTML
-render (`<stem>.html`), one append-only transition log (`<stem>.events.jsonl`),
-and machine-managed hashes (`<stem>.fingerprints.json`). Agents edit only
-`.state.yaml`; never hand-edit `.html` or `.fingerprints.json`.
+## Intake
+
+**Graph type** - Which kind of graph is this?
+- Workflow automation - Design, run, or hill-climb a repeatable deliverable pipeline (blueprint + per-run folder, typed nodes, 3-tier verification, bounded retries).
+- Programme tracker - Track one multi-session project (`<stem>.state.yaml`) with dependencies, write-lock waves, critical path, and human gates.
+- Portfolio inbox - Aggregate open gates, stale hashes, and running nodes across all live graphs into one decision cockpit.
+- Markdown tracker bridge - Project a Markdown action tracker or decision log into a live graph without rewriting the vault to YAML.
+- settled by: naming a repeatable workflow/blueprint, a `.state.yaml` project, portfolio/all gates, or a Markdown tracker file.
+
+**Action** - What do you want to do right now?
+- Create or redesign - Map a programme, or extract golden conventions, apply the 5 AI redesign levers, and scaffold checks.
+- Run or drain - Execute or resume a workflow run, or drain the next conflict-free frontier wave on a programme graph.
+- Inspect, decide, or replay - Render the HTML studio, stage gate rulings, trace blast radius, or scrub `.events.jsonl`.
+- Hill-climb (improve) - Compare runs against golden references and logs across 5 root-cause buckets and test isolated fixes.
+- settled by: action verb (`create`, `design`, `run`, `drain`, `check`, `review`, `open`, `decide`, `replay`, `improve`, `hill-climb`).
+
+**Surface** - Which output do you want?
+- Auto-match graph type (Recommended) - Match the view to the graph type (Workflow Studio, DAG + Waves, or Portfolio Inbox).
+- Interactive HTML studio - Self-contained browser view with DAG Studio, Stages, Ledger, event replay, and HITL gate staging.
+- CLI / JSON only - Emit machine-readable frontier, lint, receipts, or atomic CLI commands without HTML.
+- settled by: `--json`, CLI-only wording, or naming a specific view.
 
 ## Commands
 
-Run `scripts/render-graph.py --help` for full options. Exit codes: `0` clean,
-`1` check/schema failure, `5` (`--check` only) render drift or stale node.
+Run `python3 scripts/b_graph.py` directly (or wire it into your `b graph` wrapper; `scripts/render-graph.py` stays compatible). Exit codes: `0` clean, `1` lint/check failure, `5` (`check`) drift or stale node.
 
 ```bash
-python3 skills/graph/scripts/render-graph.py <programme>.state.yaml --actor <actor>
-python3 skills/graph/scripts/render-graph.py <programme>.state.yaml --open
-python3 skills/graph/scripts/render-graph.py <programme>.state.yaml --check
-python3 skills/graph/scripts/render-graph.py <programme>.state.yaml --frontier --json
-python3 skills/graph/scripts/selftest.py
+python3 scripts/b_graph.py lint <p>.state.yaml --json
+python3 scripts/b_graph.py render <p>.state.yaml --actor <actor> [--open]
+python3 scripts/b_graph.py check <p>.state.yaml
+python3 scripts/b_graph.py frontier <p>.state.yaml --json
+python3 scripts/b_graph.py claim <p>.state.yaml <id> --worker <model> [--worktree <path>]
+python3 scripts/b_graph.py complete <p>.state.yaml <id> --actor <actor> --note "<evidence>"
+python3 scripts/b_graph.py decide <p>.state.yaml <id> --ruling approve|hold|rework --actor owner --note "<why>"
+python3 scripts/b_graph.py replay <p>.state.yaml --limit 30
+python3 scripts/b_graph.py portfolio --json [--html <out.html>]
+python3 scripts/b_graph.py import-md <tracker.md> --out <out.state.yaml>
 ```
 
-- **T3 Code display:** render without `--open`, then pass `<stem>.html` to
-  `html_preview` and `html_render`.
-- **Browser display:** pass `--open` when a human will inspect the page in the
-  default browser so visual layout defects are caught.
-- **Location:** keep all four files beside the project (`derive:` resolves paths
-  relative to `.state.yaml`; hardcoded user home paths are rejected).
+- **Display:** render without `--open` inside an embedded preview host, or pass `--open` to view in a browser.
+- **Placement:** keep `.state.yaml`, `.html`, `.events.jsonl`, and `.fingerprints.json` beside the project (hardcoded `/Users/<name>/` paths fail).
 
-## Statuses and invariants
+## Modes and invariants
 
-Statuses: `done`, `ready`, `queue`, `block`, `gate`, `fail`, `stale`.
-- Keep `gate` hand-set (explicit human decision). Never write `stale` by hand;
-  `output:` + `inputs:` computes content-hash staleness automatically and
-  rebuilding the output clears it.
-- With `derive:` present, strings are evaluated as Python f-strings; use single
-  quotes inside braces (`{CS['a']}`) for Python 3.9 compatibility. Without
-  `derive:`, braces are literal.
-- Text overflow is measured in pixels per box width (warns by default; set
-  `meta.width_check: break` once clean). `meta.maxlen` is an optional cap.
-- Always rerun the renderer with `--actor` after a status edit so
-  `.events.jsonl` logs the transition.
-
-## Authoring and draining a runnable graph
-
-- **Schema:** see [references/state-schema.md](references/state-schema.md). Put
-  locked decisions and test seams in `meta.spec` (and node `spec`), keeping card
-  labels short. Demo fixture: [assets/demo.state.yaml](assets/demo.state.yaml).
-- **Dependencies and slices:** add `dependencies` only for real blockers; size
-  each node to one fresh context window with list-form `acceptance` checks;
-  declare `touches` on shared files so `--frontier` flags overlaps.
-- **Push gates right:** pair one early `gate` after the thin slice with one
-  final `gate` before merge/publish.
-- **Drain workflow:** read [references/run-frontier.md](references/run-frontier.md).
-  Only the coordinator edits `.state.yaml`; route multi-worker dispatch through
-  `orchestrator` and stop when `actionable` is empty.
+- **Statuses:** `done`, `running`, `ready`, `queue`, `block`, `gate`, `fail`, `stale`. Mutate via `claim|complete|decide` (`fcntl.flock` atomic locking).
+- **Hard DAG lint:** cycles, duplicate IDs, dangling deps, and unknown statuses fail (`--permissive` downgrades while drafting).
+- **Transitive staleness:** `output:` + `inputs:` computes SHA-256 staleness and propagates across `done` dependents.
+- **References:** [references/state-schema.md](references/state-schema.md) (schema and checks), [references/run-frontier.md](references/run-frontier.md) (waves), and [references/workflow-mode.md](references/workflow-mode.md) (repeatable workflows).
 
 ## Error recovery
 
-| Failure | Fix |
-|---|---|
-| Failing `derive` check or invalid YAML | Fix source data or expression before rerunning; use `--permissive` only while drafting, then verify strictly. |
-| Pixel overflow warning or break | Shorten `label`, `sub` or `note`; move detail to `acceptance` or `meta.spec`. |
-| Stale node blocking frontier | Rebuild the declared `output` from current `inputs` and rerun `render-graph.py`. |
-| Overlapping `touches` in `--frontier` | Serialise colliding nodes in separate waves rather than running concurrent worktrees on shared files. |
+- **Lint or check failure:** run `python3 scripts/b_graph.py lint <p>.state.yaml --json` to fix cycles, dangling deps, or bad paths (`--permissive` while drafting).
+- **Stale node or touch collision:** rebuild declared `output` from current `inputs`, or serialise overlapping waves shown by `frontier`.

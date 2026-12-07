@@ -1,0 +1,41 @@
+name: workflow-design-judge-rubric
+version: "1.0.0"
+instructions: >-
+  Review the candidate workflow blueprint, conventions.md, redesign-brief.md, and
+  fixture-proof.json from a different model family than the designer. Quote concrete
+  evidence before scoring. Fail any blueprint that merely ports manual human steps
+  one-for-one or lacks executable deterministic checks.
+
+binary_checks:
+  - id: grounded_in_golden_examples
+    question: "Does conventions.md derive concrete rules from real golden deliverables rather than generic advice?"
+  - id: ai_levers_applied
+    question: "Did the redesign genuinely apply the 5 AI levers (Add, Remove, Merge, Reorder, Multiply) instead of porting manual steps 1-for-1?"
+  - id: software_first_verifiers
+    question: "Are deterministic schema, tie-out, link, and format checks implemented in script nodes before model judgement?"
+  - id: negative_fixtures_proved
+    question: "Do synthetic failure fixtures prove that defective outputs trigger bounded retry and human gate escalation?"
+
+rubric_1_to_5:
+  - id: architectural_leverage
+    label: "Redesign Leverage & Simplicity"
+    threshold: 4
+    anchors:
+      1: "Over-engineered meta-process or 1-for-1 manual port with redundant handoffs."
+      3: "Solid DAG structure but leaves obvious deterministic checks to model prompts."
+      5: "Tight, minimal DAG where scripts enforce hard invariants, models focus on synthesis, and one clean human gate protects external writes."
+  - id: hill_climb_readiness
+    label: "Observability & Hill-Climbing Readiness"
+    threshold: 4
+    anchors:
+      1: "No replayable fixtures, no root-cause taxonomy, or untestable steps."
+      3: "Fixtures exist but rubric descriptors or retry boundaries are vague."
+      5: "Every step has file I/O contracts, repeatable synthetic pass/fail fixtures, and clear 5-bucket root-cause hooks."
+
+hill_climbing_buckets:
+  - none
+  - instructions
+  - model_behaviour
+  - input_properties
+  - missing_information
+  - step_handoffs
