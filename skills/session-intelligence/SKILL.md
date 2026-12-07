@@ -19,7 +19,8 @@ attribution: Forked from Artem Zhutov's session-intelligence (2026-08-14).
 Mine local multi-harness traces and `$AGENT_NOTES` session notes into an
 evidence-verified automation roadmap (`app/index.html`), behavioural portrait
 (`app/life.html`), or WikiSkill pattern patch. All scripts under `scripts/`
-support `--help` and run on Python 3 stdlib only.
+support `--help`, run on Python 3 stdlib only, and can be symlinked onto `PATH`
+or fronted by a thin Home CLI (for example `b sessions`).
 
 ## Intake
 

@@ -64,6 +64,7 @@ message after the panel.
    - **Lens D (Prose Quality):** [references/prose-quality.md](references/prose-quality.md)
    - **Lens E (AI Voice Hygiene, final pass):** read [references/ai-voice-structural.md](references/ai-voice-structural.md), then run:
      `python3 skills/editorial-review/scripts/voice_lint.py <file> --surface <analytical|professional|note|essay> [--strict-style]`
+     (optionally symlink `scripts/voice_lint.py` onto `PATH` or front it with a thin Home CLI such as `b lint`).
      Then read [references/ai-voice-detection.md](references/ai-voice-detection.md) for residual judgement tells.
    - **Lens F (Visual & Data, when charts/tables exist):** [references/visual-vocabulary.md](references/visual-vocabulary.md)
 4. **Before any compressive rewrite**, re-read original source notes if on file

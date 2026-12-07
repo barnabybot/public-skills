@@ -55,7 +55,7 @@ Skip fields settled by the request.
    [workflows/comment-burndown.md](workflows/comment-burndown.md) verbatim.
 3. **150-run CI speed and cost audit:** run
    `python3 skills/hygiene/scripts/ci_audit.py --repo <owner>/<repo> --limit 150 --json`
-   (or `python3 scripts/ci_audit.py` from `skills/hygiene/`), then load and
+   (or symlink `scripts/ci_audit.py` onto `PATH` / front it with a thin Home CLI such as `b hygiene`), then load and
    follow [workflows/ci-speed.md](workflows/ci-speed.md) verbatim.
 4. **Architecture and debt triage:** inspect the last 15 commits and core
    boundaries for shallow wrappers, leaks, duplicated helpers, dead files and

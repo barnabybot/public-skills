@@ -55,7 +55,8 @@ Text fields, one message after the panel: topic (for Topic/Both) and date phrase
   your sessions collection, or search files directly under `$AGENT_NOTES/Sessions/`.
 - **Native transcripts (`scripts/recall-day.py`, `scripts/session-graph.py`):**
   `~/.claude/projects/` and `~/.codex/{sessions,archived_sessions}/`. Graph mode
-  requires `networkx` and `pyvis`.
+  requires `networkx` and `pyvis`. Optionally symlink `scripts/recall-day.py`
+  onto `PATH` or front it with a thin Home CLI (for example `b recall`).
 
 ## Error recovery
 

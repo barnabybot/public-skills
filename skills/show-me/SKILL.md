@@ -65,6 +65,8 @@ the URL:
 python3 skills/show-me/scripts/local_preview.py serve "<absolute-path>" --json
 ```
 
+Optionally symlink `scripts/local_preview.py` onto `PATH` or front it with a thin Home CLI (for example `b show`).
+
 ## Error recovery
 
 | Failure | Fix |
