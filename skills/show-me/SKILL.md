@@ -56,10 +56,13 @@ Collect the topic or source in one message after the panel when still missing.
 
 ## Serving standalone HTML
 
-In T3 Code, pass the HTML directly to `html_preview` and `html_render` without
-starting a server. Elsewhere, serve the file's directory on `127.0.0.1` so
-Safari loads sibling CSS and JavaScript cleanly and automated browsers accept
-the URL:
+In T3 Code, pass HTML directly to `html_preview` and `html_render` without
+starting a server. Follow T3 iframe layout rules (fluid 728px width, fixed
+pixel chart heights, zero `vh` or `height: 100%`), frame visuals on a `#FFFFF8`,
+`#FFFFFF`, or `#121212` surface with a 1px hairline border, and preview with
+`appearance: "light"` unless dark mode is requested. Elsewhere, serve the
+file's directory on `127.0.0.1` so Safari loads sibling CSS and JavaScript
+cleanly and automated browsers accept the URL:
 
 ```bash
 python3 skills/show-me/scripts/local_preview.py serve "<absolute-path>" --json

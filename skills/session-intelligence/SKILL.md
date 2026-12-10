@@ -1,6 +1,6 @@
 ---
 name: session-intelligence
-version: 1.0.0
+version: 1.1.0
 author: Barnaby Robson
 homepage: https://barnabyrobson.org/downloads/
 description: >-
@@ -12,6 +12,7 @@ fallback: >-
   exist, report the missing inputs and stop rather than building a roadmap from
   empty evidence.
 attribution: Forked from Artem Zhutov's session-intelligence (2026-08-14).
+disable-model-invocation: true
 ---
 
 # Session Intelligence

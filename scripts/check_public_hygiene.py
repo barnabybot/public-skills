@@ -311,8 +311,8 @@ def check_domain_contracts(repo: Path) -> list[Finding]:
     if hygiene_skill.is_file():
         text = hygiene_skill.read_text(encoding="utf-8", errors="replace")
         links = re.findall(r"\]\((workflows/[^)]+)\)", text)
-        if len(set(links)) != 3:
-            findings.append(Finding("skills/hygiene/SKILL.md", 0, "hygiene-workflow-links", f"Expected 3 unique workflow links, found {len(set(links))}."))
+        if len(set(links)) != 4:
+            findings.append(Finding("skills/hygiene/SKILL.md", 0, "hygiene-workflow-links", f"Expected 4 unique workflow links, found {len(set(links))}."))
         safety = repo / "skills" / "hygiene" / "workflows" / "safety-audit.md"
         if safety.is_file():
             checks = [int(n) for n in re.findall(r"^(\d+)\. Check:", safety.read_text(encoding="utf-8", errors="replace"), re.M)]

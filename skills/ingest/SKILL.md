@@ -11,6 +11,7 @@ fallback: >-
   install and fallback notes and stop without substituting lower-fidelity
   converters (never route PDFs through MarkItDown).
 allowed-tools: Read, Bash, Write, Edit, Grep, Glob, AskUserQuestion
+disable-model-invocation: true
 ---
 
 # Ingest

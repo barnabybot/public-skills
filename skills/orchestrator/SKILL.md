@@ -10,6 +10,7 @@ description: >-
   comments or parallel worker dispatch.
 compatibility: Explicit-only user invocation.
 user-invocable: true
+disable-model-invocation: true
 fallback: >-
   If the current host has no orchestration tools, write a handoff brief under
   $AGENT_NOTES/Sessions/Handoffs/ and report the path. If preflight.py exits 3,
