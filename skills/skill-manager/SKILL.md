@@ -11,6 +11,7 @@ fallback: >-
   If validate.sh cannot run, apply references/review-checklist.md manually and
   open the PR on a feature branch.
 attribution: Structure and progressive-disclosure patterns adapted from Artem Zhutov's skill-management skill
+disable-model-invocation: true
 ---
 
 # skill-manager

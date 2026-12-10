@@ -12,6 +12,7 @@ fallback: >-
   references/ste-rules.md manually and note the skipped automated style lint.
   Never skip scripts/number_audit.py when Python 3 is available.
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion
+disable-model-invocation: true
 ---
 
 # Simplify

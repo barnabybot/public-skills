@@ -1,20 +1,21 @@
 ---
 name: hygiene
-version: 0.3.0
+version: 0.4.0
 author: Barnaby Robson
 homepage: https://barnabyrobson.org/downloads/
 description: >-
-  Post-event and weekly full repository hygiene sweep covering Git state, local
-  hooks, binary ratchets, code-comment burn-down and ADR extraction, 150-run CI
-  speed and cost audits, architecture debt triage, and agent safety and
-  blast-radius audits across one or more repos. Use for /hygiene, post-event
-  hygiene, full repo hygiene check, comment ratchet burn-down, CI and
-  architecture audits, or agent safety and blast-radius audits.
+  Post-event and weekly repository hygiene sweep covering Git state, hooks,
+  binary ratchets, agent-prose audits, comment burn-down and ADRs, 150-run CI
+  speed and cost, architecture debt, and agent safety audits across repos. Use
+  for /hygiene, post-event hygiene, repo hygiene check, agent prose audit,
+  comment ratchet burn-down, CI and architecture audits, or agent safety and
+  blast-radius audits.
 fallback: >-
-  Run local Git, hook, ratchet, and comment checks offline and mark remote CI
-  and branch-protection probes as unknown. Never edit dirty working trees during
-  Phase 1 discovery.
+  Run local Git, hook, ratchet, prose, and comment checks offline and mark
+  remote CI and branch-protection probes as unknown. Never edit dirty working
+  trees during Phase 1 discovery.
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion
+disable-model-invocation: true
 ---
 
 # Hygiene
@@ -37,7 +38,7 @@ Skip fields settled by the request.
 
 **Depth** - Which pillars?
 - Full pass - all five pillars below (default)
-- Focused - one named pillar (`git`, `comments`, `ci`, `architecture` or `safety`)
+- Focused - one named pillar (`git`, `prose`, `comments`, `ci`, `architecture` or `safety`)
 - settled by: a named pillar or "full hygiene"
 
 **Writes** - Read-only or acting?
@@ -47,10 +48,10 @@ Skip fields settled by the request.
 
 ## Five Hygiene Pillars
 
-1. **Git, hooks, binary ratchet and instruction drift:** check `git status`,
+1. **Git, hooks, binary ratchet and agent prose:** check `git status`,
    ahead/behind default branch, stale branches, inactive worktrees,
-   `core.hooksPath`, `<9s` hooks, binary ratchet baselines and `AGENTS.md` size
-   or stale paths.
+   `core.hooksPath`, `<9s` hooks, binary ratchet baselines and follow
+   [workflows/prose-audit.md](workflows/prose-audit.md).
 2. **Code-comment burn-down and ratchet:** load and follow
    [workflows/comment-burndown.md](workflows/comment-burndown.md) verbatim.
 3. **150-run CI speed and cost audit:** run

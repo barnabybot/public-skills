@@ -14,6 +14,7 @@ fallback: >-
   exits 2.
 attribution: Base deny-list patterns adapted from davidondrej/skills.
 allowed-tools: Read, Bash, Edit
+disable-model-invocation: true
 ---
 
 # Guard

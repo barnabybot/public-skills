@@ -75,7 +75,9 @@ message after the panel. Aim for one chart per finding and six per page max.
 4. **Validate before shipping.** Run [templates/chart-review-checklist.md](templates/chart-review-checklist.md)
    and verify reproduced numbers against the source (parts sum to whole, bounds
    hold, exact values match). Inspect rendered output in a real browser across
-   target widths.
+   target widths (for inline iframe previews, use fluid 728px width, fixed pixel
+   chart heights, zero `vh` or `height: 100%`, and light appearance unless dark
+   mode is requested).
 
 ## Core judgement rules
 

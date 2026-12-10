@@ -18,6 +18,7 @@ attribution: >-
   for humans with models" (13 October 2026,
   https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/).
 allowed-tools: Read, Grep, Glob, AskUserQuestion
+disable-model-invocation: true
 ---
 
 # Ambition

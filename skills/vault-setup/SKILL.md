@@ -13,6 +13,7 @@ fallback: >-
   the user registration is pending. If date is unavailable, use the session date
   for CREATED so zero {{TOKEN}} placeholders remain.
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion
+disable-model-invocation: true
 ---
 
 # vault-setup
