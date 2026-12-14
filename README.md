@@ -3,7 +3,7 @@
 **Agentic engineering for knowledge workers on the command line.**
 By [Barnaby Robson](https://barnabyrobson.org/) · Visual overview at [barnabyrobson.org/skills](https://barnabyrobson.org/skills/).
 
-Sixteen portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter for running T3 Code, Claude Code, Codex, Antigravity or other CLI agents on analysis, research, writing and multi-agent delivery.
+Eighteen portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter for running T3 Code, Claude Code, Codex, Antigravity or other CLI agents on analysis, research, writing and multi-agent delivery.
 
 <p align="center">
   <picture>
@@ -43,7 +43,7 @@ Sixteen portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter
 | Context Engineering | [`session-intelligence`](#session-intelligence) | Mines multi-runtime traces and `$AGENT_NOTES` notes into an automation roadmap (`index.html`) and portrait (`life.html`) | [`skills/session-intelligence/`](skills/session-intelligence/) |
 | Multi-Agent Delivery | [`model-routing`](#model-routing) | Stdlib model routing across T3 Code and CLI with circuit breakers and automated 2-hop takeovers | [`skills/model-routing/`](skills/model-routing/) |
 | Multi-Agent Delivery | [`orchestrator`](#orchestrator) | Explicit-only coordinator for multi-item queues, parallel fan-outs and session handoffs | [`skills/orchestrator/`](skills/orchestrator/) |
-| Multi-Agent Delivery | [`graph`](#graph) | Designs, runs, and tracks dependency and workflow graphs (`b_graph.py` CLI, DAG Studio, Portfolio Gate Inbox, stale hashes, and frontier waves) | [`skills/graph/`](skills/graph/) |
+| Multi-Agent Delivery | [`graph`](#graph) | Designs, runs, and tracks dependency and workflow graphs (`b_graph.py` CLI, DAG Studio, Portfolio Gate Inbox, stale hashes, frontier waves, and static Mermaid or optional Pele SVG export) | [`skills/graph/`](skills/graph/) |
 | Shaping & Productivity | [`ambition`](#ambition) | Opt-in pre-flight reframing that upgrades a draft brief along Altitude, Depth and Range before execution | [`skills/ambition/`](skills/ambition/) |
 | Shaping & Productivity | [`storyboard`](#storyboard) | Shapes raw notes, links and handoffs into an approved spine, claim list, arc and source-fact map before drafting | [`skills/storyboard/`](skills/storyboard/) |
 | Shaping & Productivity | [`show-me`](#show-me) | Explains an idea, comparison or change through one dominant visual and minimal prose with a stdlib loopback previewer | [`skills/show-me/`](skills/show-me/) |
@@ -51,7 +51,9 @@ Sixteen portable skills and a unified [Home Repo `AGENTS.md`](AGENTS.md) starter
 | Writing & Visuals | [`editorial-review`](#editorial-review) | Six-lens prose, argument and visual review backed by `voice_lint.py` lexical and STE style checks | [`skills/editorial-review/`](skills/editorial-review/) |
 | Writing & Visuals | [`simplify`](#simplify) | Rewrites prose into ASD-STE100 Simplified Technical English backed by `number_audit.py` number preservation | [`skills/simplify/`](skills/simplify/) |
 | Maintenance | [`guard`](#guard) | Shared `PreToolUse` shell deny list blocking catastrophic commands for autonomous agents | [`skills/guard/`](skills/guard/) |
-| Maintenance | [`skill-manager`](#skill-manager) | Skill authoring specs, pre-ship checklist, Bash validator and portable multi-runtime whole-tree audit | [`skills/skill-manager/`](skills/skill-manager/) |
+| Maintenance | [`skill-creator`](#skill-creator) | Skill authoring specs, intake contract, Bash validator, enterprise metadata checks and small-CLI lint | [`skills/skill-creator/`](skills/skill-creator/) |
+| Maintenance | [`skill-reviewer`](#skill-reviewer) | Read-only pre-ship review of one skill or one diff against the checklist | [`skills/skill-reviewer/`](skills/skill-reviewer/) |
+| Maintenance | [`skill-audit`](#skill-audit) | Portable seven-dimension whole-tree audit, naming checks and harness symlink checks | [`skills/skill-audit/`](skills/skill-audit/) |
 | Maintenance | [`hygiene`](#hygiene) | Five-pillar repository hygiene sweep across Git/hooks, ratchets, 150-run CI audits, debt and agent safety | [`skills/hygiene/`](skills/hygiene/) |
 
 ### Context Engineering
@@ -126,7 +128,7 @@ Explicit-only coordinator for multi-item queues, multi-repo work, parallel workt
   <img alt="A programme dependency graph tracks frontier readiness, human gates and content-hash stale deliverables" src="assets/graph-light.webp">
 </picture>
 
-Designs, runs, and tracks dependency and workflow graphs across four modes (repeatable workflow automation with 3-tier verification and `workflow-design`, programme work graphs, cross-programme Portfolio Gate Inbox, and Markdown tracker projection) rendered to interactive HTML in monochrome and Dossier Red with atomic `claim|complete|decide` locking, transitive SHA-256 staleness, and event replay. Read [`skills/graph/SKILL.md`](skills/graph/SKILL.md).
+Designs, runs, and tracks dependency and workflow graphs across four modes (repeatable workflow automation with 3-tier verification and `workflow-design`, programme work graphs, cross-programme Portfolio Gate Inbox, and Markdown tracker projection) rendered to interactive HTML in monochrome and Dossier Red with atomic `claim|complete|decide` locking, transitive SHA-256 staleness, event replay, and static Mermaid export. Optional Pele SVG rendering needs Node and a local `pele` install; `--mmd-only` needs neither. Read [`skills/graph/SKILL.md`](skills/graph/SKILL.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="skills/graph/assets/preview-dark.png">
@@ -210,15 +212,23 @@ Rewrites analytical, formal, note or essay prose into ASD-STE100 Simplified Tech
 
 Shared `PreToolUse` shell deny list (`deny-dangerous.sh` and `dangerous-patterns.txt`) blocking irreversible destruction, raw disk writes, remote Git history rewrites, remote ref deletion and keychain exfiltration. Keeps recoverable local commands allowed and ships an installer plus `test-guard.sh`. Read [`skills/guard/SKILL.md`](skills/guard/SKILL.md).
 
-#### skill-manager
+#### skill-creator
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/skill-manager-dark.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/skill-manager-light.webp">
-  <img alt="A bloated prompt reorganised into a lean SKILL.md under 100 lines with references, workflows, scripts and 7-dimension audits" src="assets/skill-manager-light.webp">
+  <img alt="A bloated prompt reorganised into a lean SKILL.md under 100 lines with references, workflows and scripts" src="assets/skill-manager-light.webp">
 </picture>
 
-Authors, validates and audits portable skill folders, keeping every `SKILL.md` at or under 100 lines while moving detail into `references/`, `workflows/` and `scripts/`. Ships `validate.sh` (with opt-in `--enterprise` YAML metadata checks via `check_metadata.py`), `cli_lint.py` and a portable 7-dimension whole-tree audit. Read [`skills/skill-manager/SKILL.md`](skills/skill-manager/SKILL.md).
+Authors portable skill folders, keeping every `SKILL.md` at or under 100 lines while moving detail into `references/`, `workflows/` and `scripts/`. Ships `validate.sh` (with opt-in `--enterprise` YAML metadata checks via `check_metadata.py`), `cli_lint.py`, the intake contract and the small-CLI standard. Read [`skills/skill-creator/SKILL.md`](skills/skill-creator/SKILL.md).
+
+#### skill-reviewer
+
+Reads one skill or one branch diff and returns findings with path evidence. Runs `skills/skill-creator/scripts/validate.sh`, then the human-judgement items in `references/review-checklist.md`. Makes zero edits and hands fixes to `skill-creator`. Read [`skills/skill-reviewer/SKILL.md`](skills/skill-reviewer/SKILL.md).
+
+#### skill-audit
+
+Scores every `SKILL.md` in a skills tree on seven dimensions, checks naming, and confirms harness symlinks. `scripts/skill_audit.py` stays read-only unless you pass an output path. Lane export and employer scrubbing stay outside this skill. Read [`skills/skill-audit/SKILL.md`](skills/skill-audit/SKILL.md).
 
 #### hygiene
 
@@ -270,7 +280,7 @@ case "$cmd" in
   lint)     exec "$S/editorial-review/scripts/voice_lint.py" "$@" ;;
   hygiene)  exec "$S/hygiene/scripts/ci_audit.py" "$@" ;;
   show)     exec "$S/show-me/scripts/local_preview.py" "$@" ;;
-  skill)    exec "$S/skill-manager/scripts/skill_audit.py" "$@" ;;
+  skill)    exec "$S/skill-audit/scripts/skill_audit.py" "$@" ;;
   *) echo "usage: $(basename "$0") <graph|route|recall|sessions|ingest|lint|hygiene|show|skill> [args]" ;;
 esac
 ```
@@ -279,9 +289,9 @@ esac
 
 ## Dependencies and assumptions
 
-- **Python 3 stdlib + Bash only** for thirteen of the sixteen skills (`vault-setup`, `recall` core, `session-intelligence`, `model-routing`, `orchestrator`, `ambition`, `storyboard`, `show-me`, `tufte`, `editorial-review`, `simplify`, `skill-manager`, and `hygiene`). `gh` is optional for remote CI runs in `hygiene`; `networkx` and `pyvis` are optional for `recall` graph mode.
+- **Python 3 stdlib + Bash only** for fifteen of the eighteen skills (`vault-setup`, `recall` core, `session-intelligence`, `model-routing`, `orchestrator`, `ambition`, `storyboard`, `show-me`, `tufte`, `editorial-review`, `simplify`, `skill-creator`, `skill-reviewer`, `skill-audit`, and `hygiene`). `gh` is optional for remote CI runs in `hygiene`; `networkx` and `pyvis` are optional for `recall` graph mode.
 - **`guard` requires `jq`** on `PATH` for JSON hook parsing (plus Bash and `grep -E`).
-- **`graph` requires PyYAML** (`python3 -m pip install --user PyYAML`).
+- **`graph` requires PyYAML** (`python3 -m pip install --user PyYAML`). Static SVG export also accepts optional Node.js and the `pele` package (`PELE_MODULE_PATH` pointing at `pele/dist/pele.js`). `--mmd-only` needs neither.
 - **`ingest` uses optional local converters per format:** `marker-pdf` (`marker_single`) for PDFs (with optional local Ollama for `--quality` and `--caption`) and `markitdown >= 0.1.6` for Office files. Email conversion uses no external binary.
 - **Placeholder routing catalogue:** `skills/model-routing/references/routing-catalog.json` ships sample `provider_a` IDs and intentionally invalid `provider_b` IDs so an unconfigured second provider fails loudly. Edit both `SKILL.md` and `routing-catalog.json` before real dispatch.
 

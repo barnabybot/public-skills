@@ -6,7 +6,7 @@ cd "$ROOT"
 RUN_ID=${RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)}
 OUT=${SHOT_OUT:-$ROOT/scratchpad/verify-public-skills/$RUN_ID}
 mkdir -p "$OUT"
-VALIDATE="$ROOT/skills/skill-manager/scripts/validate.sh"
+VALIDATE="$ROOT/skills/skill-creator/scripts/validate.sh"
 echo "OUT=$OUT"
 FAIL=0
 : >"$OUT/summary.txt"

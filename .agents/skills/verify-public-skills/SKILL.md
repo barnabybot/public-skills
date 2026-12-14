@@ -16,9 +16,9 @@ Default proof goes to `scratchpad/verify-public-skills/<RUN_ID>/` (leave uncommi
 ```bash
 bash --noprofile --norc -euo pipefail -c '
   test -s AGENTS.md
-  test -x skills/skill-manager/scripts/validate.sh
+  test -x skills/skill-creator/scripts/validate.sh
   test -x .agents/skills/verify-public-skills/scripts/validate-all
-  bash skills/skill-manager/scripts/validate.sh skills/recall | tail -5
+  bash skills/skill-creator/scripts/validate.sh skills/recall | tail -5
   echo "ok: ready"
 '
 ```
@@ -34,6 +34,6 @@ python3 scripts/check_public_hygiene.py --repo .
 
 Require exit 0, one `ok <name>` per `skills/*/SKILL.md`, all `.exit` files and `exit.txt` equal to `0`, and `public_hygiene: ok`.
 
-Single skill: `bash skills/skill-manager/scripts/validate.sh skills/<name>`.
+Single skill: `bash skills/skill-creator/scripts/validate.sh skills/<name>`.
 
 Recipes: [Catalogue](features/catalogue.md), [Validate one](features/validate-one.md), [AGENTS.md](features/agents-md.md), [Hygiene workflows](features/hygiene-workflows.md).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""First-class CLI for /graph: lint, frontier, claim, complete, decide, replay, portfolio, import-md, render."""
+"""First-class CLI for /graph: lint, frontier, claim, complete, decide, replay, portfolio, import-md, render, export-svg."""
 
 import argparse
 from contextlib import contextmanager, redirect_stdout
@@ -52,6 +52,14 @@ def _portfolio():
 
 def _workflow():
     return _load("graph_workflow")
+
+
+def _pele():
+    return _load("graph_pele")
+
+
+def cmd_export_svg(args):
+    return _pele().run_export_svg(args, _yaml, _model, _rg)
 
 
 def _default_portfolio_roots():
@@ -485,6 +493,8 @@ def build_parser():
     p_wfr.add_argument("--actor", default="judge")
     p_wfr.add_argument("--json", action="store_true", dest="as_json")
     p_wfr.set_defaults(func=cmd_workflow)
+
+    _pele().register_export_svg_parser(sub, cmd_export_svg)
 
     return ap
 
