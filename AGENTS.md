@@ -136,9 +136,10 @@ exempt and complete their single ticket. Save a dated brief under
 and next step.
 
 Search indexed vaults through your search MCP or CLI (such as QMD) before
-grepping disk. Read secrets at runtime from the OS keychain or a CLI password
-manager; never commit secrets or paste credentials into tracked files, prompts,
-or notes.
+grepping disk, starting with scoped lexical queries (`type: "lex"`, `rerank: false`,
+`limit` 5 to 10) and targeted `get` slices before semantic or reranked search.
+Read secrets at runtime from the OS keychain or a CLI password manager; never
+commit secrets or paste credentials into tracked files, prompts, or notes.
 
 ## Vaults and repositories
 
