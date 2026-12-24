@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "revised": "2026-11-28",
-  "revised_by": "Placeholder multi-provider catalogue for public-skills",
-  "evidence_date": "2026-11-28",
+  "revised": "2026-12-24",
+  "revised_by": "Placeholder multi-provider catalogue for public-skills (v1.1.0)",
+  "evidence_date": "2026-12-24",
   "providers": {
     "provider_a": {
       "agent": "claude",
@@ -12,7 +12,8 @@
       "enabled": true,
       "explicit_only": false,
       "effort_option": "effort",
-      "efforts": ["low", "medium", "high", "xhigh", "max"]
+      "efforts": ["low", "medium", "high", "xhigh", "max"],
+      "excluded_efforts": ["ultra", "persistent"]
     },
     "provider_b": {
       "agent": "codex",
@@ -22,7 +23,8 @@
       "enabled": true,
       "explicit_only": false,
       "effort_option": "reasoningEffort",
-      "efforts": ["low", "medium", "high", "xhigh", "max"]
+      "efforts": ["low", "medium", "high", "xhigh", "max"],
+      "excluded_efforts": ["ultra", "persistent"]
     },
     "provider_c": {
       "agent": "grok",
@@ -57,8 +59,8 @@
       "provider": "provider_a",
       "display": "A-Small",
       "aliases": ["a-small", "haiku"],
-      "effort_option": "effort",
-      "efforts": ["low", "medium", "high"]
+      "effort_option": null,
+      "efforts": ["default"]
     },
     "b_large": {
       "id": "configure-provider-b-large",
@@ -117,7 +119,7 @@
     "visual": {
       "name": "Visual",
       "chain": [
-        {"model": "a_large", "effort": "medium"},
+        {"model": "a_large", "effort": "high"},
         {"model": "b_large", "effort": "high"}
       ]
     },
@@ -145,8 +147,8 @@
     "housekeeping": {
       "name": "Housekeeping",
       "chain": [
-        {"model": "a_small", "effort": "medium"},
-        {"model": "b_mid", "effort": "medium"}
+        {"model": "a_small", "effort": "default"},
+        {"model": "b_mid", "effort": "low"}
       ]
     },
     "orchestrator": {

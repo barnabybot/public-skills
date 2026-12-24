@@ -1,6 +1,6 @@
 ---
 name: model-routing
-version: 1.0.0
+version: 1.1.0
 author: Barnaby Robson
 homepage: https://barnabyrobson.org/downloads/
 description: >-
@@ -74,11 +74,11 @@ real work.
 | strategy | Strategy & economics | Write a plan, proposal, market sizing, competitor view, unit economics or investment thesis | A-Large | xhigh | B-Large | xhigh |
 | legal | Legal | Read or mark up a contract, terms of business or regulation | A-Large | high | B-Large | high |
 | writing | Writing | Draft or edit prose you present: memo, essay, post, speaker notes, fiction | A-Large | high | B-Large | high |
-| visual | Visual | Make or fix how something looks: deck, slide, chart, page, image | A-Large | medium | B-Large | high |
+| visual | Visual | Make or fix how something looks: deck, slide, chart, page, image | A-Large | high | B-Large | high |
 | coding | Coding | Build or change software: skill, script, site code, scheduled job | A-Mid | high | B-Mid | high |
 | systems | Systems debugging | Find why a machine, server or tool failed | A-Large | xhigh | B-Large | high |
 | classification | Classification | Read each note and decide its properties, categories or links | A-Mid | medium | B-Mid | low |
-| housekeeping | Housekeeping | Apply listed changes with no judgement: rename, move, given edits | A-Small | medium | B-Mid | medium |
+| housekeeping | Housekeeping | Apply listed changes with no judgement: rename, move, given edits | A-Small | default | B-Mid | low |
 | orchestrator | Orchestrator | Dispatch, relay, hand off | A-Large | high | B-Large | high |
 | review | Review | Check finished work | Inherit reviewed category | - | Exclude builder | - |
 <!-- routing-table:end -->

@@ -64,18 +64,22 @@ def _shape_target(
     effort: str,
     environment_id: str = "",
 ) -> dict[str, Any]:
-    effort_opt = str(model.get("effort_option") or provider.get("effort_option") or "effort")
+    if "effort_option" in model:
+        effort_opt = model["effort_option"]
+    else:
+        effort_opt = provider.get("effort_option", "effort")
     if host == "cli":
         return {
             "provider": provider_key,
             "display": model["display"],
             "target": {"provider": provider_key, "model": model["id"], "effort": effort},
         }
+    options = {str(effort_opt): effort} if (effort_opt and effort and effort != "default") else {}
     delegate_target: dict[str, Any] = {
         "providerInstanceId": str(provider.get("provider_instance_id") or provider_key),
         "driverKind": str(provider.get("driver_kind") or provider.get("agent") or provider_key),
         "model": model["id"],
-        "options": {effort_opt: effort} if effort else {},
+        "options": options,
     }
     if environment_id:
         delegate_target["environmentId"] = environment_id
@@ -99,8 +103,10 @@ def _chain_for_request(
         found = rc.find_model(catalog, explicit_model)
         if found is None:
             raise ValueError(f"unknown model: {explicit_model}")
-        allowed = found.get("efforts") or catalog["providers"][found["provider"]]["efforts"]
+        allowed = rc.allowed_efforts(catalog, found["key"])
         effort = explicit_effort or (allowed[-1] if allowed else "")
+        if effort and effort in rc.excluded_efforts(catalog, found["key"]):
+            raise ValueError(f"excluded effort {effort!r} for model {found['id']!r}")
         if effort and effort not in allowed:
             raise ValueError(f"invalid effort {effort!r} for model {found['id']!r}")
         return category or "explicit", [{"model": found["key"], "effort": effort}]
@@ -162,8 +168,8 @@ def run_preflight(
         if provider.get("enabled") is False:
             skipped.append({"provider": pkey, "model": model["id"], "reason": "provider_disabled"})
             continue
-        if not explicit_model and provider.get("explicit_only") is True:
-            skipped.append({"provider": pkey, "model": model["id"], "reason": "explicit_only_provider"})
+        if not explicit_model and (provider.get("explicit_only") is True or model.get("explicit_only") is True):
+            skipped.append({"provider": pkey, "model": model["id"], "reason": "explicit_only_target"})
             continue
         trip = ph.active_trip(pkey, health_state)
         if trip is not None:
