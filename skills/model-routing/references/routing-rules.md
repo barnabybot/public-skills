@@ -30,8 +30,9 @@ Split multi-output requests into separate dispatches (financial tables -> `finan
 
 ## Effort modifiers and independent review
 
-- **Final pass:** run `finance`, `strategy`, `legal` and `writing` at `max` effort when supported.
-- **Steered iteration:** step effort down one level when iterating turn by turn with the user.
-- Give `housekeeping` models an exact file list; give coding models a locked plan and testable acceptance checks.
-- When two non-builder providers are eligible, `systems`, `finance`, `strategy`, `legal` and `writing` reviews may run in parallel from one neutral brief. Deduplicate findings by provider and report coverage beside every zero count. Hold if all non-builder providers trip; never fall back to the builder.
-- Apply catalogue or table revisions only after explicit human approval following `workflows/routing-review.md`.
+- **Final pass:** cap `finance`, `strategy`, `legal` and `writing` at `max`; list `ultra` and `persistent` in `excluded_efforts`.
+- **Steered iteration:** step effort down one level turn by turn.
+- **Fixed-effort models:** set `"effort_option": null` and `"efforts": ["default"]` for empty T3 `options: {}`.
+- **Housekeeping and coding:** script uniform batch edits first; give `housekeeping` an exact file list and `coding` a locked plan with testable checks.
+- **Independent review:** run `systems`, `finance`, `strategy`, `legal` and `writing` reviews in parallel when two non-builder providers qualify; deduplicate by provider, report coverage beside zero counts, and hold if all non-builder providers trip.
+- Apply catalogue or table edits only after explicit approval under `workflows/routing-review.md`.

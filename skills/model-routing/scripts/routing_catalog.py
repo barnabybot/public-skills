@@ -32,14 +32,26 @@ def catalog_path_for(skill_path: Path | None = None, catalog_path: Path | None =
     return base / "references" / "routing-catalog.json"
 
 
-def _allowed_efforts(catalog: dict[str, Any], model_key: str) -> list[str]:
+def excluded_efforts(catalog: dict[str, Any], model_key: str) -> set[str]:
     model = catalog["models"][model_key]
-    if isinstance(model.get("effort_ids"), dict):
-        return list(model["effort_ids"].keys())
-    if isinstance(model.get("efforts"), list):
-        return list(model["efforts"])
     provider = catalog["providers"][model["provider"]]
-    return list(provider["efforts"])
+    return set(provider.get("excluded_efforts") or ()) | set(model.get("excluded_efforts") or ())
+
+
+def allowed_efforts(catalog: dict[str, Any], model_key: str) -> list[str]:
+    model = catalog["models"][model_key]
+    excluded = excluded_efforts(catalog, model_key)
+    if isinstance(model.get("effort_ids"), dict):
+        raw = list(model["effort_ids"].keys())
+    elif isinstance(model.get("efforts"), list):
+        raw = list(model["efforts"])
+    else:
+        raw = list(catalog["providers"][model["provider"]]["efforts"])
+    return [effort for effort in raw if effort not in excluded]
+
+
+def _allowed_efforts(catalog: dict[str, Any], model_key: str) -> list[str]:
+    return allowed_efforts(catalog, model_key)
 
 
 def validate_catalog_structure(catalog: dict[str, Any]) -> None:
@@ -86,8 +98,10 @@ def validate_catalog_structure(catalog: dict[str, Any]) -> None:
             provider = providers[provider_key]
             if provider.get("enabled") is False:
                 raise ValueError(f"category {cat_key} routes to disabled provider {provider_key!r}")
-            if provider.get("explicit_only") is True:
-                raise ValueError(f"category {cat_key} routes to explicit-only provider {provider_key!r}")
+            if provider.get("explicit_only") is True or models[mkey].get("explicit_only") is True:
+                raise ValueError(f"category {cat_key} routes to explicit-only target {mkey!r}")
+            if effort in excluded_efforts(catalog, mkey):
+                raise ValueError(f"excluded effort {effort!r} for model {mkey!r} in category {cat_key}")
             if effort not in _allowed_efforts(catalog, mkey):
                 raise ValueError(f"invalid effort {effort!r} for model {mkey!r} in category {cat_key}")
             if idx == 0:

@@ -163,6 +163,34 @@ class ModelRoutingTests(unittest.TestCase):
             )
             self.assertEqual(p2.returncode, 2)
 
+    def test_fixed_effort_model_emits_empty_t3_options(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            health = Path(tmp) / "health.json"
+            res = preflight.run_preflight(
+                category="housekeeping", host="t3", no_live=True, health_path=health
+            )
+            self.assertTrue(res["ok"])
+            self.assertEqual(res["targets"][0]["delegate_target"]["model"], "claude-haiku-4-5-20251001")
+            self.assertEqual(res["targets"][0]["delegate_target"]["options"], {})
+            self.assertEqual(res["targets"][1]["delegate_target"]["options"], {"reasoningEffort": "low"})
+
+    def test_excluded_efforts_rejected_by_validation_and_explicit_preflight(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            health = Path(tmp) / "health.json"
+            with self.assertRaises(ValueError):
+                preflight.run_preflight(
+                    category="",
+                    explicit_model="a_large",
+                    explicit_effort="ultra",
+                    host="t3",
+                    no_live=True,
+                    health_path=health,
+                )
+        catalog = rc.load_catalog(require_skill_table=True)
+        catalog["categories"]["coding"]["chain"][0]["effort"] = "ultra"
+        with self.assertRaises(ValueError):
+            rc.validate_catalog_structure(catalog)
+
 
 if __name__ == "__main__":
     unittest.main()
