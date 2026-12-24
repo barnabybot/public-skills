@@ -7,7 +7,7 @@ Evaluate usefulness as Correctness x Novelty x Importance x Strength (Paul Graha
 1. **Correctness**: claims as strong as possible without becoming false. Flag unsupported assertions, vague truisms, unsourced precision, and correlation framed as causation.
 2. **Novelty**: tells readers something true and important they did not already know (or had not articulated). Flag restated conventional wisdom and definitions dressed as insights.
 3. **Importance**: people affected x magnitude of impact. Flag niche topics claimed as universal, missing "so what?", buried core points, and scale mismatches.
-4. **Strength**: bold claims paired with precise qualification rather than cowardly hedging ("seems to", "perhaps") or reckless oversell. Understate rather than overstate: one obvious exaggeration discredits the entire case. Round conservatively ("over six and a half" for 6.7).
+4. **Strength**: bold claims paired with precise qualification rather than cowardly hedging ("seems to", "perhaps") or reckless oversell. Understate rather than overstate (Roman): one obvious exaggeration discredits the entire case. Round conservatively ("over six and a half" for 6.7).
 
 ## Steelman and Morris tests
 
