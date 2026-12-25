@@ -1,6 +1,6 @@
 # Hygiene workflows
 
-Verify the three workflow handoffs, eleven safety checks, and `--dry-run` CI audit plan:
+Verify the four workflow handoffs (including prose-audit), eleven safety checks, and `--dry-run` CI audit plan:
 
 ```bash
 python3 scripts/check_public_hygiene.py --repo .
