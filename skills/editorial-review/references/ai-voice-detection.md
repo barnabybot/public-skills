@@ -1,6 +1,6 @@
 # AI Voice Detection Reference (Judgement Pass)
 
-Run `python3 skills/editorial-review/scripts/voice_lint.py <file> --surface <surface> [--strict-style]` first. That script mechanically enforces banned vocabulary, banned phrases, filler swaps, sycophancy, vague attributions, self-commentary phrases, US spellings, em dashes, inline colons, `X, not Y`, `It's not X, it's Y`, `is not ... It is`, semicolon-not, fragment-negation triplets, announcing-pair subheads, superficial `-ing` tails, copula avoidance, generic headings, and sectioning over 300 words.
+Run `python3 skills/editorial-review/scripts/voice_lint.py <file> --surface <surface> [--strict-style]` first. That script mechanically enforces banned vocabulary, banned phrases, filler swaps, faux-British hedging adverbs (`rather`), sycophancy, vague attributions, self-commentary phrases, US spellings, unspaced em dashes, inline colons, `X, not Y`, `It's not X, it's Y`, `is not ... It is`, semicolon-not, fragment-negation triplets, announcing-pair subheads, superficial `-ing` tails, copula avoidance, and sectioning over 300 words.
 
 This reference covers only the residual tells that require reviewer judgement.
 
@@ -17,7 +17,7 @@ This reference covers only the residual tells that require reviewer judgement.
 
 ## Voice-positive axis (Essay surface only)
 
-Skip on Analytical, Professional, and Note surfaces, where flat plain register is the bar. On posts and essays, flag sterile voiceless prose:
+Skip on Analytical, Professional, and Note surfaces, where the flat STE register is the bar. On posts and essays, flag sterile voiceless prose:
 
 - Missing first person when the writer took the action ("I tried this and it broke").
 - Reporting events without the writer's reaction or explicit judgement ("The covenant package is too loose" beats "Concerns remain").
