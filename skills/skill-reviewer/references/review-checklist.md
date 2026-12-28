@@ -1,8 +1,8 @@
 # Review Checklist
 
-Run automated checks first (`scripts/validate.sh <dir>`, `scripts/validate.sh --enterprise <dir>` for multi-team libraries, `scripts/cli_lint.py <dir>`,
-`scripts/check_public_hygiene.py`, `scripts/check_code_comments.py --ratchet`,
-`scripts/check_binary_ratchet.py`). Then verify human-judgement items:
+Run automated checks first (`bash skills/skill-creator/scripts/validate.sh <dir>`, `bash skills/skill-creator/scripts/validate.sh --enterprise <dir>` for multi-team libraries, `python3 skills/skill-creator/scripts/cli_lint.py <dir>`,
+`python3 scripts/check_public_hygiene.py --repo .`, `python3 scripts/check_code_comments.py --ratchet`,
+`python3 scripts/check_binary_ratchet.py --repo .`). Then verify human-judgement items:
 
 - [ ] Description: third person, concrete trigger phrases, zero collision with sibling skills
 - [ ] Signal density: every line changes agent behaviour (zero truisms, restatement or duplication)

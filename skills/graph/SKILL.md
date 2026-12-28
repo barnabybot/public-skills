@@ -1,13 +1,14 @@
 ---
 name: graph
-version: 0.3.0
+version: 0.4.0
 author: Barnaby Robson
 homepage: https://barnabyrobson.org/downloads/
 description: >-
   Design, run, and track dependency and workflow graphs. Use for /graph,
   repeatable end-to-end workflow automation, programme work graphs, frontier
-  waves, open human gates, portfolio rollups, stale hashes, Markdown tracker
-  projection, and transition replay. Not for data charts.
+  waves, open human gates, portfolio rollups, stale hashes, static Mermaid
+  and optional Pele SVG export, Markdown tracker projection, and transition
+  replay. Not for data charts.
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 fallback: >-
   If Python or PyYAML is unavailable, read the YAML directly and report nodes
@@ -41,11 +42,12 @@ fallback: >-
 
 ## Commands
 
-Run `python3 scripts/b_graph.py` directly (or wire it into your `b graph` wrapper; `scripts/render-graph.py` stays compatible). Exit codes: `0` clean, `1` lint/check failure, `5` (`check`) drift or stale node.
+Run `python3 scripts/b_graph.py` directly (or wire it into your `b graph` wrapper; `scripts/render-graph.py` stays compatible). Exit codes: `0` clean, `1` lint, check, or export failure, `5` (`check`) drift or stale node.
 
 ```bash
 python3 scripts/b_graph.py lint <p>.state.yaml --json
 python3 scripts/b_graph.py render <p>.state.yaml --actor <actor> [--open]
+python3 scripts/b_graph.py export-svg <p>.state.yaml [--out <path.svg>] [--mmd <path.mmd>] [--brand editorial] [--mmd-only] [--dry-run] [--json]
 python3 scripts/b_graph.py check <p>.state.yaml
 python3 scripts/b_graph.py frontier <p>.state.yaml --json
 python3 scripts/b_graph.py claim <p>.state.yaml <id> --worker <model> [--worktree <path>]
@@ -57,6 +59,7 @@ python3 scripts/b_graph.py import-md <tracker.md> --out <out.state.yaml>
 ```
 
 - **Optional CLI on PATH:** symlink `scripts/b_graph.py` onto `PATH` (for example `ln -s ~/.agents/skills/graph/scripts/b_graph.py ~/.local/bin/wgraph`, avoiding bare `graph` which clashes with GNU `plotutils`) or front it with a thin Home CLI (`b graph`) so copied commands run from any folder.
+- **Static export:** `export-svg` writes a Mermaid `.mmd` file and, when Node and the optional `pele` package are available, a styled SVG. `--mmd-only` and `--dry-run` never call Node or Pele. Install Pele yourself and point `PELE_MODULE_PATH` at `pele/dist/pele.js`, or place `node_modules/pele` beside `scripts/`. The public palette is `editorial`.
 - **Display:** render without `--open` inside an embedded preview host, or pass `--open` to view in a browser.
 - **Placement:** keep `.state.yaml`, `.html`, `.events.jsonl`, and `.fingerprints.json` beside the project (hardcoded `/Users/<name>/` paths fail).
 
@@ -70,4 +73,5 @@ python3 scripts/b_graph.py import-md <tracker.md> --out <out.state.yaml>
 ## Error recovery
 
 - **Lint or check failure:** run `python3 scripts/b_graph.py lint <p>.state.yaml --json` to fix cycles, dangling deps, or bad paths (`--permissive` while drafting).
+- **SVG export needs Pele:** rerun with `--mmd-only` or `--dry-run`, or set `PELE_MODULE_PATH` to `pele/dist/pele.js`.
 - **Stale node or touch collision:** rebuild declared `output` from current `inputs`, or serialise overlapping waves shown by `frontier`.

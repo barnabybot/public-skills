@@ -31,5 +31,5 @@ Skills live as self-contained folders under `skills/<name>/` containing
 ## Registration checklist
 
 1. Add the skill row to `README.md`'s catalogue table.
-2. Run `bash skills/skill-manager/scripts/validate.sh skills/<name>`.
+2. Run `bash skills/skill-creator/scripts/validate.sh skills/<name>`.
 3. Run `python3 scripts/check_public_hygiene.py --repo .`, `scripts/check_code_comments.py --root . --ratchet`, and `scripts/check_binary_ratchet.py --repo .`.

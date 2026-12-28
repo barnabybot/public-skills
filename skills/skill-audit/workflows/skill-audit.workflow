@@ -4,7 +4,7 @@ Args:
   root (str, optional): skills tree root (default: $SKILLS_ROOT or ~/my-skills)
   families (list[str], optional): restrict audit to specific family folders
   includeParents (bool, optional): include top-level <family>/SKILL.md routers (default: false)
-  scriptsDir (str, optional): absolute path to skill-manager/scripts
+  scriptsDir (str, optional): absolute path to skill-audit/scripts
   scoreModel (str, optional): model tier for per-skill scoring (default: "flash")
   synthModel (str, optional): model tier for synthesis (default: "inherit")
   outHtml (str, optional): destination path for rendered HTML report
@@ -22,7 +22,7 @@ if not scripts_dir:
         scripts_dir = str(Path(__file__).resolve().parent.parent / "scripts")
     else:
         skills_root = Path(os.environ.get("SKILLS_ROOT") or Path.home() / "my-skills")
-        scripts_dir = str(skills_root / "skill-manager" / "scripts")
+        scripts_dir = str(skills_root / "skill-audit" / "scripts")
 
 if scripts_dir not in sys.path:
     sys.path.insert(0, scripts_dir)

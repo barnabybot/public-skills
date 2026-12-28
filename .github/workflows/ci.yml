@@ -45,6 +45,7 @@ jobs:
               ("model-routing-unittest", [sys.executable, "-m", "unittest", "discover", "-s", "skills/model-routing/scripts", "-p", "test_*.py"], None),
               ("graph-selftest", [sys.executable, "skills/graph/scripts/selftest.py"], None),
               ("graph-cli-tests", [sys.executable, "skills/graph/scripts/test_b_graph.py"], None),
+              ("graph-pele-tests", [sys.executable, "skills/graph/scripts/test_graph_pele.py"], None),
               ("validate-all", ["bash", "./.agents/skills/verify-public-skills/scripts/validate-all"], {"SHOT_OUT": "/tmp/validate-public-skills"}),
               ("model-routing-check", [sys.executable, "skills/model-routing/scripts/check.py", "--no-live", "--no-log"], None),
               ("comment-ratchet", [sys.executable, "scripts/check_code_comments.py", "--ratchet"], None),
@@ -56,7 +57,8 @@ jobs:
               ("simplify-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/simplify/scripts", "-p", "test_*.py"], None),
               ("show-me-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/show-me/scripts", "-p", "test_*.py"], None),
               ("guard-tests", ["bash", "skills/guard/scripts/test-guard.sh"], None),
-              ("skill-manager-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/skill-manager/scripts/tests", "-p", "test_*.py"], None),
+              ("skill-creator-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/skill-creator/scripts/tests", "-p", "test_*.py"], None),
+              ("skill-audit-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/skill-audit/scripts/tests", "-p", "test_*.py"], None),
               ("session-intelligence-tests", [sys.executable, "-m", "unittest", "discover", "-s", "skills/session-intelligence/scripts/tests", "-p", "test_*.py"], None),
           ]
 

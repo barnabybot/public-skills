@@ -65,7 +65,7 @@ metadata:
 
 ## Custom JSON schema profiles
 
-An organisation can enforce local taxonomies without forking `skill-manager` by passing a JSON schema file via `--schema` (or `validate.sh --metadata-schema`).
+An organisation can enforce local taxonomies without forking `skill-creator` by passing a JSON schema file via `--schema` (or `validate.sh --metadata-schema`).
 
 Supported top-level keys in a custom schema file are listed below.
 

@@ -91,7 +91,7 @@ desc_len() {
 }
 
 echo "Validating: $SKILL_DIR"
-echo "(automatable subset of skill-manager review checklist)"
+echo "(automatable subset of the skill-reviewer review checklist)"
 echo ""
 
 check "SKILL.md exists"                        "[ -f '$SKILL_MD' ]"
@@ -200,7 +200,7 @@ if [ "$ENTERPRISE" = true ]; then
 fi
 
 echo ""
-echo "Not auto-checked — run references/review-checklist.md:"
+echo "Not auto-checked: run skills/skill-reviewer/references/review-checklist.md:"
 echo "  - voice rules from your instruction file"
 echo "  - description quality: third person + concrete trigger phrases"
 echo "  - no collision with existing skill descriptions"
