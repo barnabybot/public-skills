@@ -174,10 +174,19 @@ class VoiceLintTests(unittest.TestCase):
             ("Great question. The tariff rose by 4%.", "sycophancy"),
             ("Industry reports suggest margins fell in Q3.", "vague-attribution"),
             ("The chart shows prices rose in 2024.", "self-commentary"),
+            ("The design looked rather pedestrian in the showroom.", "hedging-adverb"),
         ]
         for text, expected in samples:
             found = [item.rule for item in voice_lint.lint_text("x.md", text, None)]
             self.assertIn(expected, found, text)
+
+        clean_cases = [
+            "Buy a grape model rather than a tangerine one.",
+            "> \u201cWe make progress by eliminating things.\u201d",
+            "<blockquote>\n<p>\u201cWe make progress by eliminating things.\u201d</p>\n<cite>Steve Jobs</cite>\n</blockquote>",
+        ]
+        for text in clean_cases:
+            self.assertEqual(voice_lint.lint_text("ok.md", text, None), [], text)
 
     def test_strict_style_and_ste_rules(self) -> None:
         clean_ste = (
@@ -194,8 +203,14 @@ class VoiceLintTests(unittest.TestCase):
             [],
         )
 
+        clean_spaced_dash = "The price moved — and the median held.\n"
+        self.assertEqual(
+            voice_lint.lint_text("spaced.md", clean_spaced_dash, "analytical", strict_style=True),
+            [],
+        )
+
         strict_cases = [
-            ("The price moved — and the median held.", "any-em-dash"),
+            ("The price moved—and the median held.", "em-dash"),
             ("The price moved: the median held.", "inline-colon"),
             ("The office reviewed 243820 households in 2024.", "ste-thousands-comma"),
             ("The price rose... and volume fell.", "ste-ellipsis"),
@@ -227,11 +242,11 @@ class VoiceLintTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "sample.md"
-            target.write_text("The price moved — and held.\n", encoding="utf-8")
+            target.write_text("The price moved—and held.\n", encoding="utf-8")
             code, out, err = run([str(target), "--ste", "--json"])
         self.assertEqual(code, 1)
         self.assertEqual(err, "")
-        self.assertIn("any-em-dash", rules(json.loads(out)))
+        self.assertIn("em-dash", rules(json.loads(out)))
 
     def test_bad_invocation(self) -> None:
         code, _out, err = run([])

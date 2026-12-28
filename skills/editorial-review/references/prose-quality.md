@@ -16,3 +16,5 @@ Mechanical filler-phrase swaps and banned vocabulary are checked by `scripts/voi
 
 - Simple prose frees readers to judge ideas instead of decoding syntax, and exposes thin thinking.
 - **Spoken test**: read each sentence aloud. Rewrite anything you would not say to a friend, including phonetically awkward lines, nominalisations ("the utilisation of" -> "using"), redundant pairs ("each and every"), empty intensifiers ("very unique"), and unexplained jargon.
+- **Cut faux-British hedging adverbs**: British voice comes from spelling and concrete verbs. Never sprinkle `rather` (or filler `quite`) as tone seasoning. Replace with a plain word ("rather better" -> "much better") or delete it ("looked rather pedestrian" -> "looked pedestrian"; "got rather more specific" -> "got specific"). Swap repeated `rather than` to `instead of`.
+- **Cut mystery-object warmups**: drop coy magazine teasers ("One of the things that stayed with me from the early chapters was a fence.") and state the cause-and-effect bridge directly ("However, the care his father took in his handiwork clearly rubbed off.").

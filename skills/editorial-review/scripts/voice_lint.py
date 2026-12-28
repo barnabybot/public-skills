@@ -8,16 +8,17 @@
 
 Checks banned vocabulary, banned phrases, unspaced em dashes, negation-contrast
 constructions, announcing-pair subheads, superficial participle tails, copula
-avoidance, filler phrases, sycophancy, vague attribution, self-commentary, and
-US spellings.
+avoidance, filler phrases, faux-British hedging adverbs (`rather`), sycophancy,
+vague attribution, self-commentary, and US spellings.
 
 On analytical, professional, and note, a file over 300 words with no level-two
 heading triggers rule unsectioned. Essay skips that rule.
 
-With --strict-style (alias --ste), also flags any em dash, inline colons not
-introducing a list/blockquote/code block, sentences over 25 words, paragraphs
-over 6 sentences, ellipses, rhetorical questions, and 5+ digit integers missing
-thousands commas.
+With --strict-style (alias --ste), also flags inline colons not introducing a
+list/blockquote/code block, sentences over 25 words, paragraphs over 6
+sentences, ellipses, rhetorical questions, and 5+ digit integers missing
+thousands commas. Spaced em dashes are allowed; unspaced em dashes remain
+flagged in all modes.
 
 Exit 0 when clean, 1 when problems are found, 2 on a bad invocation.
 """
@@ -161,7 +162,6 @@ SELF_COMMENTARY = re.compile(
     re.IGNORECASE,
 )
 EM_DASH = re.compile("\\S\u2014|\u2014\\S")
-ANY_EM_DASH = re.compile("\u2014")
 COMMA_NOT = re.compile(r"[A-Za-z], not [A-Za-z]")
 IS_NOT_TWIN = re.compile(
     r"is not [^\n]{1,40}\.\s+(?:It|That|They) (?:is|are)",
@@ -185,6 +185,10 @@ SUPERFICIAL_ING = re.compile(
 )
 COPULA_AVOIDANCE = re.compile(
     r"\b(?:serves as|stands as|boasts a)\b",
+    re.IGNORECASE,
+)
+HEDGING_ADVERB = re.compile(
+    r"\brather\b(?!\s+than\b)",
     re.IGNORECASE,
 )
 ANNOUNCING = re.compile(r"^\*\*[^*]+\.\s+(?:Then|Or|So|But|And)\s")
@@ -346,9 +350,6 @@ def _lint_strict_style(label: str, lines: list[str]) -> list[Finding]:
             flush_paragraph()
             continue
 
-        if ANY_EM_DASH.search(line):
-            findings.append(Finding(label, line_no, "any-em-dash", line))
-
         is_special = (
             stripped.startswith(("#", ">", "|", "---"))
             or bool(SOURCE_LINE_RE.match(stripped))
@@ -395,11 +396,14 @@ def lint_text(
     findings: list[Finding] = []
     lines = text.split("\n")
     in_fence = False
+    fenced_lines: set[int] = set()
     for idx, line in enumerate(lines, start=1):
         if line.strip().startswith("```"):
             in_fence = not in_fence
+            fenced_lines.add(idx)
             continue
         if in_fence:
+            fenced_lines.add(idx)
             continue
         norm = normalise_quotes(line)
         if BANNED_VOCAB.search(line):
@@ -426,6 +430,8 @@ def lint_text(
             findings.append(Finding(label, idx, "superficial-ing", line))
         if COPULA_AVOIDANCE.search(line):
             findings.append(Finding(label, idx, "copula-avoidance", line))
+        if HEDGING_ADVERB.search(norm):
+            findings.append(Finding(label, idx, "hedging-adverb", line))
         if US_SPELLING.search(line):
             findings.append(Finding(label, idx, "us-spelling", line))
         if ANNOUNCING.search(line):
@@ -484,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         dest="strict_style",
         help=(
-            "also enforce zero em dashes, colons only before lists, STE sentence/paragraph "
+            "also enforce colons only before lists, STE sentence/paragraph "
             "limits, no ellipses or rhetorical questions, and thousands commas"
         ),
     )

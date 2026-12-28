@@ -10,7 +10,7 @@ Flag:
 - Any claim with no supporting source line.
 - Any claim that rounds, merges, or widens what the source states.
 - Exhaustive lists the source does not close.
-- Unstated derived figures (must be explicitly marked as derived).
+- Unstated derived figures (must be explicitly marked as derived or audited via `number_audit.py`).
 
 ## 2. Epistemic inflation
 
@@ -33,6 +33,7 @@ Flag signature voice moves supplied mechanically on cue:
 - Content-free asides or jokes that cut with zero loss.
 - Direct judgements ("this is a mess") on unexamined material.
 - Decorative first-person attached to no action by the writer.
+- False investigative reporting: framing a book summary or secondary source as if the writer conducted the primary research ("After all that, I wanted to know what he listened to", "I went looking... I found..."). Keep first-person "I" for your own reactions, takeaways, website work, and curated lists; credit the book, author, or archive for the underlying reporting.
 
 ## 4. Argument self-commentary
 

@@ -4,7 +4,8 @@ version: 0.3.0
 author: Barnaby Robson
 homepage: https://barnabyrobson.org/downloads/
 description: >-
-  Review prose and argument. Use for /editorial-review, article critique,
+  Review prose and argument before publishing. Use for /editorial-review,
+  website guides, technical explainers, skill breakdowns, article critique,
   essays, whitepapers, evidence or charts.
 fallback: >-
   If voice_lint.py cannot run, apply references/ai-voice-detection.md manually
